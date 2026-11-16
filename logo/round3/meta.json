@@ -1,0 +1,87 @@
+[
+ {
+  "name": "ref-original-2",
+  "label": "Original 2 (reference)",
+  "kind": "wm"
+ },
+ {
+  "name": "v1-solid-tuned",
+  "label": "V1 \u00b7 Solid delta, tuned",
+  "kind": "wm"
+ },
+ {
+  "name": "v2-notch",
+  "label": "V2 \u00b7 Notched delta (A legs)",
+  "kind": "wm"
+ },
+ {
+  "name": "v3-counter",
+  "label": "V3 \u00b7 Delta with counter (\u0394)",
+  "kind": "wm"
+ },
+ {
+  "name": "v4-full-a",
+  "label": "V4 \u00b7 Full sharp A (notch + counter)",
+  "kind": "wm"
+ },
+ {
+  "name": "v5-tracked",
+  "label": "V5 \u00b7 V2, film-credit tracking",
+  "kind": "wm"
+ },
+ {
+  "name": "s1-studio-right",
+  "label": "Studio tag A \u00b7 right-aligned red mono",
+  "kind": "wm"
+ },
+ {
+  "name": "s2-studio-rules",
+  "label": "Studio tag B \u00b7 centered between red rules",
+  "kind": "wm"
+ },
+ {
+  "name": "s3-studio-tab",
+  "label": "Studio tag C \u00b7 red tab under the delta",
+  "kind": "wm"
+ },
+ {
+  "name": "ref-i2-outline",
+  "label": "Round-2 I2 outline (reference)",
+  "kind": "ic"
+ },
+ {
+  "name": "i2a-outline-delta-top",
+  "label": "I2a \u00b7 Outline (thicker) broken by a red delta, HY",
+  "kind": "ic"
+ },
+ {
+  "name": "i2b-outline-delta",
+  "label": "I2b \u00b7 Thick red outline + notched delta (no letters)",
+  "kind": "ic"
+ },
+ {
+  "name": "i2c-outline-hy-delta",
+  "label": "I2c \u00b7 Thick outline, HY over a small red delta",
+  "kind": "ic"
+ },
+ {
+  "name": "i2-favicon",
+  "label": "I2 favicon fallback \u00b7 solid red square + ink delta",
+  "kind": "ic"
+ },
+ {
+  "name": "i4a-stamp-ink",
+  "label": "I4a \u00b7 Black stamp, condensed ring type, red delta",
+  "kind": "ic"
+ },
+ {
+  "name": "i4b-stamp-red",
+  "label": "I4b \u00b7 Red stamp, HY + delta, condensed ring type",
+  "kind": "ic"
+ },
+ {
+  "name": "i4s-stamp-small",
+  "label": "I4 small \u00b7 simplified stamp for \u226432px",
+  "kind": "ic"
+ }
+]

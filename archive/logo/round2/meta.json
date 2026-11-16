@@ -1,0 +1,67 @@
+[
+ {
+  "name": "round1-option-1-slash",
+  "label": "Original 1 \u00b7 Slash (reference)",
+  "kind": "wm"
+ },
+ {
+  "name": "round1-option-2-delta",
+  "label": "Original 2 \u00b7 Delta (reference)",
+  "kind": "wm"
+ },
+ {
+  "name": "w1-slash-delta",
+  "label": "W1 \u00b7 Slash + Delta hybrid",
+  "kind": "wm"
+ },
+ {
+  "name": "w2-knockout",
+  "label": "W2 \u00b7 Knock-out: the slash becomes the Y\u2019s left arm",
+  "kind": "wm"
+ },
+ {
+  "name": "w3-cradle-L",
+  "label": "W3 \u00b7 Ligature: the second L cradles YEAH on a red foot",
+  "kind": "wm"
+ },
+ {
+  "name": "w4-stacked-block",
+  "label": "W4 \u00b7 Stacked block, slash fills line one",
+  "kind": "wm"
+ },
+ {
+  "name": "w5-lockup-hy",
+  "label": "W5 \u00b7 Lockup: HY square + HELL/YEAH STUDIO",
+  "kind": "wm"
+ },
+ {
+  "name": "w6-italic-drive",
+  "label": "W6 \u00b7 Italic drive, tight, steeper slash",
+  "kind": "wm"
+ },
+ {
+  "name": "round1-mark-hy",
+  "label": "Original HY square (reference)",
+  "kind": "ic"
+ },
+ {
+  "name": "i1-hy-slash",
+  "label": "I1 \u00b7 H/Y with bone slash",
+  "kind": "ic"
+ },
+ {
+  "name": "i2-outline",
+  "label": "I2 \u00b7 Outline square, solid HY",
+  "kind": "ic"
+ },
+ {
+  "name": "i3-sliced",
+  "label": "I3 \u00b7 Sliced square",
+  "kind": "ic"
+ },
+ {
+  "name": "i4-stamp",
+  "label": "I4 \u00b7 Stamp / badge",
+  "kind": "ic"
+ }
+]
