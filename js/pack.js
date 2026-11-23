@@ -232,7 +232,7 @@
     if (pullBtn) pullBtn.hidden = false;
     if (tearEl) tearEl.tabIndex = -1;
     save("pull:" + pulled);
-    status("Pack open. The common is on top.");
+    status("Pack’s open. Common card on top.");
     updatePullLabel();
     noise(0.16, 880, 0.45, 0.16);
     tone(78, 0.22, "sine", 0.1);
@@ -388,7 +388,7 @@
     if (rerip) rerip.hidden = true;
     if (call) call.hidden = true;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    status("Sealed foil pack. Three cards.");
+    status("Sealed foil. Three cards inside.");
     updatePullLabel();
     boot();
     if (tearEl) tearEl.focus();

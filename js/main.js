@@ -370,7 +370,7 @@
     if (!modal) return;
     returnFocus = document.activeElement;
     const copy = $("#m-p");
-    if (copy) copy.textContent = "You picked " + label + ". This is where checkout goes.";
+    if (copy) copy.textContent = "You pulled " + label + ". Checkout isn’t connected yet.";
     modal.showModal();
   }
   if (modal) {
@@ -415,14 +415,14 @@
       if (input.name === "company") return;
       const value = input.value.trim();
       let message = "";
-      if (!value) message = "Required.";
-      else if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = "Use a real work email.";
+      if (!value) message = "Fill this in.";
+      else if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = "That email looks off.";
       else if (input.type === "url") {
         try {
           const url = new URL(value);
           if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("bad");
         } catch (err) {
-          message = "Include the full link, starting with https://";
+          message = "Full link. Start with https://";
         }
       }
       showError(input, message);
@@ -443,13 +443,13 @@
       const ok = $(".form-ok", form);
       if (honey && honey.value) {
         form.classList.add("is-sent");
-        if (ok) ok.textContent = "Got it. (Preview only. This form isn’t connected yet, so nothing was sent.)";
+        if (ok) ok.textContent = "Hell yeah. Preview only. This form isn’t connected, so nothing was sent.";
         return;
       }
       if (!HY.formEndpoint) {
         form.classList.add("is-sent");
         if (button) button.disabled = true;
-        if (ok) ok.textContent = "Got it. (Preview only. This form isn’t connected yet, so nothing was sent.)";
+        if (ok) ok.textContent = "Hell yeah. Preview only. This form isn’t connected, so nothing was sent.";
         return;
       }
       const label = button ? button.querySelector(".label") : null;
@@ -464,14 +464,14 @@
       }).then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
         form.classList.add("is-sent");
-        if (ok) ok.textContent = "Got it. We’ll email the 5-second shot to that address.";
+        if (ok) ok.textContent = "Hell yeah. We’ll email the 5-second shot to that address.";
       }).catch(function () {
         if (button) {
           button.disabled = false;
           const label = button.querySelector(".label");
-          if (label) label.textContent = "Make my test shot";
+          if (label) label.textContent = "Cut my test shot";
         }
-        if (alert) alert.textContent = "That didn’t send. Email hello@hellyeah.studio and we’ll make the shot anyway.";
+        if (alert) alert.textContent = "Didn’t send. Email hello@hellyeah.studio and we’ll cut the shot anyway.";
       });
     });
   }
