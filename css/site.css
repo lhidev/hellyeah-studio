@@ -723,13 +723,19 @@ section[id] { scroll-margin-top: 84px; }
   background: var(--ink);
   box-shadow: 12px 12px 0 var(--red);
 }
-.founder-plate picture { display: block; width: 100%; max-width: 100%; }
-.founder-plate img {
+.founder-plate picture {
   display: block;
+  position: relative;
   width: 100%;
-  height: auto;
-  max-width: 100%;
   aspect-ratio: 1003 / 1254;
+  overflow: hidden;
+  line-height: 0;
+}
+.founder-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 20%;
   filter: contrast(1.04) saturate(0.92);
