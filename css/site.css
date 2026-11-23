@@ -412,23 +412,77 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 .motion-btn:hover, .motion-btn:focus-visible { color: var(--red); border-color: var(--red); }
 .film-gate {
   position: relative;
+  isolation: isolate;
   margin: 0;
   height: min(74svh, calc(100svh - var(--nav-h) - 112px));
   width: calc(min(74svh, calc(100svh - var(--nav-h) - 112px)) * 1080 / 1918);
   aspect-ratio: 1080 / 1918;
   background: #000;
-  box-shadow: 0 0 0 1px rgba(242, 237, 228, 0.5);
   justify-self: end;
+}
+.film-gate::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--red);
+  transform: translate(12px, 14px);
+}
+@media (hover: hover) {
+  .js:not(.reduce) .film-gate::before { transition: transform 0.45s var(--ease); }
+  .js:not(.reduce) .film-gate:hover::before { transform: translate(7px, 8px); }
 }
 .film-gate .poster,
 .film-gate video {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #000;
 }
+.film-gate::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 8px;
+  border: 1px solid var(--red);
+  pointer-events: none;
+}
+.gate-marks {
+  position: absolute;
+  z-index: 3;
+  inset: 14px 14px 46px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bone), var(--bone)) left top / 14px 1px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) left top / 1px 14px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) right top / 14px 1px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) right top / 1px 14px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) left bottom / 14px 1px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) left bottom / 1px 14px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) right bottom / 14px 1px no-repeat,
+    linear-gradient(var(--bone), var(--bone)) right bottom / 1px 14px no-repeat;
+}
+.gate-slug {
+  position: absolute;
+  z-index: 3;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  background: rgba(11, 11, 11, 0.86);
+  color: var(--bone);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.gate-rec { display: inline-flex; align-items: center; gap: 7px; }
+.gate-rec i { width: 6px; height: 6px; background: var(--red); flex: none; }
 .film-gate .poster { transition: opacity 0.6s var(--ease); }
 .film-gate .poster.is-gone { opacity: 0; }
 .chip {
@@ -478,17 +532,16 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
     height: 100%;
     min-height: 0;
     aspect-ratio: auto;
-    box-shadow: none;
   }
+  .film-gate::before,
+  .gate-marks,
+  .gate-slug { display: none; }
   .film-gate::after {
     content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: auto 0 0 0;
+    border: 0;
     height: 48px;
     background: linear-gradient(transparent, var(--ink));
-    pointer-events: none;
   }
   .film-gate .poster,
   .film-gate video { object-fit: cover; object-position: center 46%; }
@@ -672,30 +725,47 @@ section[id] { scroll-margin-top: 84px; }
   }
 }
 .founder-frame { margin: 0; }
-.founder-ph {
-  aspect-ratio: 4 / 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background:
-    radial-gradient(120% 80% at 50% 18%, rgba(242, 237, 228, 0.07), transparent 52%),
-    var(--ink-2);
-  box-shadow: inset 0 0 0 1px rgba(242, 237, 228, 0.42);
+.founder-plate {
+  position: relative;
+  padding: 8px;
+  background: var(--ink);
+  box-shadow: 12px 12px 0 var(--red);
 }
-.founder-ph .mono { color: var(--mute); font-size: 11px; letter-spacing: 0.16em; }
-.ph-mark {
-  font-size: clamp(88px, 12vw, 148px);
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(242, 237, 228, 0.34);
+.founder-plate picture,
+.founder-plate img { display: block; width: 100%; height: auto; }
+.founder-plate img {
+  aspect-ratio: 1003 / 1254;
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.92);
+  box-shadow: 0 0 0 1px var(--red);
+}
+.founder-plate::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 38%;
+  background: linear-gradient(transparent, rgba(11, 11, 11, 0.55));
+  pointer-events: none;
+}
+.founder-tape {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 20px;
+  padding: 6px 8px;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  transform: rotate(-1.5deg);
 }
 .founder-frame figcaption {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 18px;
   color: var(--mute);
   font-size: 11px;
   letter-spacing: 0.14em;

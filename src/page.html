@@ -109,6 +109,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <figure class="film-gate">
       <img class="poster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
       <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
+      <span class="gate-marks" aria-hidden="true"></span>
+      <figcaption class="gate-slug mono"><span class="gate-rec"><i aria-hidden="true"></i>Rec</span><span>001</span><span>One Scoop</span></figcaption>
     </figure>
   </div>
 </section>
@@ -157,19 +159,16 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 </section>
 
 <section class="block founder" id="founder" aria-labelledby="h-founder">
-  <!--
-    FOUNDER PHOTO PLACEHOLDER.
-    Drop a 4:5 portrait at media/founder.jpg (at least 1200×1500, under 200 KB)
-    and replace the .founder-ph block with
-    <img src="media/founder.jpg" width="1200" height="1500" alt="Dustin Bauman, founder of Hell Yeah Studio">
-  -->
   <div class="founder-grid wrap">
     <figure class="founder-frame reveal">
-      <div class="founder-ph" role="img" aria-label="Photo placeholder. A portrait of Dustin Bauman goes here.">
-        <span class="mono">Photo placeholder</span>
-        <span class="ph-mark disp" aria-hidden="true">DB</span>
+      <div class="founder-plate">
+        <picture>
+          <source srcset="media/founder.webp" type="image/webp">
+          <img src="media/founder.jpg" width="1003" height="1254" alt="Dustin Bauman, founder of Hell Yeah Studio" loading="lazy" decoding="async">
+        </picture>
+        <span class="founder-tape mono">Founder · Tulsa</span>
       </div>
-      <figcaption class="mono"><span>Dustin Bauman</span><span>Founder</span></figcaption>
+      <figcaption class="mono"><span>Dustin Bauman</span><span>01</span></figcaption>
     </figure>
     <div class="founder-copy">
       <p class="eyebrow mono reveal">The founder</p>
