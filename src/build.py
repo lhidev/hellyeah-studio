@@ -26,6 +26,10 @@ def frag(name: str, cls: str | None = None) -> str:
 def main() -> None:
     page = (SRC / "page.html").read_text()
     faq = json.loads((SRC / "faq.json").read_text())
+    prices = json.loads((SRC / "prices.json").read_text())
+    drop_price = prices["drop"]
+    run_price = prices["run"]
+    season_price = prices["season"]
     items = "\n".join(
         "      <details>"
         f'<summary><h3 class="q">{html.escape(q)}</h3>'
@@ -58,7 +62,7 @@ def main() -> None:
                     "@type": "Offer",
                     "name": "The Drop",
                     "description": "One 15–30 second AI hero product film plus cutdowns",
-                    "price": "1800",
+                    "price": str(drop_price["amount"]),
                     "priceCurrency": "USD",
                 },
                 {
@@ -67,7 +71,7 @@ def main() -> None:
                     "description": "Three AI hero product films per month plus cutdowns, planned as a content calendar",
                     "priceSpecification": {
                         "@type": "UnitPriceSpecification",
-                        "price": "5000",
+                        "price": str(run_price["amount"]),
                         "priceCurrency": "USD",
                         "unitText": "MONTH",
                     },
@@ -76,7 +80,7 @@ def main() -> None:
                     "@type": "Offer",
                     "name": "The Season",
                     "description": "A 3-month AI video campaign around one concept: launch film, rollout and cutdowns",
-                    "price": "15000",
+                    "price": str(season_price["amount"]),
                     "priceCurrency": "USD",
                 },
             ],
@@ -107,6 +111,27 @@ def main() -> None:
         .replace("{{FAQ}}", items)
         .replace("{{JSONLD}}", ld)
     )
+    offer_tokens = {
+        "DROP_PRICE": drop_price["display"],
+        "DROP_CADENCE": drop_price["cadence"],
+        "DROP_SPOKEN": drop_price["spoken"],
+        "DROP_BUY": drop_price["buy"],
+        "DROP_CTA": drop_price["cta"],
+        "RUN_PRICE": run_price["display"],
+        "RUN_CADENCE": run_price["cadence"],
+        "RUN_SPOKEN": run_price["spoken"],
+        "RUN_BUY": run_price["buy"],
+        "RUN_CTA": run_price["cta"],
+        "SEASON_PRICE": season_price["display"],
+        "SEASON_CADENCE": season_price["cadence"],
+        "SEASON_SPOKEN": season_price["spoken"],
+        "SEASON_BUY": season_price["buy"],
+        "SEASON_CTA": season_price["cta"],
+    }
+    for key, value in offer_tokens.items():
+        page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
+    public_prices = {key: prices[key] for key in ("drop", "run", "season")}
+    page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
     leftover = re.findall(r"\{\{\w+\}\}", page)
     if leftover:
         raise SystemExit(f"unreplaced tokens: {leftover}")

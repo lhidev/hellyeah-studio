@@ -262,58 +262,6 @@
     }
   }
 
-  const deck = $("#deck");
-  const rerip = $("#rerip");
-  function deal() {
-    if (!deck || reduce) return;
-    deck.classList.add("arming");
-    deck.classList.remove("ripped");
-    void deck.offsetWidth;
-    deck.classList.remove("arming");
-    window.setTimeout(function () { deck.classList.add("ripped"); }, 40);
-  }
-  if (deck && !reduce) {
-    deck.classList.add("arming");
-    deck.classList.remove("ripped");
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        deck.classList.remove("arming");
-        if ("IntersectionObserver" in window) {
-          const dio = new IntersectionObserver(function (entries, obs) {
-            if (entries.some(function (e) { return e.isIntersecting; })) {
-              obs.disconnect();
-              deck.classList.add("ripped");
-            }
-          }, { threshold: 0.08 });
-          dio.observe(deck);
-        } else {
-          deck.classList.add("ripped");
-        }
-      });
-    });
-  }
-  if (rerip) rerip.addEventListener("click", deal);
-
-  if (fine && !reduce) {
-    $$(".card").forEach(function (card) {
-      const inner = $(".inner", card);
-      card.addEventListener("pointermove", function (e) {
-        if (!deck || !deck.classList.contains("ripped") || e.pointerType !== "mouse") return;
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        inner.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
-        inner.style.setProperty("--rx", ((0.5 - py) * 9).toFixed(2) + "deg");
-        card.style.setProperty("--hx", (px * 100).toFixed(1));
-        card.style.setProperty("--hy", (py * 100).toFixed(1));
-      });
-      card.addEventListener("pointerleave", function () {
-        inner.style.setProperty("--ry", "0deg");
-        inner.style.setProperty("--rx", "0deg");
-      });
-    });
-  }
-
   $$("#faq details").forEach(function (item) {
     const summary = $("summary", item);
     const ans = $(".ans", item);
