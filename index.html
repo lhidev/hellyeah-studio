@@ -31,8 +31,8 @@
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero-temp-poster.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=9b4a9e79f586">
-<link rel="stylesheet" href="css/pack.css?v=9b4a9e79f586">
+<link rel="stylesheet" href="css/site.css?v=9f09d3552323">
+<link rel="stylesheet" href="css/pack.css?v=9f09d3552323">
 <script>
 document.documentElement.classList.add("js");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce");
@@ -253,7 +253,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-half" data-pack-rev="9b4a9e79f586" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-middle" data-pack-rev="9f09d3552323" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -289,24 +289,28 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <div class="pack-play wrap" id="packPlay">
     <div class="pack-visual" id="packVisual">
       <div class="foil" id="foil">
-        <div class="foil-stay">
+        <div class="foil-body">
           <picture>
             <source srcset="media/pack/pack.avif" type="image/avif">
             <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
-          <svg class="jag" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#f6f1e8" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4V10H0Z"/><path fill="none" stroke="#fff" stroke-width="0.7" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4"/></svg>
         </div>
-        <div class="foil-peel">
+        <div class="foil-left">
           <picture>
             <source srcset="media/pack/pack.avif" type="image/avif">
             <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
-          <svg class="jag" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#f6f1e8" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4V10H0Z"/><path fill="none" stroke="#fff" stroke-width="0.7" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4"/></svg>
+        </div>
+        <div class="foil-right">
+          <picture>
+            <source srcset="media/pack/pack.avif" type="image/avif">
+            <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+          </picture>
         </div>
         <div class="crack" aria-hidden="true"></div>
       </div>
       <div class="stack" id="stack"></div>
-      <div class="tear" id="tear" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Sealed" aria-orientation="vertical" aria-label="Tear strip" aria-describedby="packHint">
+      <div class="tear" id="tear" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Sealed" aria-orientation="vertical" aria-label="Tear notch at the top center. Drag down the middle." aria-describedby="packHint">
         <span class="tear-line" aria-hidden="true"></span>
         <span class="tear-thumb" aria-hidden="true"></span>
       </div>
@@ -329,7 +333,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <i style="--dx:152px;--dy:-70px"></i>
       </div>
     </div>
-    <p class="pack-hint mono" id="packHint">Drag down to rip the pack in half. Tap it, or press Enter.</p>
+    <p class="pack-hint mono" id="packHint">Grab the notch. Drag down the middle. Tap the pack, or press Enter.</p>
     <button class="btn sm" type="button" id="packRip">Rip the pack <span class="ar" aria-hidden="true">→</span></button>
     <button class="btn" type="button" id="pullNext" hidden><span class="label">Pull the next card</span> <span class="ar" aria-hidden="true">→</span></button>
     <div class="deck" id="deck">
@@ -557,8 +561,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=9b4a9e79f586"></script>
-<script src="js/pack.js?v=9b4a9e79f586"></script>
-<script src="js/main.js?v=9b4a9e79f586"></script>
+<script src="js/config.js?v=9f09d3552323"></script>
+<script src="js/pack.js?v=9f09d3552323"></script>
+<script src="js/main.js?v=9f09d3552323"></script>
 </body>
 </html>

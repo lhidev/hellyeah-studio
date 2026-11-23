@@ -1,4 +1,4 @@
-/* PACK_REV rip-half flyHalf is-torn
+/* PACK_REV rip-middle vertical notch
    Hell Yeah foil pack.
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
    Common → Rare → Holo. Skip, reduced motion, and a finished pack
@@ -182,7 +182,7 @@
     tear = Math.max(0, Math.min(1, value));
     if (visual) {
       visual.style.setProperty("--tear", tear.toFixed(4));
-      visual.classList.toggle("is-torn", tear > 0.02);
+      visual.classList.toggle("is-torn", tear > 0.015);
     }
     if (tearEl) {
       var pct = Math.round(tear * 100);
@@ -199,6 +199,8 @@
       if (token !== animToken) return;
       var t = Math.min(1, (now - start) / ms);
       var eased = 1 - Math.pow(1 - t, 3);
+      var jog = Math.sin(t * Math.PI * 4) * 3.2;
+      if (visual) visual.style.setProperty("--jog", jog.toFixed(2) + "%");
       setTear(from + (to - from) * eased);
       if (t < 1) requestAnimationFrame(frame);
     }
@@ -220,8 +222,8 @@
     opened = true;
     tear = 1;
     if (visual) visual.style.setProperty("--tear", "1");
-    flyHalf(visual && visual.querySelector(".foil-peel"), "-46%", "-42%", -32);
-    flyHalf(visual && visual.querySelector(".foil-stay"), "40%", "48%", 28);
+    flyHalf(visual && visual.querySelector(".foil-left"), "-72%", "4%", -18);
+    flyHalf(visual && visual.querySelector(".foil-right"), "72%", "6%", 16);
     section.classList.add("is-open");
     later(function () {
       if (visual) visual.classList.add("is-split");
@@ -376,6 +378,7 @@
       visual.style.opacity = "";
       visual.style.transform = "";
       visual.style.removeProperty("--tear");
+      visual.style.removeProperty("--jog");
       visual.classList.remove("is-torn", "is-split");
     }
     setTear(0);
@@ -394,6 +397,7 @@
     if (event.button != null && event.button !== 0) return;
     if (event.target.closest("button, a")) return;
     if (opened && busy) return;
+    if (event.pointerType === "touch") event.preventDefault();
     arm();
     if (soundOn) ensureAudio();
     drag = {
@@ -432,9 +436,15 @@
     var speed = Math.abs(event.clientY - drag.lastY);
     drag.lastY = event.clientY;
     if (!drag.pull) {
-      var rect = visual ? visual.getBoundingClientRect() : { top: 0, height: 1 };
+      var rect = visual ? visual.getBoundingClientRect() : { top: 0, left: 0, width: 1, height: 1 };
       var y = rect.height ? (event.clientY - rect.top) / rect.height : 0;
-      setTear((y - 0.08) / 0.48);
+      var x = rect.width ? (event.clientX - rect.left) / rect.width : 0.5;
+      drag.depth = y;
+      setTear((y - 0.04) / 0.68);
+      if (visual) {
+        var jog = Math.max(-7, Math.min(7, (x - 0.5) * 16));
+        visual.style.setProperty("--jog", jog.toFixed(2) + "%");
+      }
       crinkle(speed);
     } else if (drag.card) {
       var lift = Math.max(-240, Math.min(28, dy));
@@ -449,9 +459,12 @@
     drag = null;
     var moved = Math.hypot(event.clientX - info.x, event.clientY - info.y);
     if (!info.pull) {
-      if (moved < 12) animateTear(1, 700);
-      else if (tear > 0.56) animateTear(1, 360);
-      else animateTear(0, 240);
+      if (moved < 12) animateTear(1, 780);
+      else if ((info.depth || 0) >= 0.62 || tear >= 0.85) animateTear(1, 420);
+      else {
+        if (visual) visual.style.setProperty("--jog", "0%");
+        animateTear(0, 260);
+      }
     } else if (info.card) {
       info.card.style.transform = "";
       if (moved < 12 || info.lift < -68) pullCard(false);

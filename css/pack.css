@@ -77,7 +77,8 @@ html:not(.pack-live) .pack-bar,
 html:not(.pack-live) .pack-hint,
 html:not(.pack-live) #packRip,
 html:not(.pack-live) #pullNext { display: none; }
-html.pack-live .pack-visual { cursor: grab; touch-action: none; }
+html.pack-live .pack-visual,
+html.pack-live .tear { cursor: grab; touch-action: none; }
 html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
 
 .foil {
@@ -87,8 +88,9 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
   pointer-events: none;
   overflow: visible;
 }
-.foil-stay,
-.foil-peel { position: absolute; inset: 0; background: #8d1a12; }
+.foil-body,
+.foil-left,
+.foil-right { position: absolute; inset: 0; background: #8d1a12; }
 .foil picture { display: block; width: 100%; height: 100%; }
 .foil img {
   position: absolute;
@@ -98,61 +100,61 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
   object-fit: cover;
   pointer-events: none;
 }
-.foil-stay { z-index: 1; clip-path: inset(100% 0 0 0); }
-.foil-peel { z-index: 2; transform-origin: 50% 100%; }
-.foil-stay { transform-origin: 50% 0%; }
-.pack-visual { --rip: calc(8% + var(--tear) * 46%); }
-.pack-visual.is-torn .foil-peel {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(var(--rip) - 2.4%),
-    93% calc(var(--rip) + 3.4%),
-    85% calc(var(--rip) - 2.8%),
-    77% calc(var(--rip) + 3.8%),
-    68% calc(var(--rip) - 1.6%),
-    59% calc(var(--rip) + 4.2%),
-    50% calc(var(--rip) - 3.2%),
-    41% calc(var(--rip) + 2.6%),
-    32% calc(var(--rip) - 3.6%),
-    23% calc(var(--rip) + 3%),
-    14% calc(var(--rip) - 2.2%),
-    6% calc(var(--rip) + 3.5%),
-    0 calc(var(--rip) + 0.4%)
-  );
-  transform:
-    translate3d(calc(var(--tear) * -8%), calc(var(--tear) * -26%), 0)
-    rotate(calc(var(--tear) * -9deg));
+.foil-body { z-index: 1; }
+.foil-left,
+.foil-right { z-index: 3; clip-path: inset(0 0 100% 0); }
+.pack-visual {
+  --rip: calc(4% + var(--tear) * 68%);
+  --mid: calc(50% + var(--jog, 0%));
 }
-.pack-visual.is-torn .foil-stay {
+.pack-visual.is-torn .foil-body {
   clip-path: polygon(
-    0 calc(var(--rip) + 0.4%),
-    6% calc(var(--rip) + 3.5%),
-    14% calc(var(--rip) - 2.2%),
-    23% calc(var(--rip) + 3%),
-    32% calc(var(--rip) - 3.6%),
-    41% calc(var(--rip) + 2.6%),
-    50% calc(var(--rip) - 3.2%),
-    59% calc(var(--rip) + 4.2%),
-    68% calc(var(--rip) - 1.6%),
-    77% calc(var(--rip) + 3.8%),
-    85% calc(var(--rip) - 2.8%),
-    93% calc(var(--rip) + 3.4%),
-    100% calc(var(--rip) - 2.4%),
+    0 var(--rip),
+    calc(var(--mid) - 4%) calc(var(--rip) + 0.3%),
+    var(--mid) calc(var(--rip) + 2.4%),
+    calc(var(--mid) + 4%) calc(var(--rip) + 0.3%),
+    100% var(--rip),
     100% 100%,
     0 100%
   );
-  transform:
-    translate3d(calc(var(--tear) * 8%), calc(var(--tear) * 24%), 0)
-    rotate(calc(var(--tear) * 8deg));
 }
-.jag { display: none; }
-.pack-visual.is-torn .foil-peel,
-.pack-visual.is-torn .foil-stay {
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)) drop-shadow(0 3px 0 rgba(20, 0, 0, 0.45));
+.pack-visual.is-torn .foil-left {
+  clip-path: polygon(
+    0 0,
+    var(--mid) 0,
+    calc(var(--mid) - 6%) calc(var(--rip) * 0.16),
+    calc(var(--mid) + 5%) calc(var(--rip) * 0.32),
+    calc(var(--mid) - 6.5%) calc(var(--rip) * 0.48),
+    calc(var(--mid) + 4.5%) calc(var(--rip) * 0.64),
+    calc(var(--mid) - 5%) calc(var(--rip) * 0.8),
+    var(--mid) var(--rip),
+    0 var(--rip)
+  );
+  transform: translate3d(calc(var(--tear) * -28%), calc(var(--tear) * 2%), 0) rotate(calc(var(--tear) * -5deg));
+  transform-origin: right center;
 }
-.foil-stay::after,
-.foil-peel::after {
+.pack-visual.is-torn .foil-right {
+  clip-path: polygon(
+    100% 0,
+    var(--mid) 0,
+    calc(var(--mid) + 6%) calc(var(--rip) * 0.16),
+    calc(var(--mid) - 5%) calc(var(--rip) * 0.32),
+    calc(var(--mid) + 6.5%) calc(var(--rip) * 0.48),
+    calc(var(--mid) - 4.5%) calc(var(--rip) * 0.64),
+    calc(var(--mid) + 5%) calc(var(--rip) * 0.8),
+    var(--mid) var(--rip),
+    100% var(--rip)
+  );
+  transform: translate3d(calc(var(--tear) * 28%), calc(var(--tear) * 2%), 0) rotate(calc(var(--tear) * 5deg));
+  transform-origin: left center;
+}
+.pack-visual.is-torn .foil-left,
+.pack-visual.is-torn .foil-right {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 0 rgba(0, 0, 0, 0.4));
+}
+.foil-body::after,
+.foil-left::after,
+.foil-right::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -162,23 +164,25 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
     linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.32) 48%, transparent 58%);
   mix-blend-mode: soft-light;
 }
-.pull.is-armed:not(.is-open) .foil-stay::after,
-.pull.is-armed:not(.is-open) .foil-peel::after {
+.pull.is-armed:not(.is-open) .foil-body::after,
+.pull.is-armed:not(.is-open) .foil-left::after,
+.pull.is-armed:not(.is-open) .foil-right::after {
   animation: sheen-sweep 5.6s ease-in-out infinite;
 }
-.pack-visual.is-hot .foil-stay::after,
-.pack-visual.is-hot .foil-peel::after,
-.pack-visual.is-dragging .foil-stay::after,
-.pack-visual.is-dragging .foil-peel::after { animation: none; }
-.pack-visual.is-dragging .foil-peel,
-.pack-visual.is-dragging .foil-stay { will-change: transform; }
+.pack-visual.is-hot .foil-body::after,
+.pack-visual.is-hot .foil-left::after,
+.pack-visual.is-hot .foil-right::after,
+.pack-visual.is-dragging .foil-body::after,
+.pack-visual.is-dragging .foil-left::after,
+.pack-visual.is-dragging .foil-right::after { animation: none; }
+.pack-visual.is-dragging .foil-left,
+.pack-visual.is-dragging .foil-right { will-change: transform; }
 @keyframes sheen-sweep {
   0%, 100% { --mx: 24%; --my: 16%; }
   50% { --mx: 74%; --my: 42%; }
 }
 .pack-visual.is-split .foil { visibility: hidden; }
-.crack { display: none; }
-.pack-visual.is-torn .tear-line { opacity: 0; }
+.crack, .jag, .tear-line { display: none; }
 .pull.is-open .crack,
 .pull.is-open .tear { opacity: 0; pointer-events: none; }
 .pull.is-clear .pack-visual {
@@ -218,33 +222,29 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
 .tear {
   position: absolute;
   z-index: 5;
-  left: 50%;
-  top: 5%;
-  height: 70%;
-  width: 64px;
-  transform: translateX(-50%);
+  inset: 0;
   touch-action: none;
   cursor: ns-resize;
 }
-.tear-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(to bottom, var(--red) 0 7px, transparent 7px 13px);
-}
 .tear-thumb {
   position: absolute;
-  left: 50%;
-  top: calc(var(--tear) * (100% - 44px));
-  width: 44px;
-  height: 44px;
-  transform: translateX(-50%);
+  left: var(--mid, 50%);
+  top: var(--rip, 4%);
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -40%);
   border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--red);
+  background: rgba(255, 59, 31, 0.2);
+  box-shadow: 0 0 0 0 rgba(255, 59, 31, 0.55);
+  pointer-events: none;
+}
+.pack-visual:not(.is-torn):not(.is-open) .tear-thumb {
+  animation: notch-pulse 1.5s ease-out infinite;
+}
+@keyframes notch-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 31, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(255, 59, 31, 0); }
 }
 .tear-thumb::before {
   content: "";
@@ -625,8 +625,10 @@ html.pack-static .card .inner {
   0%, 100% { --hx: 28; --hy: 30; --spin: 16deg; --gx: 12%; }
   50% { --hx: 74; --hy: 70; --spin: 150deg; --gx: 86%; }
 }
-body.motion-off .foil-stay::after,
-body.motion-off .foil-peel::after,
+body.motion-off .foil-body::after,
+body.motion-off .foil-left::after,
+body.motion-off .foil-right::after,
+body.motion-off .tear-thumb,
 body.motion-off .sparks,
 body.motion-off .foilfx,
 body.motion-off .holo-call,
