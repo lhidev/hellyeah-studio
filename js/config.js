@@ -2,24 +2,20 @@
    Leave a string empty until the real service exists.
    The page never invents a destination.
 
-   formEndpoint   POST url (Formspree, Basin, or your own).
-                  Fields: name, email, brand, product_url.
+   formEndpoint   POST url for the test-shot form.
+                  Any form backend (Formspree, Basin, your own).
+                  Not MailerLite. Fields: name, email, brand, product_url.
    stripe.drop    Stripe Payment Link for The Drop.
    stripe.run     Stripe Payment Link for The Run.
    stripe.season  Stripe Payment Link for The Season.
                   Prices themselves live in src/prices.json.
-   social.*       Full profile URLs. Empty stays unlinked text.
 
-   Media swaps live in src/page.html, next to each asset. */
+   Hero film paths live on the hero <video> in src/page.html. */
 window.HY = {
   formEndpoint: "",
   stripe: {
     drop: "",
     run: "",
     season: ""
-  },
-  social: {
-    instagram: "",
-    tiktok: ""
   }
 };

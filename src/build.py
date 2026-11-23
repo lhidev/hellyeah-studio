@@ -47,6 +47,7 @@ def main() -> None:
         "logo": "https://hellyeah.studio/apple-touch-icon.png",
         "image": "https://hellyeah.studio/og-image.png",
         "email": "hello@hellyeah.studio",
+        "founder": {"@type": "Person", "name": "Dustin Bauman"},
         "description": "AI product video and video ads for DTC brands: larger-than-life hero films and cutdowns for organic social, Meta and TikTok, made in Higgsfield.",
         "areaServed": "Worldwide",
         "knowsAbout": [

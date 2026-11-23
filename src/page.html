@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/hero-temp-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="media/one-scoop-poster.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v={{ASSET_V}}">
 <link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}">
 <script>
@@ -47,6 +47,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <nav class="nav-desk" aria-label="Main">
     <ul class="mono">
       <li><a href="#work">Work</a></li>
+      <li><a href="#founder">Studio</a></li>
       <li><a href="#process">How it works</a></li>
       <li><a href="#cards">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -61,54 +62,57 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
     <a href="#work"><span>01</span> Work</a>
-    <a href="#process"><span>02</span> How it works</a>
-    <a href="#cards"><span>03</span> Pricing</a>
-    <a href="#faq"><span>04</span> FAQ</a>
-    <a href="#test"><span>05</span> Free test shot</a>
+    <a href="#founder"><span>02</span> Studio</a>
+    <a href="#process"><span>03</span> How it works</a>
+    <a href="#cards"><span>04</span> Pricing</a>
+    <a href="#faq"><span>05</span> FAQ</a>
+    <a href="#test"><span>06</span> Free test shot</a>
   </nav>
 </div>
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-media">
-    <!-- SWAP hero poster: media/hero-temp-poster.jpg (also the preload in the head).
-         SWAP hero video. One source while desktop and mobile share the temp file.
-         When the masters exist, replace the source with both lines:
-         <source media="(min-width: 900px)" src="media/flagship-16x9.mp4" type="video/mp4">
-         <source src="media/flagship-9x16.mp4" type="video/mp4">
-         16:9 at least 1920 wide, 9:16 at 1080×1920, 8–15s seamless H.264, about 3–6 MB. -->
-    <img class="poster" src="media/hero-temp-poster.jpg" width="720" height="1280" alt="" fetchpriority="high">
-    <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="media/hero-temp-poster.jpg" width="720" height="1280" aria-label="Placeholder showreel. An AI-generated shot of a black foil pack dropping inside a gold-lit vending machine. The FT mark is temporary.">
-      <source src="media/hero-temp.mp4" type="video/mp4">
-    </video>
-    <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-ambient" aria-hidden="true">
+    <img src="media/one-scoop-ambient.jpg" alt="" width="96" height="170">
+    <canvas width="48" height="86"></canvas>
   </div>
-  <div class="letterbox t" aria-hidden="true"></div>
-  <div class="letterbox b" aria-hidden="true"></div>
-  <div class="slate">
-    <p class="chip">Temp clip · FT pack</p>
-    <div class="credit mono">
-      <div><span class="dot" aria-hidden="true"></span>Now playing</div>
-      <div><b>Reel 00 · “The Drop”</b></div>
-      <div>Dir. Hell Yeah Studio</div>
-      <div>Made in Higgsfield · no crew · no shoot</div>
-    </div>
-    <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
-  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <!--
+    ONE SCOOP hero. Vertical only (1080×1918 and 720×1278). There is no 16:9 cut.
+    Do not stretch this clip. Desktop plays it inside the 9:16 gate; mobile is full-bleed.
+    Drop-in, same filenames:
+      media/one-scoop-1080x1920.mp4   desktop source. JS sets it after first paint.
+      media/one-scoop-720x1280.mp4    mobile source.
+      media/one-scoop-poster.jpg      poster, LCP image, and the head preload.
+      media/one-scoop-ambient.jpg     tiny blurred fill behind the desktop gate.
+    Or change the two data-src attributes, the poster, and the preload together.
+    Regenerate the ambient fill when the poster changes:
+      ffmpeg -y -i media/one-scoop-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/one-scoop-ambient.jpg
+  -->
   <div class="hero-in">
-    <p class="hero-eyebrow mono">For DTC brands · organic + paid</p>
-    <h1 class="disp" id="h1">
-      <span class="ln"><span>AI product video</span></span>
-      <span class="ln"><span>that gets a</span></span>
-      <span class="ln"><span class="it">hell yeah.</span></span>
-    </h1>
-    <div class="hero-row">
-      <p class="lede">Your product deserves better than a ring light. We make <b>larger-than-life product films</b> for DTC brands: the kind of shot that used to take a crew, a location and $40k. Cut for organic social and paid ads, and built to <b>sell the damn thing.</b></p>
+    <div class="hero-copy">
+      <p class="hero-eyebrow mono">DTC brands · organic + paid</p>
+      <h1 class="disp" id="h1">
+        <span class="ln"><span>AI product video</span></span>
+        <span class="ln"><span>that gets a</span></span>
+        <span class="ln"><span class="it">hell yeah.</span></span>
+      </h1>
+      <p class="lede">Ring lights are how products disappear. We make <b>larger-than-life product films</b> for DTC brands: the shot that used to take a crew, a location and $40k. Cut for organic and paid. Built to <b>sell the damn thing.</b></p>
       <div class="ctas">
         <a class="btn" href="#test">Get a free 5-sec test shot <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#cards">See pricing</a>
       </div>
+      <div class="hero-tools">
+        <p class="now-playing mono"><i aria-hidden="true"></i>One Scoop · Hell Yeah Protein</p>
+        <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
+      </div>
     </div>
+    <figure class="film-gate">
+      <img class="poster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
+      <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
+      <span class="gate-marks" aria-hidden="true"></span>
+      <figcaption class="gate-slug mono"><span class="gate-rec"><i aria-hidden="true"></i>Rec</span><span>001</span><span>One Scoop</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -122,7 +126,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
     <p class="eyebrow mono reveal">Hell no → hell yeah</p>
-    <h2 class="big disp reveal" id="h-why">Your ads look like <br>everybody <span class="it red">else’s.</span></h2>
+    <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
   <div class="turn" data-turn>
     <div class="turn-sticky">
@@ -137,10 +141,10 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <div class="vs no">
       <h3 class="disp">Hell no</h3>
       <ul>
-        <li>The same packshot on the same kitchen counter</li>
+        <li>The same packshot on the same rented counter</li>
         <li>UGC that looks exactly like the brand you’re trying to beat</li>
         <li>Six weeks and $40k for one shoot day. Then it rains.</li>
-        <li>Ads that collect likes and sell nothing</li>
+        <li>Ads that get watched and sell nothing</li>
       </ul>
     </div>
     <div class="vs yes">
@@ -149,8 +153,29 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <li>Your can splitting a tidal wave. Your candle burning on the moon.</li>
         <li>The impossible moment in the first two seconds, so the thumb stops</li>
         <li>A finished hero film in about a week. No location, no weather, no reshoots.</li>
-        <li>Cut for Reels, TikTok, Stories and Meta ads, with the hook and the offer built in</li>
+        <li>Cut for Reels, TikTok, Stories and Meta, hook and offer already in the edit</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block founder" id="founder" aria-labelledby="h-founder">
+  <div class="founder-grid wrap">
+    <figure class="founder-frame reveal">
+      <div class="founder-plate">
+        <picture>
+          <source srcset="media/founder.webp" type="image/webp" width="1003" height="1254">
+          <img src="media/founder.jpg" width="1003" height="1254" alt="Dustin Bauman, founder of Hell Yeah Studio" loading="lazy" decoding="async">
+        </picture>
+        <span class="founder-tape mono">Founder · Tulsa</span>
+      </div>
+      <figcaption class="mono"><span>Dustin Bauman</span><span>01</span></figcaption>
+    </figure>
+    <div class="founder-copy">
+      <p class="eyebrow mono reveal">The founder</p>
+      <h2 class="disp reveal" id="h-founder">Dustin<br><span class="it red">Bauman.</span></h2>
+      <p class="founder-meta mono reveal">Tulsa, OK</p>
+      <p class="founder-bio reveal">Florida-born, Tulsa-made since 2026. I've spent 15 years in ecommerce, 6 in brand and web design, and the last 3 wiring AI into the way small teams actually work. <span class="beat it">Little bit redneck, little bit high tech.</span> I build for small brands because that's where one sharp move changes the whole game. Off the clock, I'm strumming a guitar and singing proudly out of key.</p>
     </div>
   </div>
 </section>
@@ -505,10 +530,10 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <div class="test-copy">
       <p class="eyebrow mono">Free · no call · no catch</p>
       <h2 class="disp" id="h-test">5 seconds. <br>Your product. <br><span class="it">On us.</span></h2>
-      <p class="sub">Drop a product link. We’ll make a 5-second AI shot of it doing something it’s never done and email it to you. If you don’t say “hell yeah” out loud, ignore us forever.</p>
-      <p class="fine mono">One test shot per brand, made from your public product photos. Email only, no sales calls. We never post it without your OK.</p>
+      <p class="test-lede">Drop a product link. We’ll cut a 5-second shot of it doing something it has never done, and email you the file. If you don’t say “hell yeah” out loud, ignore us forever.</p>
+      <p class="fine mono">One per brand, made from your public product photos. Email only, no sales call, and we never post it without a yes.</p>
     </div>
-    <!-- Form posts to js/config.js → formEndpoint. Empty means preview only. -->
+    <!-- Form posts to js/config.js → formEndpoint. Any POST url. Not MailerLite. Empty means preview only. -->
     <form class="shot" id="shotForm" action="#" method="post" novalidate aria-label="Request a free 5-second test shot">
       {{STAMP}}
       <div class="sheet-head mono"><span>Test shot 00</span><span class="chip">Not connected</span></div>
@@ -548,8 +573,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <span class="seal-sm">{{STAMPSM}} © 2026 Hell Yeah Studio · hellyeah.studio</span>
     <nav aria-label="Footer">
       <a href="mailto:hello@hellyeah.studio">hello@hellyeah.studio</a>
-      <span class="soon" data-social="instagram" title="Profile not linked yet">Instagram</span>
-      <span class="soon" data-social="tiktok" title="Profile not linked yet">TikTok</span>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </nav>
