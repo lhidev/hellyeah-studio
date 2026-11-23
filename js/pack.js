@@ -179,7 +179,10 @@
 
   function setTear(value) {
     tear = Math.max(0, Math.min(1, value));
-    if (visual) visual.style.setProperty("--tear", tear.toFixed(4));
+    if (visual) {
+      visual.style.setProperty("--tear", tear.toFixed(4));
+      visual.classList.toggle("is-torn", tear > 0.02);
+    }
     if (tearEl) {
       var pct = Math.round(tear * 100);
       tearEl.setAttribute("aria-valuenow", String(pct));
@@ -200,13 +203,28 @@
     }
     requestAnimationFrame(frame);
   }
+  function flyHalf(el, x, y, rot) {
+    if (!el || !el.animate) return;
+    var from = getComputedStyle(el).transform;
+    if (!from || from === "none") from = "translate(0, 0)";
+    var pose = "translate(" + x + ", " + y + ") rotate(" + rot + "deg)";
+    el.animate([
+      { transform: from, opacity: 1 },
+      { transform: pose, opacity: 1, offset: 0.62 },
+      { transform: pose, opacity: 0 }
+    ], { duration: 880, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" });
+  }
   function openPack() {
     if (opened) return;
     opened = true;
     tear = 1;
     if (visual) visual.style.setProperty("--tear", "1");
-    section.classList.add("is-flicking");
-    requestAnimationFrame(function () { section.classList.add("is-open"); });
+    flyHalf(visual && visual.querySelector(".foil-peel"), "-46%", "-42%", -32);
+    flyHalf(visual && visual.querySelector(".foil-stay"), "40%", "48%", 28);
+    section.classList.add("is-open");
+    later(function () {
+      if (visual) visual.classList.add("is-split");
+    }, 920);
     if (pullBtn) pullBtn.hidden = false;
     if (tearEl) tearEl.tabIndex = -1;
     save("pull:" + pulled);
@@ -221,7 +239,7 @@
     if (!pullBtn) return;
     var card = stack && stack.querySelector(".card.is-down");
     var label = pullBtn.querySelector(".label");
-    if (!card) {
+    if (!opened || !card) {
       pullBtn.hidden = true;
       return;
     }
@@ -357,6 +375,7 @@
       visual.style.opacity = "";
       visual.style.transform = "";
       visual.style.removeProperty("--tear");
+      visual.classList.remove("is-torn", "is-split");
     }
     setTear(0);
     if (tearEl) tearEl.tabIndex = 0;
@@ -412,8 +431,9 @@
     var speed = Math.abs(event.clientY - drag.lastY);
     drag.lastY = event.clientY;
     if (!drag.pull) {
-      var height = (visual && visual.getBoundingClientRect().height) || 1;
-      setTear(drag.tear + dy / (height * 0.7));
+      var rect = visual ? visual.getBoundingClientRect() : { top: 0, height: 1 };
+      var y = rect.height ? (event.clientY - rect.top) / rect.height : 0;
+      setTear((y - 0.08) / 0.48);
       crinkle(speed);
     } else if (drag.card) {
       var lift = Math.max(-240, Math.min(28, dy));

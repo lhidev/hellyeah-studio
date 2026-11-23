@@ -292,12 +292,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
             <source srcset="media/pack/pack.avif" type="image/avif">
             <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
+          <svg class="jag" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#f6f1e8" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4V10H0Z"/><path fill="none" stroke="#fff" stroke-width="0.7" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4"/></svg>
         </div>
         <div class="foil-peel">
           <picture>
             <source srcset="media/pack/pack.avif" type="image/avif">
             <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
+          <svg class="jag" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#f6f1e8" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4V10H0Z"/><path fill="none" stroke="#fff" stroke-width="0.7" d="M0 5.2 4.5 1.2 9 6.8 14.5 2 20 7.6 26.5 1 33 6.4 39.5 2.2 46 8 53 1.4 60 6.6 67 2 74 7.8 81 1.6 88 6.2 94 2.4 100 5.4"/></svg>
         </div>
         <div class="crack" aria-hidden="true"></div>
       </div>
@@ -325,7 +327,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <i style="--dx:152px;--dy:-70px"></i>
       </div>
     </div>
-    <p class="pack-hint mono" id="packHint">Drag the tear strip down. Tap the pack, or press Enter.</p>
+    <p class="pack-hint mono" id="packHint">Drag down to rip the pack in half. Tap it, or press Enter.</p>
     <button class="btn sm" type="button" id="packRip">Rip the pack <span class="ar" aria-hidden="true">→</span></button>
     <button class="btn" type="button" id="pullNext" hidden><span class="label">Pull the next card</span> <span class="ar" aria-hidden="true">→</span></button>
     <div class="deck" id="deck">
@@ -465,6 +467,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     var visual = document.getElementById("packVisual");
     if (visual) visual.style.setProperty("--tear", "1");
     section.classList.add("is-open");
+    if (visual) visual.classList.add("is-split");
     var pull = document.getElementById("pullNext");
     if (pull && n < cards.length) pull.hidden = false;
     var tear = document.getElementById("tear");

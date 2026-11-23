@@ -85,6 +85,7 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
   z-index: 2;
   aspect-ratio: 720 / 1716;
   pointer-events: none;
+  overflow: visible;
 }
 .foil-stay,
 .foil-peel { position: absolute; inset: 0; background: #8d1a12; }
@@ -97,12 +98,58 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
   object-fit: cover;
   pointer-events: none;
 }
-.foil-stay { z-index: 1; clip-path: inset(calc(var(--tear) * 74%) 0 0 0); }
-.foil-peel {
-  z-index: 2;
-  clip-path: inset(0 0 calc(100% - var(--tear) * 74%) 0);
-  transform: translate3d(calc(var(--tear) * -8%), calc(var(--tear) * 32%), 0) rotate(calc(var(--tear) * -7deg));
-  transform-origin: 50% 8%;
+.foil-stay { z-index: 1; clip-path: inset(100% 0 0 0); }
+.foil-peel { z-index: 2; transform-origin: 50% 100%; }
+.foil-stay { transform-origin: 50% 0%; }
+.pack-visual { --rip: calc(8% + var(--tear) * 46%); }
+.pack-visual.is-torn .foil-peel {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(var(--rip) - 2.4%),
+    93% calc(var(--rip) + 3.4%),
+    85% calc(var(--rip) - 2.8%),
+    77% calc(var(--rip) + 3.8%),
+    68% calc(var(--rip) - 1.6%),
+    59% calc(var(--rip) + 4.2%),
+    50% calc(var(--rip) - 3.2%),
+    41% calc(var(--rip) + 2.6%),
+    32% calc(var(--rip) - 3.6%),
+    23% calc(var(--rip) + 3%),
+    14% calc(var(--rip) - 2.2%),
+    6% calc(var(--rip) + 3.5%),
+    0 calc(var(--rip) + 0.4%)
+  );
+  transform:
+    translate3d(calc(var(--tear) * -8%), calc(var(--tear) * -26%), 0)
+    rotate(calc(var(--tear) * -9deg));
+}
+.pack-visual.is-torn .foil-stay {
+  clip-path: polygon(
+    0 calc(var(--rip) + 0.4%),
+    6% calc(var(--rip) + 3.5%),
+    14% calc(var(--rip) - 2.2%),
+    23% calc(var(--rip) + 3%),
+    32% calc(var(--rip) - 3.6%),
+    41% calc(var(--rip) + 2.6%),
+    50% calc(var(--rip) - 3.2%),
+    59% calc(var(--rip) + 4.2%),
+    68% calc(var(--rip) - 1.6%),
+    77% calc(var(--rip) + 3.8%),
+    85% calc(var(--rip) - 2.8%),
+    93% calc(var(--rip) + 3.4%),
+    100% calc(var(--rip) - 2.4%),
+    100% 100%,
+    0 100%
+  );
+  transform:
+    translate3d(calc(var(--tear) * 8%), calc(var(--tear) * 24%), 0)
+    rotate(calc(var(--tear) * 8deg));
+}
+.jag { display: none; }
+.pack-visual.is-torn .foil-peel,
+.pack-visual.is-torn .foil-stay {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)) drop-shadow(0 3px 0 rgba(20, 0, 0, 0.45));
 }
 .foil-stay::after,
 .foil-peel::after {
@@ -123,36 +170,15 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
 .pack-visual.is-hot .foil-peel::after,
 .pack-visual.is-dragging .foil-stay::after,
 .pack-visual.is-dragging .foil-peel::after { animation: none; }
-.pack-visual.is-dragging .foil-peel { will-change: transform; }
+.pack-visual.is-dragging .foil-peel,
+.pack-visual.is-dragging .foil-stay { will-change: transform; }
 @keyframes sheen-sweep {
   0%, 100% { --mx: 24%; --my: 16%; }
   50% { --mx: 74%; --my: 42%; }
 }
-.pull.is-flicking .foil-stay,
-.pull.is-flicking .foil-peel {
-  transition: transform 0.5s var(--ease), opacity 0.4s ease;
-}
-.pull.is-open .foil-peel {
-  transform: translate3d(-48%, 60%, 0) rotate(-24deg);
-  opacity: 0;
-}
-.pull.is-open .foil-stay {
-  transform: translate3d(30%, 46%, 0) rotate(16deg);
-  opacity: 0;
-}
-.crack {
-  position: absolute;
-  left: 5%;
-  right: 5%;
-  top: calc(var(--tear) * 74%);
-  height: 14px;
-  transform: translateY(-50%);
-  z-index: 4;
-  pointer-events: none;
-  opacity: clamp(0, calc(var(--tear) * 5), 1);
-  background: linear-gradient(90deg, transparent, #fff 12%, #fff7ea 50%, #fff 88%, transparent);
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
-}
+.pack-visual.is-split .foil { visibility: hidden; }
+.crack { display: none; }
+.pack-visual.is-torn .tear-line { opacity: 0; }
 .pull.is-open .crack,
 .pull.is-open .tear { opacity: 0; pointer-events: none; }
 .pull.is-clear .pack-visual {
