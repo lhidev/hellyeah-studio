@@ -52,7 +52,7 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 | Hero, mobile | `data-src-mobile` on `#heroVid` | `media/one-scoop-720x1280.mp4` |
 | Hero ambient fill | desktop background only | `media/one-scoop-ambient.jpg` |
 | Founder photo | comment in `#founder` | `media/founder.jpg` (not shipped) |
-| Founder city and bio | the lines marked placeholder in `#founder` | Dustin Bauman’s real city and bio |
+| Founder city and bio | `#founder` in `src/page.html` | Set. Tulsa, OK, and Dustin’s bio. |
 | Portfolio tile | that tile’s `<video>` or `<img>` | the temp file on that line |
 | Before / after | `#ba` in `src/page.html` | the flat still and `media/after-temp.jpg` |
 | OG image | replace the file `og-image.png` | 1200×630 |
@@ -78,7 +78,7 @@ Hero film is One Scoop, vertical only (no 16:9 master). Desktop shows the 1080 f
 Do not invent client names, quotes, or results.
 
 - The hero is the One Scoop film (Hell Yeah Protein), vertical 9:16 only. Tiles 01–02 are still the FT pack-drop test (`media/hero-temp.mp4`). Tiles 03–05 are empty category slots.
-- The founder section is Dustin Bauman. Photo, city, and bio are placeholders. Don’t invent them.
+- The founder section is Dustin Bauman, Tulsa, OK, with his bio. The portrait is still a placeholder (`media/founder.jpg`).
 - The before side of the slider is an illustration. The after side is the same temp vending still.
 - `og-image.png` is a stand-in until a frame from the flagship reel exists.
 - Terms and Privacy are labeled placeholders, not legal documents.
