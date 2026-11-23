@@ -1,0 +1,469 @@
+(function () {
+  const reduce = document.documentElement.classList.contains("reduce");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const HY = window.HY || { formEndpoint: "", stripe: {}, social: {} };
+
+  const nav = $("#nav");
+  const progress = $("#progress");
+  const turn = $("[data-turn]");
+  const hero = $("#heroVid");
+  const poster = $(".hero-media .poster");
+  let ticking = false;
+
+  function heroInView() {
+    if (!hero) return false;
+    const r = hero.getBoundingClientRect();
+    return r.bottom > 80 && r.top < window.innerHeight * 0.85;
+  }
+
+  function syncHero() {
+    if (!hero) return;
+    const paused = document.body.classList.contains("motion-off") || reduce;
+    if (paused || !heroInView()) hero.pause();
+    else hero.play().catch(function () {});
+  }
+
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    if (nav) nav.classList.toggle("solid", y > 20);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    }
+    if (turn && !reduce) {
+      const rect = turn.getBoundingClientRect();
+      const span = turn.offsetHeight - window.innerHeight;
+      const p = span <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / span));
+      turn.style.setProperty("--strike", String(Math.min(1, p / 0.42)));
+      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.28) / 0.42))));
+    }
+    syncHero();
+  }
+
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      onScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+  onScroll();
+
+  if (hero) {
+    hero.muted = true;
+    hero.addEventListener("playing", function () {
+      if (poster) poster.classList.add("is-gone");
+    });
+    if (reduce) {
+      hero.removeAttribute("autoplay");
+      hero.pause();
+    }
+  }
+
+  const motionBtn = $("#motionToggle");
+  function setMotion(off) {
+    document.body.classList.toggle("motion-off", off);
+    if (motionBtn) {
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+      motionBtn.textContent = off ? "Play motion" : "Pause motion";
+    }
+    $$("video").forEach(function (v) { if (off) v.pause(); });
+    if (!off) syncHero();
+  }
+  if (reduce) setMotion(true);
+  if (motionBtn) {
+    motionBtn.addEventListener("click", function () {
+      setMotion(!document.body.classList.contains("motion-off"));
+    });
+  }
+
+  const groups = new Map();
+  $$(".reveal").forEach(function (el) {
+    const key = el.parentElement;
+    if (!groups.has(key)) groups.set(key, 0);
+    const i = groups.get(key);
+    groups.set(key, i + 1);
+    if (i) el.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
+  });
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("on");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -4% 0px" });
+    $$(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    $$(".reveal").forEach(function (el) { el.classList.add("on"); });
+  }
+
+  const menu = $("#menu");
+  const menuBtn = $(".menu-btn");
+  const main = $("main");
+  const footer = $("footer.site");
+  function setMenu(open) {
+    if (!menu || !menuBtn) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Close" : "Menu";
+    document.body.classList.toggle("menu-open", open);
+    if (main) main.inert = open;
+    if (footer) footer.inert = open;
+    const logo = $(".logo");
+    const cta = $("#navCta");
+    const desk = $(".nav-desk");
+    if (logo) logo.inert = open;
+    if (cta) cta.inert = open;
+    if (desk) desk.inert = open;
+    if (open) {
+      const first = menu.querySelector("a");
+      if (first) first.focus();
+    }
+  }
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", function () {
+      setMenu(menu.hidden);
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+      if (e.key !== "Tab" || menu.hidden) return;
+      const items = [menuBtn].concat($$("a", menu));
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  $$(".tile video").forEach(function (video) {
+    const tile = video.closest(".tile");
+    const play = function () {
+      if (reduce || document.body.classList.contains("motion-off")) return;
+      video.play().catch(function () {});
+    };
+    const stop = function () { video.pause(); };
+    if (touch && "IntersectionObserver" in window) {
+      const vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) play();
+          else stop();
+        });
+      }, { threshold: 0.55 });
+      vio.observe(tile);
+    } else if (tile) {
+      tile.addEventListener("pointerenter", play);
+      tile.addEventListener("pointerleave", stop);
+    }
+  });
+
+  const cur = $(".cur");
+  if (cur && fine && !reduce) {
+    let x = 0;
+    let y = 0;
+    let cx = 0;
+    let cy = 0;
+    let on = false;
+    let raf = 0;
+    function loop() {
+      cx += (x - cx) * 0.22;
+      cy += (y - cy) * 0.22;
+      const scale = on ? 1 : 0;
+      cur.style.transform = "translate3d(" + (cx - 39) + "px," + (cy - 39) + "px,0) scale(" + scale + ")";
+      if (on || Math.abs(x - cx) > 0.6 || Math.abs(y - cy) > 0.6) raf = requestAnimationFrame(loop);
+      else raf = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    window.addEventListener("pointermove", function (e) {
+      x = e.clientX;
+      y = e.clientY;
+      if (on) kick();
+    }, { passive: true });
+    $$("[data-cur]").forEach(function (el) {
+      el.addEventListener("pointerenter", function () {
+        on = true;
+        cur.textContent = el.getAttribute("data-cur") || "Play";
+        kick();
+      });
+      el.addEventListener("pointerleave", function () { on = false; kick(); });
+    });
+  }
+
+  const ba = $("#ba");
+  if (ba) {
+    let sweep = 0;
+    const set = function (p) {
+      p = Math.max(2, Math.min(98, p));
+      ba.style.setProperty("--x", p.toFixed(2));
+      const shown = Math.round(p);
+      ba.setAttribute("aria-valuenow", String(shown));
+      ba.setAttribute("aria-valuetext", shown + " percent toward the film");
+    };
+    let drag = false;
+    const fromEvent = function (e) {
+      const rect = ba.getBoundingClientRect();
+      set(((e.clientX - rect.left) / rect.width) * 100);
+    };
+    ba.addEventListener("pointerdown", function (e) {
+      drag = true;
+      sweep += 1;
+      ba.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    ba.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "mouse" && !drag) return;
+      if (!drag) return;
+      fromEvent(e);
+    });
+    ba.addEventListener("pointerup", function () { drag = false; });
+    ba.addEventListener("pointercancel", function () { drag = false; });
+    ba.addEventListener("keydown", function (e) {
+      const current = parseFloat(getComputedStyle(ba).getPropertyValue("--x")) || 62;
+      if (e.key === "ArrowLeft") { e.preventDefault(); set(current - 5); }
+      if (e.key === "ArrowRight") { e.preventDefault(); set(current + 5); }
+      if (e.key === "Home") { e.preventDefault(); set(2); }
+      if (e.key === "End") { e.preventDefault(); set(98); }
+    });
+    if (!reduce && "IntersectionObserver" in window) {
+      const bio = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          obs.disconnect();
+          const token = ++sweep;
+          const from = 78;
+          const to = 54;
+          const start = performance.now();
+          const tick = function (now) {
+            if (token !== sweep) return;
+            const t = Math.min(1, (now - start) / 900);
+            const eased = 1 - Math.pow(1 - t, 3);
+            set(from + (to - from) * eased);
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.4 });
+      bio.observe(ba);
+    }
+  }
+
+  const deck = $("#deck");
+  const rerip = $("#rerip");
+  function deal() {
+    if (!deck || reduce) return;
+    deck.classList.add("arming");
+    deck.classList.remove("ripped");
+    void deck.offsetWidth;
+    deck.classList.remove("arming");
+    window.setTimeout(function () { deck.classList.add("ripped"); }, 40);
+  }
+  if (deck && !reduce) {
+    deck.classList.add("arming");
+    deck.classList.remove("ripped");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        deck.classList.remove("arming");
+        if ("IntersectionObserver" in window) {
+          const dio = new IntersectionObserver(function (entries, obs) {
+            if (entries.some(function (e) { return e.isIntersecting; })) {
+              obs.disconnect();
+              deck.classList.add("ripped");
+            }
+          }, { threshold: 0.08 });
+          dio.observe(deck);
+        } else {
+          deck.classList.add("ripped");
+        }
+      });
+    });
+  }
+  if (rerip) rerip.addEventListener("click", deal);
+
+  if (fine && !reduce) {
+    $$(".card").forEach(function (card) {
+      const inner = $(".inner", card);
+      card.addEventListener("pointermove", function (e) {
+        if (!deck || !deck.classList.contains("ripped") || e.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        inner.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
+        inner.style.setProperty("--rx", ((0.5 - py) * 9).toFixed(2) + "deg");
+        card.style.setProperty("--hx", (px * 100).toFixed(1));
+        card.style.setProperty("--hy", (py * 100).toFixed(1));
+      });
+      card.addEventListener("pointerleave", function () {
+        inner.style.setProperty("--ry", "0deg");
+        inner.style.setProperty("--rx", "0deg");
+      });
+    });
+  }
+
+  $$("#faq details").forEach(function (item) {
+    const summary = $("summary", item);
+    const ans = $(".ans", item);
+    if (!summary || !ans || reduce) return;
+    summary.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (item.open) {
+        ans.style.height = ans.scrollHeight + "px";
+        requestAnimationFrame(function () { ans.style.height = "0px"; });
+        ans.addEventListener("transitionend", function done(ev) {
+          if (ev.propertyName !== "height") return;
+          item.open = false;
+          ans.style.height = "";
+          ans.removeEventListener("transitionend", done);
+        });
+      } else {
+        item.open = true;
+        ans.style.height = "0px";
+        const h = ans.scrollHeight;
+        requestAnimationFrame(function () { ans.style.height = h + "px"; });
+        ans.addEventListener("transitionend", function done(ev) {
+          if (ev.propertyName !== "height") return;
+          ans.style.height = "auto";
+          ans.removeEventListener("transitionend", done);
+        });
+      }
+    });
+  });
+
+  const modal = $("#modal");
+  let returnFocus = null;
+  function openModal(label) {
+    if (!modal) return;
+    returnFocus = document.activeElement;
+    const copy = $("#m-p");
+    if (copy) copy.textContent = "You picked " + label + ". This is where checkout goes.";
+    modal.showModal();
+  }
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      const box = $(".box", modal);
+      if (box && !box.contains(e.target)) modal.close();
+    });
+    modal.addEventListener("close", function () {
+      if (returnFocus && returnFocus.focus) returnFocus.focus();
+    });
+    $$("[data-close]", modal).forEach(function (btn) {
+      btn.addEventListener("click", function () { modal.close(); });
+    });
+  }
+  $$("[data-buy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const key = btn.getAttribute("data-offer");
+      const href = HY.stripe && key ? HY.stripe[key] : "";
+      if (href) {
+        window.location.assign(href);
+        return;
+      }
+      openModal(btn.getAttribute("data-buy") || "a card");
+    });
+  });
+
+  $$("[data-social]").forEach(function (el) {
+    const key = el.getAttribute("data-social");
+    const url = HY.social && key ? HY.social[key] : "";
+    if (!url) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = el.textContent;
+    el.replaceWith(link);
+  });
+
+  const form = $("#shotForm");
+  if (form && HY.formEndpoint) {
+    const chip = $(".sheet-head .chip", form);
+    if (chip) chip.remove();
+  }
+  function showError(input, message) {
+    const slot = document.getElementById(input.getAttribute("aria-describedby"));
+    if (slot) slot.textContent = message;
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+  function validate(formEl) {
+    let ok = true;
+    let first = null;
+    $$("input", formEl).forEach(function (input) {
+      if (input.name === "company") return;
+      const value = input.value.trim();
+      let message = "";
+      if (!value) message = "Required.";
+      else if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = "Use a real work email.";
+      else if (input.type === "url") {
+        try {
+          const url = new URL(value);
+          if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("bad");
+        } catch (err) {
+          message = "Include the full link, starting with https://";
+        }
+      }
+      showError(input, message);
+      if (message && ok) first = input;
+      if (message) ok = false;
+    });
+    if (first) first.focus();
+    return ok;
+  }
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const alert = $(".form-alert", form);
+      if (alert) alert.textContent = "";
+      if (!validate(form)) return;
+      const honey = form.querySelector("[name=company]");
+      const button = $("button[type=submit]", form);
+      const ok = $(".form-ok", form);
+      if (honey && honey.value) {
+        form.classList.add("is-sent");
+        if (ok) ok.textContent = "Got it. (Preview only. This form isn’t connected yet, so nothing was sent.)";
+        return;
+      }
+      if (!HY.formEndpoint) {
+        form.classList.add("is-sent");
+        if (button) button.disabled = true;
+        if (ok) ok.textContent = "Got it. (Preview only. This form isn’t connected yet, so nothing was sent.)";
+        return;
+      }
+      const label = button ? button.querySelector(".label") : null;
+      if (button) {
+        button.disabled = true;
+        if (label) label.textContent = "Sending";
+      }
+      fetch(HY.formEndpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      }).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        form.classList.add("is-sent");
+        if (ok) ok.textContent = "Got it. We’ll email the 5-second shot to that address.";
+      }).catch(function () {
+        if (button) {
+          button.disabled = false;
+          const label = button.querySelector(".label");
+          if (label) label.textContent = "Make my test shot";
+        }
+        if (alert) alert.textContent = "That didn’t send. Email hello@hellyeah.studio and we’ll make the shot anyway.";
+      });
+    });
+  }
+})();
