@@ -413,24 +413,20 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 .film-gate {
   position: relative;
   isolation: isolate;
-  margin: 0;
-  height: min(74svh, calc(100svh - var(--nav-h) - 112px));
-  width: calc(min(74svh, calc(100svh - var(--nav-h) - 112px)) * 1080 / 1918);
+  margin: 0 22px 22px 0;
+  height: min(70svh, calc(100svh - var(--nav-h) - 140px));
+  width: calc(min(70svh, calc(100svh - var(--nav-h) - 140px)) * 1080 / 1918);
   aspect-ratio: 1080 / 1918;
   background: #000;
+  border: 0;
+  outline: none;
+  box-shadow: 18px 18px 0 #ff3b1f;
   justify-self: end;
 }
-.film-gate::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: var(--red);
-  transform: translate(12px, 14px);
-}
+.film-gate::before { content: none; }
 @media (hover: hover) {
-  .js:not(.reduce) .film-gate::before { transition: transform 0.45s var(--ease); }
-  .js:not(.reduce) .film-gate:hover::before { transform: translate(7px, 8px); }
+  .js:not(.reduce) .film-gate { transition: box-shadow 0.45s var(--ease); }
+  .js:not(.reduce) .film-gate:hover { box-shadow: 10px 10px 0 #ff3b1f; }
 }
 .film-gate .poster,
 .film-gate video {
@@ -439,50 +435,51 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: #000;
 }
 .film-gate::after {
   content: "";
   position: absolute;
   z-index: 2;
-  inset: 8px;
-  border: 1px solid var(--red);
+  inset: 0;
+  border: 4px solid #ff3b1f;
   pointer-events: none;
 }
 .gate-marks {
   position: absolute;
   z-index: 3;
-  inset: 14px 14px 46px;
+  inset: 10px 10px 48px;
   pointer-events: none;
   background:
-    linear-gradient(var(--bone), var(--bone)) left top / 14px 1px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) left top / 1px 14px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) right top / 14px 1px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) right top / 1px 14px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) left bottom / 14px 1px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) left bottom / 1px 14px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) right bottom / 14px 1px no-repeat,
-    linear-gradient(var(--bone), var(--bone)) right bottom / 1px 14px no-repeat;
+    linear-gradient(#f2ede4, #f2ede4) left top / 22px 2px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) left top / 2px 22px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) right top / 22px 2px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) right top / 2px 22px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) left bottom / 22px 2px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) left bottom / 2px 22px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) right bottom / 22px 2px no-repeat,
+    linear-gradient(#f2ede4, #f2ede4) right bottom / 2px 22px no-repeat;
 }
 .gate-slug {
   position: absolute;
   z-index: 3;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   justify-content: space-between;
   gap: 8px;
   margin: 0;
-  padding: 6px 8px;
-  background: rgba(11, 11, 11, 0.86);
-  color: var(--bone);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  padding: 9px 10px;
+  background: #0b0b0b;
+  color: #f2ede4;
+  border-top: 4px solid #ff3b1f;
+  font-size: 12px;
+  letter-spacing: 0.16em;
 }
-.gate-rec { display: inline-flex; align-items: center; gap: 7px; }
-.gate-rec i { width: 6px; height: 6px; background: var(--red); flex: none; }
+.gate-rec { display: inline-flex; align-items: center; gap: 8px; }
+.gate-rec i { width: 8px; height: 8px; background: #ff3b1f; flex: none; }
 .film-gate .poster { transition: opacity 0.6s var(--ease); }
 .film-gate .poster.is-gone { opacity: 0; }
 .chip {
@@ -511,48 +508,43 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 @media (max-width: 899px) {
   .hero {
     display: block;
-    min-height: 100svh;
-    padding: 0;
+    min-height: 0;
+    padding: calc(var(--nav-h) + 18px) var(--pad) 28px;
+    overflow: visible;
     background: var(--ink);
   }
   .hero-ambient, .hero-scrim { display: none; }
   .hero-in {
-    display: grid;
-    grid-template-rows: minmax(180px, 1fr) auto;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     position: relative;
     width: 100%;
-    min-height: 100svh;
-    gap: 0;
+    min-height: 0;
+    gap: 20px;
   }
   .film-gate {
-    grid-row: 1;
+    order: -1;
     position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    aspect-ratio: auto;
+    align-self: flex-start;
+    width: min(72vw, 280px);
+    height: auto;
+    aspect-ratio: 1080 / 1918;
+    margin: 0 0 4px;
+    box-shadow: 14px 14px 0 #ff3b1f;
   }
-  .film-gate::before,
-  .gate-marks,
-  .gate-slug { display: none; }
-  .film-gate::after {
-    content: "";
-    inset: auto 0 0 0;
-    border: 0;
-    height: 48px;
-    background: linear-gradient(transparent, var(--ink));
-  }
+  .film-gate::after { border-width: 3px; }
+  .gate-slug { font-size: 11px; padding: 7px 8px; }
   .film-gate .poster,
-  .film-gate video { object-fit: cover; object-position: center 46%; }
+  .film-gate video { object-fit: cover; object-position: center center; }
   .hero-copy {
     grid-row: 2;
     position: relative;
     z-index: 2;
     width: 100%;
-    margin-top: -32px;
-    padding: 0 var(--pad) calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, transparent 0, var(--ink) 28px);
+    margin: 0;
+    padding: 0;
+    background: none;
   }
   .hero-eyebrow { margin-bottom: 8px; }
   .hero h1 { font-size: min(44px, calc(100cqi / 7.5)); }
@@ -731,11 +723,15 @@ section[id] { scroll-margin-top: 84px; }
   background: var(--ink);
   box-shadow: 12px 12px 0 var(--red);
 }
-.founder-plate picture,
-.founder-plate img { display: block; width: 100%; height: auto; }
+.founder-plate picture { display: block; width: 100%; max-width: 100%; }
 .founder-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
   aspect-ratio: 1003 / 1254;
   object-fit: cover;
+  object-position: center 20%;
   filter: contrast(1.04) saturate(0.92);
   box-shadow: 0 0 0 1px var(--red);
 }
