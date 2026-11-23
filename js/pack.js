@@ -1,4 +1,4 @@
-/* PACK_REV rip-middle vertical notch
+/* PACK_REV rip-foil silver edge
    Hell Yeah foil pack.
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
    Common → Rare → Holo. Skip, reduced motion, and a finished pack
@@ -199,7 +199,7 @@
       if (token !== animToken) return;
       var t = Math.min(1, (now - start) / ms);
       var eased = 1 - Math.pow(1 - t, 3);
-      var jog = Math.sin(t * Math.PI * 4) * 3.2;
+      var jog = Math.sin(t * Math.PI * 5) * 1.4;
       if (visual) visual.style.setProperty("--jog", jog.toFixed(2) + "%");
       setTear(from + (to - from) * eased);
       if (t < 1) requestAnimationFrame(frame);
@@ -224,6 +224,7 @@
     if (visual) visual.style.setProperty("--tear", "1");
     flyHalf(visual && visual.querySelector(".foil-left"), "-72%", "4%", -18);
     flyHalf(visual && visual.querySelector(".foil-right"), "72%", "6%", 16);
+    flyHalf(visual && visual.querySelector(".foil-body"), "0%", "62%", 7);
     section.classList.add("is-open");
     later(function () {
       if (visual) visual.classList.add("is-split");
@@ -442,7 +443,7 @@
       drag.depth = y;
       setTear((y - 0.04) / 0.68);
       if (visual) {
-        var jog = Math.max(-7, Math.min(7, (x - 0.5) * 16));
+        var jog = Math.max(-2.2, Math.min(2.2, (x - 0.5) * 6));
         visual.style.setProperty("--jog", jog.toFixed(2) + "%");
       }
       crinkle(speed);

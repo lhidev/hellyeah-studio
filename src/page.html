@@ -251,7 +251,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-middle" data-pack-rev="{{ASSET_V}}" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="{{ASSET_V}}" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -287,6 +287,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <div class="pack-play wrap" id="packPlay">
     <div class="pack-visual" id="packVisual">
       <div class="foil" id="foil">
+        <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
             <source srcset="media/pack/pack.avif" type="image/avif">
@@ -294,16 +295,30 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           </picture>
         </div>
         <div class="foil-left">
-          <picture>
-            <source srcset="media/pack/pack.avif" type="image/avif">
-            <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
-          </picture>
+          <div class="sheet">
+            <picture>
+              <source srcset="media/pack/pack.avif" type="image/avif">
+              <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            </picture>
+          </div>
+          <div class="lip" aria-hidden="true"></div>
         </div>
         <div class="foil-right">
-          <picture>
-            <source srcset="media/pack/pack.avif" type="image/avif">
-            <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
-          </picture>
+          <div class="sheet">
+            <picture>
+              <source srcset="media/pack/pack.avif" type="image/avif">
+              <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            </picture>
+          </div>
+          <div class="lip" aria-hidden="true"></div>
+        </div>
+        <div class="flecks" aria-hidden="true">
+          <i style="--fx:-16px;--fy:-20px;--d:0s"></i>
+          <i style="--fx:14px;--fy:-12px;--d:.04s"></i>
+          <i style="--fx:-10px;--fy:14px;--d:.02s"></i>
+          <i style="--fx:18px;--fy:8px;--d:.05s"></i>
+          <i style="--fx:-22px;--fy:2px;--d:.03s"></i>
+          <i style="--fx:8px;--fy:-24px;--d:.06s"></i>
         </div>
         <div class="crack" aria-hidden="true"></div>
       </div>
