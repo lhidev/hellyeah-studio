@@ -29,8 +29,8 @@
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero-temp-poster.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/pack.css">
+<link rel="stylesheet" href="css/site.css?v={{ASSET_V}}">
+<link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}">
 <script>
 document.documentElement.classList.add("js");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce");
@@ -251,7 +251,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-half" data-pack-rev="{{ASSET_V}}" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -547,8 +547,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js"></script>
-<script src="js/pack.js"></script>
-<script src="js/main.js"></script>
+<script src="js/config.js?v={{ASSET_V}}"></script>
+<script src="js/pack.js?v={{ASSET_V}}"></script>
+<script src="js/main.js?v={{ASSET_V}}"></script>
 </body>
 </html>

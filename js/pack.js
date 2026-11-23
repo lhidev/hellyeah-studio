@@ -1,4 +1,5 @@
-/* Hell Yeah foil pack.
+/* PACK_REV rip-half flyHalf is-torn
+   Hell Yeah foil pack.
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
    Common → Rare → Holo. Skip, reduced motion, and a finished pack
    all land on the static three-up. Session key: hy-pack.

@@ -5,6 +5,7 @@ Run from anywhere:  python3 src/build.py
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -132,6 +133,10 @@ def main() -> None:
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
     public_prices = {key: prices[key] for key in ("drop", "run", "season")}
     page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
+    digest = hashlib.sha256()
+    for rel in ("css/site.css", "css/pack.css", "js/config.js", "js/pack.js", "js/main.js"):
+        digest.update((ROOT / rel).read_bytes())
+    page = page.replace("{{ASSET_V}}", digest.hexdigest()[:12])
     leftover = re.findall(r"\{\{\w+\}\}", page)
     if leftover:
         raise SystemExit(f"unreplaced tokens: {leftover}")
