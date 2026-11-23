@@ -3,14 +3,17 @@
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
-  const HY = window.HY || { formEndpoint: "", stripe: {}, social: {} };
+  const HY = window.HY || { formEndpoint: "", stripe: {} };
 
   const nav = $("#nav");
   const progress = $("#progress");
   const turn = $("[data-turn]");
   const hero = $("#heroVid");
-  const poster = $(".hero-media .poster");
+  const poster = $(".film-gate .poster");
+  const heroWide = window.matchMedia("(min-width: 900px)");
   let ticking = false;
+  let heroSrc = "";
+  let ambientStarted = false;
 
   function heroInView() {
     if (!hero) return false;
@@ -18,11 +21,71 @@
     return r.bottom > 80 && r.top < window.innerHeight * 0.85;
   }
 
+  function motionOff() {
+    return document.body.classList.contains("motion-off");
+  }
+
   function syncHero() {
-    if (!hero) return;
-    const paused = document.body.classList.contains("motion-off") || reduce;
-    if (paused || !heroInView()) hero.pause();
+    if (!hero || !hero.getAttribute("src")) return;
+    if (motionOff() || !heroInView()) hero.pause();
     else hero.play().catch(function () {});
+  }
+
+  function heroFile() {
+    if (!hero) return "";
+    return heroWide.matches ? hero.getAttribute("data-src-desktop") : hero.getAttribute("data-src-mobile");
+  }
+
+  function startAmbient() {
+    if (ambientStarted || !hero || !heroWide.matches) return;
+    const canvas = $(".hero-ambient canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+    ambientStarted = true;
+    function tick() {
+      if (!motionOff() && heroWide.matches && hero.readyState >= 2 && !hero.paused) {
+        try {
+          ctx.drawImage(hero, 0, 0, canvas.width, canvas.height);
+          canvas.classList.add("is-on");
+        } catch (err) {}
+      }
+      window.setTimeout(tick, 140);
+    }
+    tick();
+  }
+
+  function attachHero() {
+    if (!hero || motionOff()) return;
+    const src = heroFile();
+    if (!src) return;
+    if (heroSrc === src && hero.getAttribute("src")) {
+      syncHero();
+      startAmbient();
+      return;
+    }
+    heroSrc = src;
+    if (poster) poster.classList.remove("is-gone");
+    hero.src = src;
+    function ready() {
+      hero.removeEventListener("canplay", ready);
+      syncHero();
+      startAmbient();
+    }
+    hero.addEventListener("canplay", ready);
+    window.setTimeout(syncHero, 400);
+  }
+
+  if (hero && "IntersectionObserver" in window) {
+    const heroWatch = new IntersectionObserver(function () { syncHero(); }, { threshold: [0, 0.2, 0.5] });
+    const heroSection = document.querySelector(".hero");
+    if (heroSection) heroWatch.observe(heroSection);
+  }
+
+  function bootHero() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(attachHero);
+    });
   }
 
   function onScroll() {
@@ -57,10 +120,6 @@
     hero.addEventListener("playing", function () {
       if (poster) poster.classList.add("is-gone");
     });
-    if (reduce) {
-      hero.removeAttribute("autoplay");
-      hero.pause();
-    }
   }
 
   const motionBtn = $("#motionToggle");
@@ -71,14 +130,28 @@
       motionBtn.textContent = off ? "Play motion" : "Pause motion";
     }
     $$("video").forEach(function (v) { if (off) v.pause(); });
-    if (!off) syncHero();
+    if (!off) attachHero();
   }
   if (reduce) setMotion(true);
   if (motionBtn) {
     motionBtn.addEventListener("click", function () {
-      setMotion(!document.body.classList.contains("motion-off"));
+      setMotion(motionOff() ? false : true);
     });
   }
+  if (document.readyState === "complete") bootHero();
+  else window.addEventListener("load", bootHero, { once: true });
+  heroWide.addEventListener("change", function () {
+    heroSrc = "";
+    if (motionOff()) {
+      if (hero) {
+        hero.removeAttribute("src");
+        hero.load();
+      }
+      if (poster) poster.classList.remove("is-gone");
+      return;
+    }
+    attachHero();
+  });
 
   const groups = new Map();
   $$(".reveal").forEach(function (el) {
@@ -154,7 +227,7 @@
   $$(".tile video").forEach(function (video) {
     const tile = video.closest(".tile");
     const play = function () {
-      if (reduce || document.body.classList.contains("motion-off")) return;
+      if (document.body.classList.contains("motion-off")) return;
       video.play().catch(function () {});
     };
     const stop = function () { video.pause(); };
@@ -374,18 +447,6 @@
       }
       openModal(btn.getAttribute("data-buy") || "a card");
     });
-  });
-
-  $$("[data-social]").forEach(function (el) {
-    const key = el.getAttribute("data-social");
-    const url = HY.social && key ? HY.social[key] : "";
-    if (!url) return;
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = el.textContent;
-    el.replaceWith(link);
   });
 
   const form = $("#shotForm");

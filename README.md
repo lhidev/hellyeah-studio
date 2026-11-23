@@ -33,7 +33,7 @@ python3 src/build.py
 | `src/build.py` | How the logo SVGs and structured data are inlined |
 | `css/site.css` | Layout, type, motion |
 | `js/main.js` | Interaction |
-| `js/config.js` | Form endpoint, Stripe Payment Links, social URLs |
+| `js/config.js` | Form endpoint and Stripe Payment Links |
 | `index.html` | Generated. Don’t edit by hand |
 | `fonts/` | Self-hosted OFL fonts. Archivo (condensed black display), Instrument Serif italic, JetBrains Mono |
 | `media/` | Hero, portfolio, before/after. All of it is temporary |
@@ -47,9 +47,12 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 
 | What | Where | Replace |
 | --- | --- | --- |
-| Hero poster | `src/page.html` preload + `.poster` `src` | `media/hero-temp-poster.jpg` |
-| Hero, desktop 16:9 | comment above the hero `<video>` | `media/flagship-16x9.mp4` |
-| Hero, mobile 9:16 | same comment | `media/flagship-9x16.mp4` |
+| Hero poster | `src/page.html` preload + `.poster` `src` | `media/one-scoop-poster.jpg` |
+| Hero, desktop | `data-src-desktop` on `#heroVid` | `media/one-scoop-1080x1920.mp4` |
+| Hero, mobile | `data-src-mobile` on `#heroVid` | `media/one-scoop-720x1280.mp4` |
+| Hero ambient fill | desktop background only | `media/one-scoop-ambient.jpg` |
+| Founder photo | `#founder` picture | `media/founder.jpg` and `media/founder.webp` |
+| Founder city and bio | `#founder` in `src/page.html` | Set. Tulsa, OK, and Dustin’s bio. |
 | Portfolio tile | that tile’s `<video>` or `<img>` | the temp file on that line |
 | Before / after | `#ba` in `src/page.html` | the flat still and `media/after-temp.jpg` |
 | OG image | replace the file `og-image.png` | 1200×630 |
@@ -57,11 +60,10 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 | The Drop, $1,800 | `js/config.js` → `stripe.drop` | Stripe Payment Link |
 | The Run, $5,000/mo | `js/config.js` → `stripe.run` | Stripe Payment Link |
 | The Season, $15,000 | `js/config.js` → `stripe.season` | Stripe Payment Link |
-| Instagram / TikTok | `js/config.js` → `social` | full profile URLs |
 
-Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. Social names stay plain text until a URL is set.
+Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. The form endpoint is any POST url. It is not a MailerLite form.
 
-Hero delivery, when it exists: 16:9 at least 1920 wide for desktop, 9:16 at 1080×1920 for mobile, 8–15 seconds, seamless loop, H.264, about 3–6 MB, plus a poster JPG. While both cuts are the same temp file, the page uses one `<source>` so the browser doesn’t download it twice.
+Hero film is One Scoop, vertical only (no 16:9 master). Desktop shows the 1080 file inside a 9:16 gate after first paint. Mobile full-bleeds the 720 file. Do not stretch it. Poster is `media/one-scoop-poster.jpg`. The tiny blurred desktop fill is `media/one-scoop-ambient.jpg`; regenerate it with the ffmpeg line in the hero comment if the poster changes. Founder photo, city, and bio are marked placeholders.
 
 ## Brand
 
@@ -75,7 +77,8 @@ Hero delivery, when it exists: 16:9 at least 1920 wide for desktop, 9:16 at 1080
 
 Do not invent client names, quotes, or results.
 
-- The hero and tiles 01–02 are an FT pack-drop test (`media/hero-temp.mp4`, 720×1280). Tiles 03–05 are empty category slots.
+- The hero is the One Scoop film (Hell Yeah Protein), vertical 9:16 only. Tiles 01–02 are still the FT pack-drop test (`media/hero-temp.mp4`). Tiles 03–05 are empty category slots.
+- The founder portrait is Dustin Bauman (`media/founder.jpg`). City is Tulsa, OK.
 - The before side of the slider is an illustration. The after side is the same temp vending still.
 - `og-image.png` is a stand-in until a frame from the flagship reel exists.
 - Terms and Privacy are labeled placeholders, not legal documents.

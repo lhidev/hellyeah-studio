@@ -5,6 +5,7 @@ Run from anywhere:  python3 src/build.py
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -42,6 +43,7 @@ def main() -> None:
         "logo": "https://hellyeah.studio/apple-touch-icon.png",
         "image": "https://hellyeah.studio/og-image.png",
         "email": "hello@hellyeah.studio",
+        "founder": {"@type": "Person", "name": "Dustin Bauman"},
         "description": "AI product video and video ads for DTC brands: larger-than-life hero films and cutdowns for organic social, Meta and TikTok, made in Higgsfield.",
         "areaServed": "Worldwide",
         "knowsAbout": [
@@ -107,6 +109,12 @@ def main() -> None:
         .replace("{{FAQ}}", items)
         .replace("{{JSONLD}}", ld)
     )
+    digest = hashlib.sha256()
+    for rel in ("css/site.css", "css/pack.css", "js/config.js", "js/pack.js", "js/main.js"):
+        asset = ROOT / rel
+        if asset.is_file():
+            digest.update(asset.read_bytes())
+    page = page.replace("{{ASSET_V}}", digest.hexdigest()[:12])
     leftover = re.findall(r"\{\{\w+\}\}", page)
     if leftover:
         raise SystemExit(f"unreplaced tokens: {leftover}")
