@@ -1,0 +1,30 @@
+{
+  "_comment": "Single source for offer prices. Edit this file, then run python3 src/build.py. Checkout URLs stay in js/config.js.",
+  "drop": {
+    "name": "The Drop",
+    "amount": 1800,
+    "display": "$1,800",
+    "cadence": "One-time",
+    "spoken": "eighteen hundred dollars, one time",
+    "buy": "The Drop · $1,800",
+    "cta": "Buy The Drop"
+  },
+  "run": {
+    "name": "The Run",
+    "amount": 5000,
+    "display": "$5,000",
+    "cadence": "Per month",
+    "spoken": "five thousand dollars per month",
+    "buy": "The Run · $5,000/mo",
+    "cta": "Start The Run"
+  },
+  "season": {
+    "name": "The Season",
+    "amount": 15000,
+    "display": "$15,000",
+    "cadence": "3 months",
+    "spoken": "fifteen thousand dollars for three months",
+    "buy": "The Season · $15,000",
+    "cta": "Book The Season"
+  }
+}
