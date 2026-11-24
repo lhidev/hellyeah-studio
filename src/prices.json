@@ -2,29 +2,29 @@
   "_comment": "Single source for offer prices. Edit this file, then run python3 src/build.py. Checkout URLs stay in js/config.js.",
   "drop": {
     "name": "The Drop",
-    "amount": 1800,
-    "display": "$1,800",
+    "amount": 750,
+    "display": "$750",
     "cadence": "One-time",
-    "spoken": "eighteen hundred dollars, one time",
-    "buy": "The Drop · $1,800",
+    "spoken": "seven hundred fifty dollars, one time",
+    "buy": "The Drop · $750",
     "cta": "Buy The Drop"
   },
-  "run": {
-    "name": "The Run",
-    "amount": 5000,
-    "display": "$5,000",
-    "cadence": "Per month",
-    "spoken": "five thousand dollars per month",
-    "buy": "The Run · $5,000/mo",
-    "cta": "Start The Run"
+  "pack": {
+    "name": "The Pack",
+    "amount": 1750,
+    "display": "$1,750",
+    "cadence": "One-time",
+    "spoken": "seventeen hundred fifty dollars, one time",
+    "buy": "The Pack · $1,750",
+    "cta": "Buy The Pack"
   },
-  "season": {
-    "name": "The Season",
-    "amount": 15000,
-    "display": "$15,000",
-    "cadence": "3 months",
-    "spoken": "fifteen thousand dollars for three months",
-    "buy": "The Season · $15,000",
-    "cta": "Book The Season"
+  "takeover": {
+    "name": "The Takeover",
+    "amount": 3500,
+    "display": "$3,500",
+    "cadence": "One-time",
+    "spoken": "thirty-five hundred dollars, one time, a two to three week sprint",
+    "buy": "The Takeover · $3,500",
+    "cta": "Book The Takeover"
   }
 }

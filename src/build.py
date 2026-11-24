@@ -29,8 +29,8 @@ def main() -> None:
     faq = json.loads((SRC / "faq.json").read_text())
     prices = json.loads((SRC / "prices.json").read_text())
     drop_price = prices["drop"]
-    run_price = prices["run"]
-    season_price = prices["season"]
+    pack_price = prices["pack"]
+    takeover_price = prices["takeover"]
     items = "\n".join(
         "      <details>"
         f'<summary><h3 class="q">{html.escape(q)}</h3>'
@@ -38,24 +38,15 @@ def main() -> None:
         f'<div class="ans"><p>{html.escape(a)}</p></div></details>'
         for q, a in faq
     )
-    def money_offer(name, description, url, price_obj, monthly=False):
-        node = {
+    def money_offer(name, description, url, price_obj):
+        return {
             "@type": "Offer",
             "name": name,
             "description": description,
             "url": url,
+            "price": str(price_obj["amount"]),
+            "priceCurrency": "USD",
         }
-        if monthly:
-            node["priceSpecification"] = {
-                "@type": "UnitPriceSpecification",
-                "price": str(price_obj["amount"]),
-                "priceCurrency": "USD",
-                "unitText": "MONTH",
-            }
-        else:
-            node["price"] = str(price_obj["amount"])
-            node["priceCurrency"] = "USD"
-        return node
 
     studio_id = "https://hellyeah.studio/#studio"
     person_id = "https://hellyeah.studio/#dustin-bauman"
@@ -127,22 +118,21 @@ def main() -> None:
                     "itemListElement": [
                         money_offer(
                             "The Drop",
-                            "One 15–30 second AI product film, plus cutdowns in 9:16, 4:5, and 1:1 and a 6-second cut.",
+                            "One 10–15 second AI product spot in 9:16 or 16:9, with storyboard and key-frame sign-off, cleared music and sound design, one still tweak and one edit tweak. About 5–7 business days.",
                             "https://hellyeah.studio/#offer-drop",
                             drop_price,
                         ),
                         money_offer(
-                            "The Run",
-                            "Three AI product films a month, plus cutdowns for organic and paid, planned as a content calendar.",
-                            "https://hellyeah.studio/#offer-run",
-                            run_price,
-                            monthly=True,
+                            "The Pack",
+                            "One 15–20 second hero plus three hook cutdowns in a shared world, cut 9:16 for Meta, TikTok, and Reels testing. Storyboard and key-frame sign-off, cleared music and sound design. About 10–14 days.",
+                            "https://hellyeah.studio/#offer-pack",
+                            pack_price,
                         ),
                         money_offer(
-                            "The Season",
-                            "A 3-month AI video campaign around one idea: a launch film, a planned rollout, and cutdowns for every placement.",
-                            "https://hellyeah.studio/#offer-season",
-                            season_price,
+                            "The Takeover",
+                            "A 2–3 week launch sprint: one 15–30 second flagship film, two to three 6–10 second ad cutdowns, and five to eight campaign stills. Storyboard, key-frame sign-off, full audio and SFX.",
+                            "https://hellyeah.studio/#offer-takeover",
+                            takeover_price,
                         ),
                     ],
                 },
@@ -218,20 +208,20 @@ def main() -> None:
         "DROP_SPOKEN": drop_price["spoken"],
         "DROP_BUY": drop_price["buy"],
         "DROP_CTA": drop_price["cta"],
-        "RUN_PRICE": run_price["display"],
-        "RUN_CADENCE": run_price["cadence"],
-        "RUN_SPOKEN": run_price["spoken"],
-        "RUN_BUY": run_price["buy"],
-        "RUN_CTA": run_price["cta"],
-        "SEASON_PRICE": season_price["display"],
-        "SEASON_CADENCE": season_price["cadence"],
-        "SEASON_SPOKEN": season_price["spoken"],
-        "SEASON_BUY": season_price["buy"],
-        "SEASON_CTA": season_price["cta"],
+        "PACK_PRICE": pack_price["display"],
+        "PACK_CADENCE": pack_price["cadence"],
+        "PACK_SPOKEN": pack_price["spoken"],
+        "PACK_BUY": pack_price["buy"],
+        "PACK_CTA": pack_price["cta"],
+        "TAKEOVER_PRICE": takeover_price["display"],
+        "TAKEOVER_CADENCE": takeover_price["cadence"],
+        "TAKEOVER_SPOKEN": takeover_price["spoken"],
+        "TAKEOVER_BUY": takeover_price["buy"],
+        "TAKEOVER_CTA": takeover_price["cta"],
     }
     for key, value in offer_tokens.items():
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
-    public_prices = {key: prices[key] for key in ("drop", "run", "season")}
+    public_prices = {key: prices[key] for key in ("drop", "pack", "takeover")}
     page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
     digest = hashlib.sha256()
     for rel in ("css/site.css", "css/pack.css", "js/config.js", "js/pack.js", "js/main.js"):
