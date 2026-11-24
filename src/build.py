@@ -29,8 +29,8 @@ def main() -> None:
     faq = json.loads((SRC / "faq.json").read_text())
     prices = json.loads((SRC / "prices.json").read_text())
     drop_price = prices["drop"]
-    run_price = prices["run"]
-    season_price = prices["season"]
+    pack_price = prices["pack"]
+    takeover_price = prices["takeover"]
     items = "\n".join(
         "      <details>"
         f'<summary><h3 class="q">{html.escape(q)}</h3>'
@@ -38,72 +38,161 @@ def main() -> None:
         f'<div class="ans"><p>{html.escape(a)}</p></div></details>'
         for q, a in faq
     )
-    org = {
+    def money_offer(name, description, url, price_obj):
+        return {
+            "@type": "Offer",
+            "name": name,
+            "description": description,
+            "url": url,
+            "price": str(price_obj["amount"]),
+            "priceCurrency": "USD",
+        }
+
+    studio_id = "https://hellyeah.studio/#studio"
+    person_id = "https://hellyeah.studio/#dustin-bauman"
+    website_id = "https://hellyeah.studio/#website"
+    page_id = "https://hellyeah.studio/#webpage"
+    video_id = "https://hellyeah.studio/#one-scoop"
+    # One Scoop master, probed from media/one-scoop-1080x1920.mp4:
+    # 1080×1918, 26.9s, no audio track. uploadDate is the commit that
+    # landed the flagship file in this repo (2026-11-23), not a guess.
+    graph = {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "@id": "https://hellyeah.studio/#studio",
-        "name": "Hell Yeah Studio",
-        "url": "https://hellyeah.studio/",
-        "logo": "https://hellyeah.studio/apple-touch-icon.png",
-        "image": "https://hellyeah.studio/og-image.png",
-        "email": "hello@hellyeah.studio",
-        "founder": {"@type": "Person", "name": "Dustin Bauman"},
-        "description": "AI product video and video ads for DTC brands: larger-than-life hero films and cutdowns for organic social, Meta and TikTok, made in Higgsfield.",
-        "areaServed": "Worldwide",
-        "knowsAbout": [
-            "AI product video",
-            "AI video ads",
-            "AI commercial production",
-            "Product video for DTC brands",
-        ],
-        "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Hell Yeah Studio offers",
-            "itemListElement": [
-                {
-                    "@type": "Offer",
-                    "name": "The Drop",
-                    "description": "One 15–30 second AI hero product film plus cutdowns",
-                    "price": str(drop_price["amount"]),
-                    "priceCurrency": "USD",
-                },
-                {
-                    "@type": "Offer",
-                    "name": "The Run",
-                    "description": "Three AI hero product films per month plus cutdowns, planned as a content calendar",
-                    "priceSpecification": {
-                        "@type": "UnitPriceSpecification",
-                        "price": str(run_price["amount"]),
-                        "priceCurrency": "USD",
-                        "unitText": "MONTH",
-                    },
-                },
-                {
-                    "@type": "Offer",
-                    "name": "The Season",
-                    "description": "A 3-month AI video campaign around one concept: launch film, rollout and cutdowns",
-                    "price": str(season_price["amount"]),
-                    "priceCurrency": "USD",
-                },
-            ],
-        },
-    }
-    fq = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
+        "@graph": [
             {
-                "@type": "Question",
-                "name": q,
-                "acceptedAnswer": {"@type": "Answer", "text": a},
-            }
-            for q, a in faq
+                "@type": "WebSite",
+                "@id": website_id,
+                "url": "https://hellyeah.studio/",
+                "name": "Hell Yeah Studio",
+                "description": "AI product video and video ads for DTC and ecommerce brands.",
+                "inLanguage": "en",
+                "publisher": {"@id": studio_id},
+            },
+            {
+                "@type": "WebPage",
+                "@id": page_id,
+                "url": "https://hellyeah.studio/",
+                "name": "AI Product Video & Ads for DTC Brands | Hell Yeah Studio",
+                "description": "Hell Yeah Studio makes AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels.",
+                "isPartOf": {"@id": website_id},
+                "about": {"@id": studio_id},
+                "primaryImageOfPage": {
+                    "@type": "ImageObject",
+                    "url": "https://hellyeah.studio/og-image.png",
+                    "width": 1200,
+                    "height": 630,
+                },
+                "video": {"@id": video_id},
+                "inLanguage": "en",
+            },
+            {
+                "@type": ["ProfessionalService", "Organization"],
+                "@id": studio_id,
+                "name": "Hell Yeah Studio",
+                "url": "https://hellyeah.studio/",
+                "logo": "https://hellyeah.studio/apple-touch-icon.png",
+                "image": "https://hellyeah.studio/og-image.png",
+                "email": "hello@hellyeah.studio",
+                "slogan": "AI product video that gets a hell yeah.",
+                "foundingDate": "2026",
+                "founder": {"@id": person_id},
+                "description": "Hell Yeah Studio is Dustin Bauman’s AI product video studio in Tulsa, Oklahoma. Hero films and cutdowns for DTC and ecommerce brands, for organic, Meta, TikTok, and Reels. No crew. No shoot.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Tulsa",
+                    "addressRegion": "OK",
+                    "addressCountry": "US",
+                },
+                "areaServed": "Worldwide",
+                "knowsAbout": [
+                    "AI product video",
+                    "AI video ads",
+                    "AI commercial production",
+                    "DTC and ecommerce product commercials",
+                    "Meta, TikTok, and Reels video ads",
+                    "No-shoot product film",
+                ],
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "AI product video and video ads",
+                    "itemListElement": [
+                        money_offer(
+                            "The Drop",
+                            "One 10–15 second AI product spot in 9:16 or 16:9, with storyboard and key-frame sign-off, cleared music and sound design, one still tweak and one edit tweak. About 5–7 business days.",
+                            "https://hellyeah.studio/#offer-drop",
+                            drop_price,
+                        ),
+                        money_offer(
+                            "The Pack",
+                            "One 15–20 second hero plus three hook cutdowns in a shared world, cut 9:16 for Meta, TikTok, and Reels testing. Storyboard and key-frame sign-off, cleared music and sound design. About 10–14 days.",
+                            "https://hellyeah.studio/#offer-pack",
+                            pack_price,
+                        ),
+                        money_offer(
+                            "The Takeover",
+                            "A 2–3 week launch sprint: one 15–30 second flagship film, two to three 6–10 second ad cutdowns, and five to eight campaign stills. Storyboard, key-frame sign-off, full audio and SFX.",
+                            "https://hellyeah.studio/#offer-takeover",
+                            takeover_price,
+                        ),
+                    ],
+                },
+            },
+            {
+                "@type": "Person",
+                "@id": person_id,
+                "name": "Dustin Bauman",
+                "jobTitle": "Founder",
+                "url": "https://hellyeah.studio/#founder",
+                "image": {
+                    "@type": "ImageObject",
+                    "url": "https://hellyeah.studio/media/founder.jpg",
+                    "width": 1003,
+                    "height": 1254,
+                },
+                "worksFor": {"@id": studio_id},
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Tulsa",
+                    "addressRegion": "OK",
+                    "addressCountry": "US",
+                },
+                "description": "Florida-born founder of Hell Yeah Studio, Tulsa-made since 2026. Fifteen years in ecommerce, six in brand and web design, three wiring AI into how small teams work.",
+            },
+            {
+                "@type": "VideoObject",
+                "@id": video_id,
+                "name": "One Scoop",
+                "description": "Flagship AI product film for Hell Yeah Protein, Chocolate Fury. A dark gym, a black tub and shaker, a scoop caught in the air. No dialogue.",
+                "thumbnailUrl": "https://hellyeah.studio/media/one-scoop-poster.jpg",
+                "contentUrl": "https://hellyeah.studio/media/one-scoop-1080x1920.mp4",
+                "uploadDate": "2026-11-23",
+                "duration": "PT26.9S",
+                "width": 1080,
+                "height": 1918,
+                "encodingFormat": "video/mp4",
+                "inLanguage": "en",
+                "publisher": {"@id": studio_id},
+                "creator": {"@id": person_id},
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://hellyeah.studio/#faq",
+                "url": "https://hellyeah.studio/#faq",
+                "isPartOf": {"@id": page_id},
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in faq
+                ],
+            },
         ],
     }
-    ld = "".join(
-        f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>\n'
-        for obj in (org, fq)
-    )
+    payload = json.dumps(graph, ensure_ascii=False).replace("<", "\\u003c")
+    json.loads(payload)
+    ld = f'<script type="application/ld+json">{payload}</script>\n'
     page = (
         page.replace("{{LOGO}}", frag("_nav.svgfrag"))
         .replace("{{FOOT}}", frag("_foot.svgfrag"))
@@ -119,20 +208,20 @@ def main() -> None:
         "DROP_SPOKEN": drop_price["spoken"],
         "DROP_BUY": drop_price["buy"],
         "DROP_CTA": drop_price["cta"],
-        "RUN_PRICE": run_price["display"],
-        "RUN_CADENCE": run_price["cadence"],
-        "RUN_SPOKEN": run_price["spoken"],
-        "RUN_BUY": run_price["buy"],
-        "RUN_CTA": run_price["cta"],
-        "SEASON_PRICE": season_price["display"],
-        "SEASON_CADENCE": season_price["cadence"],
-        "SEASON_SPOKEN": season_price["spoken"],
-        "SEASON_BUY": season_price["buy"],
-        "SEASON_CTA": season_price["cta"],
+        "PACK_PRICE": pack_price["display"],
+        "PACK_CADENCE": pack_price["cadence"],
+        "PACK_SPOKEN": pack_price["spoken"],
+        "PACK_BUY": pack_price["buy"],
+        "PACK_CTA": pack_price["cta"],
+        "TAKEOVER_PRICE": takeover_price["display"],
+        "TAKEOVER_CADENCE": takeover_price["cadence"],
+        "TAKEOVER_SPOKEN": takeover_price["spoken"],
+        "TAKEOVER_BUY": takeover_price["buy"],
+        "TAKEOVER_CTA": takeover_price["cta"],
     }
     for key, value in offer_tokens.items():
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
-    public_prices = {key: prices[key] for key in ("drop", "run", "season")}
+    public_prices = {key: prices[key] for key in ("drop", "pack", "takeover")}
     page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
     digest = hashlib.sha256()
     for rel in ("css/site.css", "css/pack.css", "js/config.js", "js/pack.js", "js/main.js"):

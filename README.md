@@ -57,9 +57,9 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 | Before / after | `#ba` in `src/page.html` | the flat still and `media/after-temp.jpg` |
 | OG image | replace the file `og-image.png` | 1200×630 |
 | Test-shot form | `js/config.js` → `formEndpoint` | a POST URL. Fields: `name`, `email`, `brand`, `product_url` |
-| The Drop, $1,800 | `js/config.js` → `stripe.drop` | Stripe Payment Link |
-| The Run, $5,000/mo | `js/config.js` → `stripe.run` | Stripe Payment Link |
-| The Season, $15,000 | `js/config.js` → `stripe.season` | Stripe Payment Link |
+| The Drop, $750 | `js/config.js` → `stripe.drop` | Stripe Payment Link |
+| The Pack, $1,750 | `js/config.js` → `stripe.pack` | Stripe Payment Link |
+| The Takeover, $3,500 | `js/config.js` → `stripe.takeover` | Stripe Payment Link |
 
 Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. The form endpoint is any POST url. It is not a MailerLite form.
 
@@ -68,7 +68,7 @@ Hero film is One Scoop, vertical only (no 16:9 master). Desktop shows the 1080 f
 ## Brand
 
 - Ink `#0B0B0B`, bone `#F2EDE4`, red `#FF3B1F`.
-- Gold `#C8A96A` is only on the holo card (The Season).
+- Gold `#C8A96A` is only on the holo card (The Takeover).
 - Wordmark: **HELL YE▲H**. The A is the notched delta from round 3, V2.
 - Favicon is the I2 solid mark. Card backs use the I2b outline. The test-shot seal is the I4a stamp. Tiny corners use I4 small.
 - Voice: film-studio restraint, rock-band attitude. Meta-ad-safe. No f-bombs in the title, description, or headline.

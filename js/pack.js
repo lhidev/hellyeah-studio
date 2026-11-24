@@ -23,7 +23,7 @@
   var statusEl = document.getElementById("packStatus");
   var plain = document.getElementById("packPlain");
   var call = document.getElementById("holoCall");
-  var cards = ["drop", "run", "season"].map(function (key) {
+  var cards = ["drop", "pack", "takeover"].map(function (key) {
     return section.querySelector('.card[data-offer="' + key + '"]');
   }).filter(Boolean);
   var reduce = document.documentElement.classList.contains("reduce");
@@ -232,7 +232,7 @@
     if (pullBtn) pullBtn.hidden = false;
     if (tearEl) tearEl.tabIndex = -1;
     save("pull:" + pulled);
-    status("Pack open. The common is on top.");
+    status("Pack’s open. Common card on top.");
     updatePullLabel();
     noise(0.16, 880, 0.45, 0.16);
     tone(78, 0.22, "sine", 0.1);
@@ -249,9 +249,10 @@
     }
     pullBtn.hidden = false;
     var text = "Pull the next card";
-    if (card.classList.contains("c-common")) text = "Pull The Drop";
-    else if (card.classList.contains("c-rare")) text = "Pull The Run";
-    else text = "Pull the holo";
+    var offer = card.getAttribute("data-offer");
+    if (offer === "drop") text = "Pull The Drop";
+    else if (offer === "pack") text = "Pull The Pack";
+    else text = "Pull The Takeover";
     if (label) label.textContent = text;
   }
   function topCard() {
@@ -282,7 +283,7 @@
       busy = false;
       if (pulled >= cards.length) {
         save("static");
-        status("All three plans. The Season is the holo.");
+        status("All three plans. The Takeover is the holo.");
         section.classList.add("is-clear");
         if (pullBtn) pullBtn.hidden = true;
         later(function () {
@@ -296,8 +297,8 @@
       }
       save("pull:" + pulled);
       updatePullLabel();
-      if (card.classList.contains("c-common")) status("The Drop is out. Rare is next.");
-      else status("The Run is out. Last card is the holo.");
+      if (card.getAttribute("data-offer") === "drop") status("The Drop is out. Rare is next.");
+      else status("The Pack is out. Last card is the holo.");
       if (refocus && pullBtn && !pullBtn.hidden) pullBtn.focus();
     }
     if (card.animate && !reduce) {
@@ -326,7 +327,7 @@
       section.classList.add("is-reveal");
       card.classList.add("is-showpiece");
       if (call) call.hidden = false;
-      status("Holo pull. The Season.");
+      status("Holo pull. The Takeover.");
       tone(523, 0.42, "sine", 0.05);
       tone(784, 0.5, "sine", 0.045);
       tone(1046, 0.36, "triangle", 0.03);
@@ -388,7 +389,7 @@
     if (rerip) rerip.hidden = true;
     if (call) call.hidden = true;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    status("Sealed foil pack. Three cards.");
+    status("Sealed foil. Three cards inside.");
     updatePullLabel();
     boot();
     if (tearEl) tearEl.focus();
