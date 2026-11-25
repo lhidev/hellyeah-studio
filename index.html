@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=0c8ec076154b">
-<link rel="stylesheet" href="css/pack.css?v=0c8ec076154b">
+<link rel="stylesheet" href="css/site.css?v=fdd386406603">
+<link rel="stylesheet" href="css/pack.css?v=fdd386406603">
 <script>
 document.documentElement.classList.add("js");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce");
@@ -90,7 +90,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       media/one-scoop-ambient.jpg     tiny blurred fill behind the desktop gate.
     Regenerate the ambient fill when the poster changes:
       ffmpeg -y -i media/one-scoop-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/one-scoop-ambient.jpg
-    Last Light is the second plate. Paths and encode lines are on .hero-stage.
+    Last Light is the face-down card. Its video is requested only when that card is dealt.
   -->
   <div class="hero-in">
     <div class="hero-copy">
@@ -111,65 +111,122 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       </div>
     </div>
     <!--
-      Two plates. One Scoop is the lead: it is the LCP poster and the only
-      hero file requested on load. Last Light is the plate on the corner.
-      Its thumb is lazy. Its video is requested only when that plate is tapped
-      into the lead (1080 from 900px up, 720 below). Reduced motion swaps
-      posters and never requests either file. Last Light has a soundtrack;
-      it stays muted until the sound control is used.
-      Last Light poster derivatives, from media/last-light-poster.jpg:
+      Two cards. One Scoop is face-up and is the only hero video on load.
+      Last Light starts face-down. The back is CSS and SVG, not an image.
+      Dealing it is the only time its poster and video are requested
+      (1080 from 900px up, 720 below). Reduced motion swaps with no flip
+      and never requests a video. Last Light stays muted until Sound is used.
+      Poster derivatives, from media/last-light-poster.jpg:
         ffmpeg -y -i media/last-light-poster.jpg -c:v libwebp -quality 74 -compression_level 6 media/last-light-poster.webp
         ffmpeg -y -i media/last-light-poster.jpg -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -pix_fmt yuv420p media/last-light-poster.avif
-        ffmpeg -y -i media/last-light-poster.jpg -vf scale=420:-2 -q:v 3 media/last-light-thumb.jpg
-        ffmpeg -y -i media/last-light-poster.jpg -vf scale=420:-2 -c:v libwebp -quality 68 -compression_level 6 media/last-light-thumb.webp
-        ffmpeg -y -i media/last-light-poster.jpg -vf scale=420:-2 -c:v libaom-av1 -still-picture 1 -crf 32 -b:v 0 -pix_fmt yuv420p media/last-light-thumb.avif
     -->
-    <div class="hero-stage">
-      <figure class="film-gate" id="heroGate"
-        data-id="one-scoop"
-        data-no="001"
-        data-title="One Scoop"
-        data-now="One Scoop · Chocolate Fury"
-        data-spec="false"
-        data-sound="false"
-        data-poster="media/one-scoop-poster.jpg"
-        data-thumb="media/one-scoop-poster.jpg"
-        data-src-desktop="media/one-scoop-1080x1920.mp4"
-        data-src-mobile="media/one-scoop-720x1280.mp4"
-        data-w="1080"
-        data-h="1918"
-        data-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."
-        data-peek-label="Show One Scoop, rec 001">
-        <img class="poster" id="heroPoster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
-        <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
-        <span class="gate-marks" aria-hidden="true"></span>
-        <span class="chip gate-spec" id="gateSpec" hidden>Spec</span>
-        <figcaption class="gate-slug mono"><span class="gate-rec"><i aria-hidden="true"></i>Rec</span><span id="gateNo">001</span><span class="gate-end"><span id="gateTitle">One Scoop</span><button class="sound-btn mono" type="button" id="heroSound" hidden aria-pressed="false" aria-label="Turn Last Light sound on"><i aria-hidden="true"></i><span>Sound</span></button></span></figcaption>
-      </figure>
-      <button class="plate-peek" type="button" id="heroPeek" data-cur="NEXT" aria-controls="heroGate" aria-label="Show Last Light, rec 002, a studio spec"
-        data-id="last-light"
-        data-no="002"
-        data-title="Last Light"
-        data-now="Last Light · Hot Sauce"
-        data-spec="true"
-        data-sound="true"
-        data-poster="media/last-light-poster.webp"
-        data-poster-jpg="media/last-light-poster.jpg"
-        data-thumb="media/last-light-thumb.webp"
-        data-src-desktop="media/last-light-1080x1920.mp4"
-        data-src-mobile="media/last-light-720x1280.mp4"
-        data-w="1080"
-        data-h="1920"
-        data-label="Last Light. A studio spec for Hell Yeah Hot Sauce, not a client job: a dying red sun, Earth from orbit, astronauts opening a case on the glowing bottle, then the packshot. With sound."
-        data-peek-label="Show Last Light, rec 002, a studio spec">
-        <picture>
-          <source srcset="media/last-light-thumb.avif" type="image/avif" width="420" height="746">
-          <source srcset="media/last-light-thumb.webp" type="image/webp" width="420" height="746">
-          <img src="media/last-light-thumb.jpg" width="420" height="746" alt="" loading="lazy" decoding="async" fetchpriority="low">
-        </picture>
-        <span class="chip peek-spec" aria-hidden="true">Spec</span>
-        <span class="peek-slug mono" aria-hidden="true"><span class="peek-id"><span class="peek-rec"><i></i>Rec</span><span class="peek-no">002</span></span><span class="peek-title">Last Light</span></span>
-      </button>
+    <div class="hero-deck" id="heroDeck">
+      <div class="hero-fan">
+        <article class="hcard is-lead" id="cardScoop"
+          data-id="one-scoop"
+          data-no="001"
+          data-title="One Scoop"
+          data-now="One Scoop · Chocolate Fury"
+          data-spec="false"
+          data-sound="false"
+          data-poster="media/one-scoop-poster.jpg"
+          data-poster-jpg="media/one-scoop-poster.jpg"
+          data-src-desktop="media/one-scoop-1080x1920.mp4"
+          data-src-mobile="media/one-scoop-720x1280.mp4"
+          data-w="1080"
+          data-h="1918"
+          data-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."
+          data-deal-label="Deal One Scoop, rec 001">
+          <div class="hcard-inner">
+            <div class="hcard-face">
+              <div class="hcard-sheet">
+                <div class="hcard-top mono">
+                  <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 001</span>
+                  <span>One Scoop</span>
+                </div>
+                <div class="hcard-win">
+                  <img class="hcard-poster" id="heroPoster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
+                  <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
+                </div>
+                <div class="hcard-foot mono" aria-hidden="true"><span>HY-001</span><span class="hcard-flip">001</span></div>
+              </div>
+            </div>
+            <div class="hcard-back" aria-hidden="true">
+              <svg class="hback" viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="hyTapeA" width="96" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <rect width="96" height="18" fill="#0b0b0b"/>
+                    <rect width="96" height="9" fill="#ff3b1f"/>
+                    <text x="5" y="7.2" fill="#0b0b0b" font-family="Archivo, Impact, sans-serif" font-size="7" font-weight="700">HELL YEAH</text>
+                  </pattern>
+                </defs>
+                <rect width="240" height="420" fill="url(#hyTapeA)"/>
+                <rect x="16" y="16" width="208" height="388" rx="8" fill="#0c0c0c"/>
+                <path fill="#ff3b1f" opacity="0.35" d="M120 62 L210 286 L148 286 L120 150 L92 286 L30 286 Z"/>
+                <path fill="#ff3b1f" d="M120 78 L198 268 L160 268 L120 162 L80 268 L42 268 Z"/>
+                <text x="120" y="312" text-anchor="middle" fill="#f2ede4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">STUDIO · SERIES 01</text>
+                <text x="120" y="328" text-anchor="middle" fill="#ff3b1f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2">HELLYEAH.STUDIO</text>
+              </svg>
+              <span class="hback-pip mono">HY</span>
+              <span class="hback-pip hback-pip-br mono">HY</span>
+            </div>
+          </div>
+          <button class="hcard-deal" type="button" data-cur="DEAL" aria-describedby="dealHint" aria-label="Deal One Scoop, rec 001"></button>
+        </article>
+        <article class="hcard is-under" id="cardLight"
+          data-id="last-light"
+          data-no="002"
+          data-title="Last Light"
+          data-now="Last Light · Hot Sauce"
+          data-spec="true"
+          data-sound="true"
+          data-poster="media/last-light-poster.webp"
+          data-poster-jpg="media/last-light-poster.jpg"
+          data-src-desktop="media/last-light-1080x1920.mp4"
+          data-src-mobile="media/last-light-720x1280.mp4"
+          data-w="1080"
+          data-h="1920"
+          data-label="Last Light. A studio spec for Hell Yeah Hot Sauce, not a client job: a dying red sun, Earth from orbit, astronauts opening a case on the glowing bottle, then the packshot. With sound."
+          data-deal-label="Deal Last Light, rec 002, a studio spec">
+          <div class="hcard-inner">
+            <div class="hcard-face">
+              <div class="hcard-sheet">
+                <div class="hcard-top mono">
+                  <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 002</span>
+                  <span class="hcard-name">Last Light</span>
+                  <button class="sound-btn mono" type="button" id="heroSound" hidden aria-pressed="false" aria-label="Turn Last Light sound on"><i aria-hidden="true"></i><span>Sound</span></button>
+                </div>
+                <div class="hcard-win">
+                  <img class="hcard-poster" id="lightPoster" alt="" width="1080" height="1920" decoding="async">
+                  <span class="chip hcard-spec">Spec</span>
+                </div>
+                <div class="hcard-foot mono" aria-hidden="true"><span>HY-002</span><span class="hcard-flip">002</span></div>
+              </div>
+            </div>
+            <div class="hcard-back" aria-hidden="true">
+              <svg class="hback" viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="hyTapeB" width="96" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <rect width="96" height="18" fill="#0b0b0b"/>
+                    <rect width="96" height="9" fill="#ff3b1f"/>
+                    <text x="5" y="7.2" fill="#0b0b0b" font-family="Archivo, Impact, sans-serif" font-size="7" font-weight="700">HELL YEAH</text>
+                  </pattern>
+                </defs>
+                <rect width="240" height="420" fill="url(#hyTapeB)"/>
+                <rect x="16" y="16" width="208" height="388" rx="8" fill="#0c0c0c"/>
+                <path fill="#ff3b1f" opacity="0.35" d="M120 62 L210 286 L148 286 L120 150 L92 286 L30 286 Z"/>
+                <path fill="#ff3b1f" d="M120 78 L198 268 L160 268 L120 162 L80 268 L42 268 Z"/>
+                <text x="120" y="312" text-anchor="middle" fill="#f2ede4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">STUDIO · SERIES 01</text>
+                <text x="120" y="328" text-anchor="middle" fill="#ff3b1f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2">HELLYEAH.STUDIO</text>
+              </svg>
+              <span class="hback-pip mono">HY</span>
+              <span class="hback-pip hback-pip-br mono">HY</span>
+            </div>
+          </div>
+          <button class="hcard-deal" type="button" data-cur="DEAL" aria-describedby="dealHint" aria-label="Deal Last Light, rec 002, a studio spec"></button>
+        </article>
+      </div>
+      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/2</span><span id="dealHint">Tap to deal</span></p>
     </div>
   </div>
 </section>
@@ -349,7 +406,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="0c8ec076154b" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="fdd386406603" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -672,8 +729,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=0c8ec076154b"></script>
-<script src="js/pack.js?v=0c8ec076154b"></script>
-<script src="js/main.js?v=0c8ec076154b"></script>
+<script src="js/config.js?v=fdd386406603"></script>
+<script src="js/pack.js?v=fdd386406603"></script>
+<script src="js/main.js?v=fdd386406603"></script>
 </body>
 </html>
