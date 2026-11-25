@@ -53,10 +53,14 @@ def main() -> None:
     website_id = "https://hellyeah.studio/#website"
     page_id = "https://hellyeah.studio/#webpage"
     video_id = "https://hellyeah.studio/#one-scoop"
+    light_id = "https://hellyeah.studio/#last-light"
     sauce_id = "https://hellyeah.studio/#hot-sauce"
     # One Scoop master, probed from media/one-scoop-1080x1920.mp4:
     # 1080×1918, 26.9s, no audio track. uploadDate is the commit that
     # landed the flagship file in this repo (2026-11-23), not a guess.
+    # Last Light master, probed from media/last-light-1080x1920.mp4:
+    # 1080×1920, 37.418s, 24fps, AAC audio. Duration is published as
+    # PT37S. uploadDate is the day the file landed (2026-11-25).
     # Hell Yeah Hot Sauce master, probed from media/hot-sauce-1080x1920.mp4:
     # 1080×1920, 7.291667s, 24fps, no audio. Duration is one decimal,
     # same as One Scoop. uploadDate is the day the file landed (2026-11-24).
@@ -86,7 +90,7 @@ def main() -> None:
                     "width": 1200,
                     "height": 630,
                 },
-                "video": {"@id": video_id},
+                "video": [{"@id": video_id}, {"@id": light_id}],
                 "inLanguage": "en",
             },
             {
@@ -173,6 +177,22 @@ def main() -> None:
                 "duration": "PT26.9S",
                 "width": 1080,
                 "height": 1918,
+                "encodingFormat": "video/mp4",
+                "inLanguage": "en",
+                "publisher": {"@id": studio_id},
+                "creator": {"@id": person_id},
+            },
+            {
+                "@type": "VideoObject",
+                "@id": light_id,
+                "name": "Hell Yeah Hot Sauce: Last Light",
+                "description": "Studio spec for Hell Yeah Hot Sauce, not a client job. People look up at a dying red sun, Earth hangs in orbit, astronauts open a containment case on the glowing bottle, the sun flares, a face smiles, and the film ends on the packshot and the Hell Yeah wordmark. With sound.",
+                "thumbnailUrl": "https://hellyeah.studio/media/last-light-poster.jpg",
+                "contentUrl": "https://hellyeah.studio/media/last-light-1080x1920.mp4",
+                "uploadDate": "2026-11-25",
+                "duration": "PT37S",
+                "width": 1080,
+                "height": 1920,
                 "encodingFormat": "video/mp4",
                 "inLanguage": "en",
                 "publisher": {"@id": studio_id},
