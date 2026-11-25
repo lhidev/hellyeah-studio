@@ -53,9 +53,13 @@ def main() -> None:
     website_id = "https://hellyeah.studio/#website"
     page_id = "https://hellyeah.studio/#webpage"
     video_id = "https://hellyeah.studio/#one-scoop"
+    sauce_id = "https://hellyeah.studio/#hot-sauce"
     # One Scoop master, probed from media/one-scoop-1080x1920.mp4:
     # 1080×1918, 26.9s, no audio track. uploadDate is the commit that
     # landed the flagship file in this repo (2026-11-23), not a guess.
+    # Hell Yeah Hot Sauce master, probed from media/hot-sauce-1080x1920.mp4:
+    # 1080×1920, 7.291667s, 24fps, no audio. Duration is one decimal,
+    # same as One Scoop. uploadDate is the day the file landed (2026-11-24).
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -169,6 +173,22 @@ def main() -> None:
                 "duration": "PT26.9S",
                 "width": 1080,
                 "height": 1918,
+                "encodingFormat": "video/mp4",
+                "inLanguage": "en",
+                "publisher": {"@id": studio_id},
+                "creator": {"@id": person_id},
+            },
+            {
+                "@type": "VideoObject",
+                "@id": sauce_id,
+                "name": "Hell Yeah Hot Sauce",
+                "description": "Studio spec product film. A glass hot sauce bottle in a black void while a red sauce ribbon spirals with garlic cloves, red chilies, and red onion slices, then a glowing packshot of the bottle. Not a client job. No dialogue.",
+                "thumbnailUrl": "https://hellyeah.studio/media/hot-sauce-poster.jpg",
+                "contentUrl": "https://hellyeah.studio/media/hot-sauce-1080x1920.mp4",
+                "uploadDate": "2026-11-24",
+                "duration": "PT7.3S",
+                "width": 1080,
+                "height": 1920,
                 "encodingFormat": "video/mp4",
                 "inLanguage": "en",
                 "publisher": {"@id": studio_id},

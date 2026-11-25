@@ -899,6 +899,23 @@ section[id] { scroll-margin-top: 84px; }
   transition: 0.4s var(--ease);
 }
 .tile:hover .play, .tile:focus-visible .play { transform: none; opacity: 1; }
+/* Reel 002. Featured cell is already ~9:16 on desktop. Small screens used to
+   force 4:5, which crops the bottle, so this tile keeps a vertical frame.
+   The poster sits on top until the film actually plays. */
+.tile.reel { background: #000; }
+.tile.reel video,
+.tile.reel .poster {
+  background: #000;
+  transition: opacity 0.45s var(--ease), transform 1.1s var(--ease);
+}
+.tile.reel video { opacity: 0; }
+.tile.reel.is-playing video { opacity: 1; }
+.tile.reel.is-playing .poster { opacity: 0; }
+@media (max-width: 899px) {
+  .grid .tile.reel { aspect-ratio: 9 / 16; }
+  /* The film plays itself here. The hover play mark only takes space. */
+  .tile.reel .play { display: none; }
+}
 .tile.empty {
   background:
     repeating-linear-gradient(-45deg, transparent 0 18px, rgba(242, 237, 228, 0.035) 18px 19px),
