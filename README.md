@@ -47,10 +47,11 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 
 | What | Where | Replace |
 | --- | --- | --- |
-| Hero poster | `src/page.html` preload + `.poster` `src` | `media/one-scoop-poster.jpg` |
+| Hero poster | `src/page.html` preload + `#heroPoster` `src` | `media/one-scoop-poster.jpg` |
 | Hero, desktop | `data-src-desktop` on `#heroVid` | `media/one-scoop-1080x1920.mp4` |
 | Hero, mobile | `data-src-mobile` on `#heroVid` | `media/one-scoop-720x1280.mp4` |
 | Hero ambient fill | desktop background only | `media/one-scoop-ambient.jpg` |
+| Hero, second plate | `#heroPeek` | `media/last-light-1080x1920.mp4`, `media/last-light-720x1280.mp4`, `media/last-light-poster.jpg` (plus WebP and AVIF). The corner plate uses `media/last-light-thumb.*` |
 | Founder photo | `#founder` picture | `media/founder.jpg` and `media/founder.webp` |
 | Founder city and bio | `#founder` in `src/page.html` | Set. Tulsa, OK, and Dustin’s bio. |
 | Portfolio tile | that tile’s `<video>` or `<img>` | the temp file on that line |
@@ -63,7 +64,7 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 
 Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. The form endpoint is any POST url. It is not a MailerLite form.
 
-Hero film is One Scoop, vertical only (no 16:9 master). Desktop shows the 1080 file inside a 9:16 gate after first paint. Mobile full-bleeds the 720 file. Do not stretch it. Poster is `media/one-scoop-poster.jpg`. The tiny blurred desktop fill is `media/one-scoop-ambient.jpg`; regenerate it with the ffmpeg line in the hero comment if the poster changes. Founder photo, city, and bio are marked placeholders.
+Hero films are vertical only (no 16:9 master). One Scoop is the lead and the only hero video requested on load: desktop shows the 1080 file inside a 9:16 gate after first paint, and under 900px the 720 file. Do not stretch it. Poster is `media/one-scoop-poster.jpg`. Last Light is the second plate (a Hell Yeah Hot Sauce spec). Its corner still is a small lazy thumb; the video is fetched only when that plate is tapped into the lead, then paused offscreen. It stays muted until the sound control is used. Reduced motion swaps posters and loads neither file. The tiny blurred desktop fill is `media/one-scoop-ambient.jpg`; regenerate it with the ffmpeg line in the hero comment if the poster changes. Founder photo, city, and bio are marked placeholders.
 
 ## Brand
 
@@ -77,7 +78,7 @@ Hero film is One Scoop, vertical only (no 16:9 master). Desktop shows the 1080 f
 
 Do not invent client names, quotes, or results.
 
-- The hero is the One Scoop film (Hell Yeah Protein), vertical 9:16 only. Tile 01 is Hell Yeah Hot Sauce, reel 002, a studio spec (not a client job): `media/hot-sauce-1080x1920.mp4`, `media/hot-sauce-720x1280.mp4`, and `media/hot-sauce-poster.jpg` (plus WebP and AVIF). Tile 02 is still the FT pack-drop still. Tiles 03–05 are empty category slots.
+- The hero lead is the One Scoop film (Hell Yeah Protein), vertical 9:16 only. The second hero plate is Last Light, a Hell Yeah Hot Sauce studio spec: `media/last-light-1080x1920.mp4`, `media/last-light-720x1280.mp4`, and `media/last-light-poster.jpg` (plus WebP and AVIF). Tile 01 is Hell Yeah Hot Sauce, reel 002, also a studio spec (not a client job): `media/hot-sauce-1080x1920.mp4`, `media/hot-sauce-720x1280.mp4`, and `media/hot-sauce-poster.jpg` (plus WebP and AVIF). Tile 02 is still the FT pack-drop still. Tiles 03–05 are empty category slots.
 - The founder portrait is Dustin Bauman (`media/founder.jpg`). City is Tulsa, OK.
 - The before side of the slider is an illustration. The after side is the same temp vending still.
 - `og-image.png` is a stand-in until a frame from the flagship reel exists.

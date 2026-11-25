@@ -338,6 +338,13 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   width: min(1440px, 100%);
   margin-inline: auto;
 }
+.hero-stage {
+  position: relative;
+  justify-self: end;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 22px 22px 0;
+}
 .hero-copy {
   container-type: inline-size;
   display: flex;
@@ -413,7 +420,7 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 .film-gate {
   position: relative;
   isolation: isolate;
-  margin: 0 22px 22px 0;
+  margin: 0;
   height: min(70svh, calc(100svh - var(--nav-h) - 140px));
   width: calc(min(70svh, calc(100svh - var(--nav-h) - 140px)) * 1080 / 1918);
   aspect-ratio: 1080 / 1918;
@@ -421,7 +428,6 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   border: 0;
   outline: none;
   box-shadow: 18px 18px 0 #ff3b1f;
-  justify-self: end;
 }
 .film-gate::before { content: none; }
 @media (hover: hover) {
@@ -480,8 +486,137 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 }
 .gate-rec { display: inline-flex; align-items: center; gap: 8px; }
 .gate-rec i { width: 8px; height: 8px; background: #ff3b1f; flex: none; }
+.gate-end { display: inline-flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.gate-end #gateTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  min-width: 44px;
+  padding: 2px 0 2px 2px;
+  color: var(--bone);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.45);
+}
+.sound-btn[hidden] { display: none; }
+.sound-btn i {
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  flex: none;
+}
+.sound-btn[aria-pressed="true"] { color: var(--red); border-color: var(--red); }
+.sound-btn[aria-pressed="true"] i { background: var(--red); border-color: var(--red); }
+.sound-btn:hover, .sound-btn:focus-visible { color: var(--red); border-color: var(--red); }
+/* The slug has to keep the film name intact. On a very narrow phone the
+   word drops away and the square stays, with the button name unchanged. */
+@media (max-width: 359px) {
+  .sound-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .sound-btn {
+    position: relative;
+    min-width: 28px;
+    justify-content: center;
+    border: 1px solid rgba(242, 237, 228, 0.45);
+    padding: 4px 6px;
+  }
+}
+.gate-spec {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  left: 12px;
+}
+.gate-spec[hidden] { display: none; }
 .film-gate .poster { transition: opacity 0.6s var(--ease); }
 .film-gate .poster.is-gone { opacity: 0; }
+/* Second plate. Sits on the lead's top corner, over the red offset,
+   so the copy column stays the width it was with one film. */
+.plate-peek {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  right: 0;
+  width: 132px;
+  aspect-ratio: 1080 / 1918;
+  padding: 0;
+  background: #000;
+  color: var(--bone);
+  box-shadow: 8px 8px 0 #ff3b1f;
+  cursor: pointer;
+  text-align: left;
+}
+.plate-peek picture,
+.plate-peek img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.plate-peek::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 3px solid #ff3b1f;
+  pointer-events: none;
+}
+.plate-peek .chip {
+  position: absolute;
+  z-index: 3;
+  top: 6px;
+  left: 6px;
+  padding: 3px 5px;
+  font-size: 8px;
+  gap: 5px;
+}
+.plate-peek .chip[hidden] { display: none; }
+.plate-peek .chip::before { width: 5px; height: 5px; }
+.peek-slug {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 6px;
+  background: #0b0b0b;
+  color: #f2ede4;
+  border-top: 2px solid #ff3b1f;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+.peek-id { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.peek-rec { display: inline-flex; align-items: center; gap: 4px; }
+.peek-rec i { width: 5px; height: 5px; background: #ff3b1f; flex: none; }
+.peek-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) {
+  .js:not(.reduce) .plate-peek { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+  .js:not(.reduce) .plate-peek:hover,
+  .js:not(.reduce) .plate-peek:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 12px 12px 0 #ff3b1f;
+  }
+}
+.plate-peek:active { transform: translate(1px, 1px); box-shadow: 4px 4px 0 #ff3b1f; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -523,18 +658,43 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
     min-height: 0;
     gap: 20px;
   }
-  .film-gate {
+  .hero-stage {
     order: -1;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0 12px 12px 0;
+  }
+  .film-gate {
+    order: 0;
     position: relative;
     align-self: flex-start;
-    width: min(72vw, 280px);
+    width: min(68vw, 268px);
     height: auto;
     aspect-ratio: 1080 / 1918;
-    margin: 0 0 4px;
-    box-shadow: 14px 14px 0 #ff3b1f;
+    margin: 0;
+    box-shadow: 12px 12px 0 #ff3b1f;
   }
   .film-gate::after { border-width: 3px; }
-  .gate-slug { font-size: 11px; padding: 7px 8px; }
+  .gate-slug { font-size: 11px; padding: 7px 8px; letter-spacing: 0.12em; }
+  .gate-spec { top: 8px; left: 8px; }
+  .plate-peek {
+    width: clamp(84px, 26vw, 108px);
+    top: 10px;
+    box-shadow: 7px 7px 0 #ff3b1f;
+  }
+  .plate-peek::after { border-width: 2px; }
+  .peek-slug {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1px;
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+    padding: 4px 5px;
+  }
+  .peek-title { width: 100%; }
+  .sound-btn { font-size: 10px; letter-spacing: 0.1em; min-width: 0; }
   .film-gate .poster,
   .film-gate video { object-fit: cover; object-position: center center; }
   .hero-copy {

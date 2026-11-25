@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
+<link rel="preload" href="media/one-scoop-poster.jpg" as="image" fetchpriority="high">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -30,7 +31,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/one-scoop-poster.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v={{ASSET_V}}">
 <link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}">
 <script>
@@ -80,16 +80,16 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <!--
-    ONE SCOOP hero. Vertical only (1080×1918 and 720×1278). There is no 16:9 cut.
-    Do not stretch this clip. Desktop plays it inside the 9:16 gate; mobile is full-bleed.
-    Drop-in, same filenames:
+    ONE SCOOP is the lead hero. Vertical only (1080×1918 and 720×1278). There is no 16:9 cut.
+    Do not stretch it. Desktop plays it inside the 9:16 gate; mobile keeps the same frame.
+    It is the LCP poster and the only hero video requested on load.
       media/one-scoop-1080x1920.mp4   desktop source. JS sets it after first paint.
-      media/one-scoop-720x1280.mp4    mobile source.
+      media/one-scoop-720x1280.mp4    mobile source, under 900px.
       media/one-scoop-poster.jpg      poster, LCP image, and the head preload.
       media/one-scoop-ambient.jpg     tiny blurred fill behind the desktop gate.
-    Or change the two data-src attributes, the poster, and the preload together.
     Regenerate the ambient fill when the poster changes:
       ffmpeg -y -i media/one-scoop-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/one-scoop-ambient.jpg
+    Last Light is the second plate. Paths and encode lines are on .hero-stage.
   -->
   <div class="hero-in">
     <div class="hero-copy">
@@ -105,16 +105,71 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <a class="btn ghost" href="#cards">See the prices</a>
       </div>
       <div class="hero-tools">
-        <p class="now-playing mono"><i aria-hidden="true"></i>One Scoop · Chocolate Fury</p>
+        <p class="now-playing mono" aria-live="polite"><i aria-hidden="true"></i><span id="nowTitle">One Scoop · Chocolate Fury</span></p>
         <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
       </div>
     </div>
-    <figure class="film-gate">
-      <img class="poster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
-      <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
-      <span class="gate-marks" aria-hidden="true"></span>
-      <figcaption class="gate-slug mono"><span class="gate-rec"><i aria-hidden="true"></i>Rec</span><span>001</span><span>One Scoop</span></figcaption>
-    </figure>
+    <!--
+      Two plates. One Scoop is the lead: it is the LCP poster and the only
+      hero file requested on load. Last Light is the plate on the corner.
+      Its thumb is lazy. Its video is requested only when that plate is tapped
+      into the lead (1080 from 900px up, 720 below). Reduced motion swaps
+      posters and never requests either file. Last Light has a soundtrack;
+      it stays muted until the sound control is used.
+      Last Light poster derivatives, from media/last-light-poster.jpg:
+        ffmpeg -y -i media/last-light-poster.jpg -c:v libwebp -quality 74 -compression_level 6 media/last-light-poster.webp
+        ffmpeg -y -i media/last-light-poster.jpg -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -pix_fmt yuv420p media/last-light-poster.avif
+        ffmpeg -y -i media/last-light-poster.jpg -vf scale=420:-2 -q:v 3 media/last-light-thumb.jpg
+        ffmpeg -y -i media/last-light-poster.jpg -vf scale=420:-2 -c:v libwebp -quality 68 -compression_level 6 media/last-light-thumb.webp
+        ffmpeg -y -i media/last-light-poster.jpg -vf scale=420:-2 -c:v libaom-av1 -still-picture 1 -crf 32 -b:v 0 -pix_fmt yuv420p media/last-light-thumb.avif
+    -->
+    <div class="hero-stage">
+      <figure class="film-gate" id="heroGate"
+        data-id="one-scoop"
+        data-no="001"
+        data-title="One Scoop"
+        data-now="One Scoop · Chocolate Fury"
+        data-spec="false"
+        data-sound="false"
+        data-poster="media/one-scoop-poster.jpg"
+        data-thumb="media/one-scoop-poster.jpg"
+        data-src-desktop="media/one-scoop-1080x1920.mp4"
+        data-src-mobile="media/one-scoop-720x1280.mp4"
+        data-w="1080"
+        data-h="1918"
+        data-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."
+        data-peek-label="Show One Scoop, rec 001">
+        <img class="poster" id="heroPoster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
+        <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
+        <span class="gate-marks" aria-hidden="true"></span>
+        <span class="chip gate-spec" id="gateSpec" hidden>Spec</span>
+        <figcaption class="gate-slug mono"><span class="gate-rec"><i aria-hidden="true"></i>Rec</span><span id="gateNo">001</span><span class="gate-end"><span id="gateTitle">One Scoop</span><button class="sound-btn mono" type="button" id="heroSound" hidden aria-pressed="false" aria-label="Turn Last Light sound on"><i aria-hidden="true"></i><span>Sound</span></button></span></figcaption>
+      </figure>
+      <button class="plate-peek" type="button" id="heroPeek" data-cur="NEXT" aria-controls="heroGate" aria-label="Show Last Light, rec 002, a studio spec"
+        data-id="last-light"
+        data-no="002"
+        data-title="Last Light"
+        data-now="Last Light · Hot Sauce"
+        data-spec="true"
+        data-sound="true"
+        data-poster="media/last-light-poster.webp"
+        data-poster-jpg="media/last-light-poster.jpg"
+        data-thumb="media/last-light-thumb.webp"
+        data-src-desktop="media/last-light-1080x1920.mp4"
+        data-src-mobile="media/last-light-720x1280.mp4"
+        data-w="1080"
+        data-h="1920"
+        data-label="Last Light. A studio spec for Hell Yeah Hot Sauce, not a client job: a dying red sun, Earth from orbit, astronauts opening a case on the glowing bottle, then the packshot. With sound."
+        data-peek-label="Show Last Light, rec 002, a studio spec">
+        <picture>
+          <source srcset="media/last-light-thumb.avif" type="image/avif" width="420" height="746">
+          <source srcset="media/last-light-thumb.webp" type="image/webp" width="420" height="746">
+          <img src="media/last-light-thumb.jpg" width="420" height="746" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
+        <span class="chip peek-spec" aria-hidden="true">Spec</span>
+        <span class="peek-slug mono" aria-hidden="true"><span class="peek-id"><span class="peek-rec"><i></i>Rec</span><span class="peek-no">002</span></span><span class="peek-title">Last Light</span></span>
+      </button>
+    </div>
   </div>
 </section>
 
