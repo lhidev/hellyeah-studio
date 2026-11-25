@@ -77,7 +77,7 @@ Hero film is One Scoop, vertical only (no 16:9 master). Desktop shows the 1080 f
 
 Do not invent client names, quotes, or results.
 
-- The hero is the One Scoop film (Hell Yeah Protein), vertical 9:16 only. Tiles 01–02 are still the FT pack-drop test (`media/hero-temp.mp4`). Tiles 03–05 are empty category slots.
+- The hero is the One Scoop film (Hell Yeah Protein), vertical 9:16 only. Tile 01 is Hell Yeah Hot Sauce, reel 002, a studio spec (not a client job): `media/hot-sauce-1080x1920.mp4`, `media/hot-sauce-720x1280.mp4`, and `media/hot-sauce-poster.jpg` (plus WebP and AVIF). Tile 02 is still the FT pack-drop still. Tiles 03–05 are empty category slots.
 - The founder portrait is Dustin Bauman (`media/founder.jpg`). City is Tulsa, OK.
 - The before side of the slider is an illustration. The after side is the same temp vending still.
 - `og-image.png` is a stand-in until a frame from the flagship reel exists.

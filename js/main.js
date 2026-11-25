@@ -14,6 +14,7 @@
   let ticking = false;
   let heroSrc = "";
   let ambientStarted = false;
+  let syncReels = function () {};
 
   function heroInView() {
     if (!hero) return false;
@@ -103,6 +104,7 @@
       turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.28) / 0.42))));
     }
     syncHero();
+    syncReels();
   }
 
   window.addEventListener("scroll", function () {
@@ -130,7 +132,10 @@
       motionBtn.textContent = off ? "Play motion" : "Pause motion";
     }
     $$("video").forEach(function (v) { if (off) v.pause(); });
-    if (!off) attachHero();
+    if (!off) {
+      attachHero();
+      syncReels();
+    }
   }
   if (reduce) setMotion(true);
   if (motionBtn) {
@@ -151,6 +156,7 @@
       return;
     }
     attachHero();
+    syncReels();
   });
 
   const groups = new Map();
@@ -225,6 +231,7 @@
 
   const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   $$(".tile video").forEach(function (video) {
+    if (video.hasAttribute("data-src-desktop")) return;
     const tile = video.closest(".tile");
     const play = function () {
       if (document.body.classList.contains("motion-off")) return;
@@ -244,6 +251,74 @@
       tile.addEventListener("pointerleave", stop);
     }
   });
+
+  function reelNear(el) {
+    const r = el.getBoundingClientRect();
+    return r.bottom > -180 && r.top < window.innerHeight + 180;
+  }
+  function reelVisible(el) {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return shown > Math.min(r.height || 1, vh) * 0.28;
+  }
+  const reelSyncFns = [];
+  $$(".tile video[data-src-desktop]").forEach(function (video) {
+    const tile = video.closest(".tile");
+    if (!tile) return;
+    let file = "";
+    let want = false;
+    video.muted = true;
+    function source() {
+      return heroWide.matches ? video.getAttribute("data-src-desktop") : video.getAttribute("data-src-mobile");
+    }
+    function arm() {
+      const src = source();
+      if (!src || motionOff()) return;
+      if (file === src && video.getAttribute("src")) {
+        if (want) video.play().catch(function () {});
+        return;
+      }
+      file = src;
+      tile.classList.remove("is-playing");
+      video.src = src;
+      const start = function () {
+        if (!want || motionOff() || file !== src) return;
+        video.play().catch(function () {});
+      };
+      if (video.readyState >= 2) start();
+      else video.addEventListener("canplay", start, { once: true });
+    }
+    function sync() {
+      if (motionOff() || !reelNear(tile)) {
+        want = false;
+        video.pause();
+        return;
+      }
+      want = reelVisible(tile);
+      arm();
+      if (!want) video.pause();
+    }
+    video.addEventListener("playing", function () {
+      if (motionOff()) {
+        video.pause();
+        return;
+      }
+      tile.classList.add("is-playing");
+    });
+    reelSyncFns.push(sync);
+    if ("IntersectionObserver" in window) {
+      const vio = new IntersectionObserver(function () { sync(); }, {
+        rootMargin: "180px 0px",
+        threshold: [0, 0.25, 0.5, 0.75]
+      });
+      vio.observe(tile);
+    }
+  });
+  syncReels = function () {
+    reelSyncFns.forEach(function (fn) { fn(); });
+  };
+  syncReels();
 
   const cur = $(".cur");
   if (cur && fine && !reduce) {
