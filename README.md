@@ -47,11 +47,12 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 
 | What | Where | Replace |
 | --- | --- | --- |
-| Hero poster | `src/page.html` preload + `#heroPoster` `src` | `media/one-scoop-poster.jpg` |
-| Hero, desktop | `data-src-desktop` on `#heroVid` | `media/one-scoop-1080x1920.mp4` |
-| Hero, mobile | `data-src-mobile` on `#heroVid` | `media/one-scoop-720x1280.mp4` |
-| Hero ambient fill | desktop background only | `media/one-scoop-ambient.jpg` |
-| Hero, second card | `#cardLight` | `media/last-light-1080x1920.mp4`, `media/last-light-720x1280.mp4`, `media/last-light-poster.jpg` (plus WebP and AVIF). The card back is CSS and SVG. |
+| Hero poster | `src/page.html` preload + `#heroPoster` | `media/hell-yeah-coffee-poster.jpg` plus the `-480` and `-720` AVIF/WebP. v14.4 placeholder. A v14.5 voiceover replaces the mp4s in place. Keep the filenames. |
+| Hero, desktop | `data-src-desktop` on `#cardCoffee` / `#heroVid` | `media/hell-yeah-coffee-1080x1920.mp4` |
+| Hero, mobile | `data-src-mobile` on `#cardCoffee` | `media/hell-yeah-coffee-720x1280.mp4` |
+| Hero ambient fill | desktop background only, from 900px | `media/hell-yeah-coffee-ambient.jpg` |
+| Hero, second card | `#cardScoop` | `media/one-scoop-1080x1920.mp4`, `media/one-scoop-720x1280.mp4`, `media/one-scoop-poster.jpg` |
+| Hero, third card | `#cardLight` | `media/last-light-1080x1920.mp4`, `media/last-light-720x1280.mp4`, `media/last-light-poster.jpg` (plus WebP and AVIF). The card back is CSS and SVG. |
 | Founder photo | `#founder` picture | `media/founder.jpg` and `media/founder.webp` |
 | Founder city and bio | `#founder` in `src/page.html` | Set. Tulsa, OK, and Dustin’s bio. |
 | Portfolio tile | that tile’s `<video>` or `<img>` | the temp file on that line |
@@ -64,7 +65,7 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 
 Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. The form endpoint is any POST url. It is not a MailerLite form.
 
-Hero films are vertical only (no 16:9 master). One Scoop is the face-up card and the only hero video requested on load: desktop plays the 1080 file inside a 9:16 window after first paint, and under 900px the 720 file. Do not stretch it. Poster is `media/one-scoop-poster.jpg`. Last Light is the face-down card (a Hell Yeah Hot Sauce spec). Its back is CSS and SVG. The poster and video are fetched only when that card is dealt to the front, then paused offscreen. It stays muted until the sound control on its face is used. Reduced motion swaps with no flip and loads neither video. The tiny blurred desktop fill is `media/one-scoop-ambient.jpg`; regenerate it with the ffmpeg line in the hero comment if the poster changes. Founder photo, city, and bio are marked placeholders.
+Hero films are vertical only (no 16:9 master). The deck is Hell Yeah Coffee, then One Scoop, then Last Light. Coffee is face-up and is the only hero video requested on load: a small AVIF/WebP poster is the LCP image, and the video starts after load, on idle, inside the 9:16 gate. Under 900px the 720 file plays. Do not stretch it. One Scoop and Last Light start face-down. Their posters and videos are fetched only when that card is dealt, then paused offscreen. Coffee and Last Light stay muted until the sound control on that card is used. Reduced motion swaps with no flip and loads no video. The Coffee cut is a v14.4 placeholder. A v14.5 voiceover with the same timing replaces the mp4 bytes in place. Keep the filenames. The tiny blurred desktop fill is `media/hell-yeah-coffee-ambient.jpg`; regenerate it with the ffmpeg lines in the hero comment if the poster changes. Founder photo, city, and bio are marked placeholders.
 
 ## Brand
 

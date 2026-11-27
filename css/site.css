@@ -2,6 +2,7 @@
    Ink #0B0B0B · bone #F2EDE4 · red #FF3B1F
    Gold appears only on the holo card. */
 
+/* @critical */
 @font-face {
   font-family: "Archivo";
   src: url("../fonts/Archivo-var.woff2") format("woff2");
@@ -308,7 +309,7 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   inset: -8%;
   z-index: 0;
 }
-.hero-ambient img,
+.hero-ambient::before,
 .hero-ambient canvas {
   position: absolute;
   inset: 0;
@@ -317,6 +318,11 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   object-fit: cover;
   filter: blur(26px) saturate(1.05) brightness(0.78);
   transform: scale(1.08);
+}
+.hero-ambient::before {
+  content: "";
+  background-position: center;
+  background-size: cover;
 }
 .hero-ambient canvas { opacity: 0; }
 .hero-ambient canvas.is-on { opacity: 1; }
@@ -349,20 +355,27 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 .hero-fan {
   position: relative;
   width: fit-content;
-  margin: 0 var(--fan-x) var(--fan-y) 0;
+  margin: 0 calc(var(--fan-x) * 2) calc(var(--fan-y) * 2) 0;
 }
 .hcard {
   perspective: 1400px;
+  transform-origin: 42% 70%;
 }
-.hcard.is-lead { position: relative; z-index: 2; }
+.hcard.is-lead { position: relative; z-index: 3; }
 .hcard.is-under {
   position: absolute;
   inset: 0;
-  z-index: 1;
+}
+.hcard.is-under.is-next {
+  z-index: 2;
   transform: translate(var(--fan-x), var(--fan-y)) rotate(5.5deg);
-  transform-origin: 42% 70%;
+}
+.hcard.is-under.is-deep {
+  z-index: 1;
+  transform: translate(calc(var(--fan-x) * 2), calc(var(--fan-y) * 2)) rotate(10deg);
 }
 .js:not(.reduce) .hcard.is-under { transition: transform 0.45s var(--ease); }
+.hero-deck.is-dealing .hcard { transition: none; }
 .hcard-inner {
   position: relative;
   height: 100%;
@@ -383,6 +396,9 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 }
 .hcard[data-id="last-light"] .hcard-face {
   background: repeating-linear-gradient(-45deg, var(--red) 0 8px, #141414 8px 16px);
+}
+.hcard[data-id="hell-yeah-coffee"] .hcard-face {
+  background: repeating-linear-gradient(-45deg, #2ec4b6 0 8px, #141414 8px 16px);
 }
 .hcard-back {
   position: absolute;
@@ -448,6 +464,9 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 }
 .hcard-plaque i { width: 6px; height: 6px; background: var(--red); flex: none; }
 .hcard[data-id="last-light"] .hcard-plaque { color: var(--red); }
+.hcard[data-id="hell-yeah-coffee"] .hcard-plaque { color: #2ec4b6; }
+.hcard[data-id="hell-yeah-coffee"] .hcard-plaque i { background: #2ec4b6; }
+.hero-deck[data-lead="hell-yeah-coffee"] .now-playing i { background: #2ec4b6; }
 .hcard-name { min-width: 0; }
 .hcard-foot { color: rgba(242, 237, 228, 0.72); }
 .hcard-win {
@@ -456,9 +475,10 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   border-radius: 8px;
   background: #000;
   height: var(--film-h);
-  width: calc(var(--film-h) * 1080 / 1918);
-  aspect-ratio: 1080 / 1918;
+  width: calc(var(--film-h) * 9 / 16);
+  aspect-ratio: 9 / 16;
 }
+.hcard-win picture,
 .hcard-win img,
 .hcard-win video {
   position: absolute;
@@ -466,8 +486,11 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #000;
 }
+.hcard-win picture,
+.hcard-win > img { z-index: 1; }
+.hcard-win video { z-index: 0; background: transparent; }
+.hcard-win picture { display: block; }
 .hcard-poster { transition: opacity 0.45s var(--ease); }
 .hcard-poster.is-gone { opacity: 0; }
 .hcard-poster:not([src]) { visibility: hidden; }
@@ -485,6 +508,7 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   cursor: pointer;
 }
 .hcard.is-lead .hcard-deal { display: none; }
+.hcard:not(.is-lead) .sound-btn { display: none; }
 .hero-deck.is-dealing .hcard-deal { pointer-events: none; }
 .deal-cue {
   display: flex;
@@ -497,9 +521,13 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 }
 .deal-cue #dealCount { color: var(--bone); }
 @media (hover: hover) {
-  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-under:hover,
-  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-under:focus-within {
+  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:hover,
+  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:focus-within {
     transform: translate(calc(var(--fan-x) + 10px), calc(var(--fan-y) - 12px)) rotate(2deg);
+  }
+  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-deep:hover,
+  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-deep:focus-within {
+    transform: translate(calc(var(--fan-x) * 2 + 8px), calc(var(--fan-y) * 2 - 6px)) rotate(7deg);
   }
 }
 html.reduce .hcard,
@@ -536,10 +564,14 @@ body.motion-off .hcard-inner { transition: none !important; }
   margin-bottom: -0.04em;
 }
 .hero h1 .ln > span { display: inline-block; }
-.js:not(.reduce) .hero h1 .ln > span { animation: rise 1.05s var(--ease) both; }
-.js:not(.reduce) .hero h1 .ln:nth-child(2) > span { animation-delay: 0.1s; }
-.js:not(.reduce) .hero h1 .ln:nth-child(3) > span { animation-delay: 0.2s; }
-@keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
+/* Headline paints in the first frame. A .js .reveal fade must not hold it. */
+.js .hero .reveal,
+.hero h1,
+.hero h1 .ln > span {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
 .hero h1 .it { color: var(--red); font-size: 0.96em; line-height: 0.82; }
 .lede {
   max-width: 34rem;
@@ -550,10 +582,6 @@ body.motion-off .hcard-inner { transition: none !important; }
 }
 .lede b { font-weight: 700; }
 .ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 26px; }
-.js:not(.reduce) .hero-copy .lede,
-.js:not(.reduce) .hero-copy .ctas,
-.js:not(.reduce) .hero-copy .hero-tools { animation: fade 0.9s 0.42s var(--ease) both; }
-@keyframes fade { from { opacity: 0; transform: translateY(12px); } }
 .hero-tools {
   display: flex;
   flex-wrap: wrap;
@@ -675,6 +703,10 @@ body.motion-off .hcard-inner { transition: none !important; }
   .hero .ctas { display: grid; width: 100%; }
   .hero .ctas .btn { width: 100%; justify-content: space-between; min-height: 44px; padding-block: 12px; }
 }
+@media (min-width: 900px) {
+  .hero-ambient::before { background-image: url("../media/hell-yeah-coffee-ambient.jpg"); }
+}
+/* @endcritical */
 
 /* ---------- TAPE ---------- */
 .tape-clip { overflow: hidden; margin-block: -8px; padding-block: 10px; }
@@ -730,6 +762,7 @@ h2.big { font-size: min(148px, 11vw, calc((100vw - 2 * var(--pad)) / 8.35)); }
 .note { margin-top: 18px; color: var(--mute); font-size: 11px; letter-spacing: 0.08em; }
 
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.js .hero .reveal { opacity: 1; transform: none; transition: none; }
 .js .reveal.on { opacity: 1; transform: none; }
 
 section[id] { scroll-margin-top: 84px; }

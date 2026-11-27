@@ -54,7 +54,13 @@ def main() -> None:
     page_id = "https://hellyeah.studio/#webpage"
     video_id = "https://hellyeah.studio/#one-scoop"
     light_id = "https://hellyeah.studio/#last-light"
+    coffee_id = "https://hellyeah.studio/#hell-yeah-coffee"
     sauce_id = "https://hellyeah.studio/#hot-sauce"
+    # Hell Yeah Coffee master, probed from media/hell-yeah-coffee-1080x1920.mp4:
+    # 1080×1920, 33.514s, 24fps, AAC. Published duration is PT34S.
+    # uploadDate is 2026-11-26. This cut is a v14.4 placeholder. A v14.5
+    # voiceover with the same timing replaces the mp4 bytes in place.
+    # Keep the filenames. Do not version them.
     # One Scoop master, probed from media/one-scoop-1080x1920.mp4:
     # 1080×1918, 26.9s, no audio track. uploadDate is the commit that
     # landed the flagship file in this repo (2026-11-23), not a guess.
@@ -90,7 +96,7 @@ def main() -> None:
                     "width": 1200,
                     "height": 630,
                 },
-                "video": [{"@id": video_id}, {"@id": light_id}],
+                "video": [{"@id": coffee_id}, {"@id": video_id}, {"@id": light_id}],
                 "inLanguage": "en",
             },
             {
@@ -168,6 +174,22 @@ def main() -> None:
             },
             {
                 "@type": "VideoObject",
+                "@id": coffee_id,
+                "name": "Hell Yeah Coffee: But Wait, There's More",
+                "description": "Hell Yeah Coffee infomercial, But Wait, There's More. A soaked man in a wrecked kitchen, a pitchman in a teal suit with the black Hell Yeah mug, a house with a hole in the roof, then the coffee bag and the 1-800 end card. With sound.",
+                "thumbnailUrl": "https://hellyeah.studio/media/hell-yeah-coffee-poster.jpg",
+                "contentUrl": "https://hellyeah.studio/media/hell-yeah-coffee-1080x1920.mp4",
+                "uploadDate": "2026-11-26",
+                "duration": "PT34S",
+                "width": 1080,
+                "height": 1920,
+                "encodingFormat": "video/mp4",
+                "inLanguage": "en",
+                "publisher": {"@id": studio_id},
+                "creator": {"@id": person_id},
+            },
+            {
+                "@type": "VideoObject",
                 "@id": video_id,
                 "name": "One Scoop",
                 "description": "Flagship AI product film for Hell Yeah Protein, Chocolate Fury. A dark gym, a black tub and shaker, a scoop caught in the air. No dialogue.",
@@ -230,6 +252,12 @@ def main() -> None:
             },
         ],
     }
+    css_text = (ROOT / "css" / "site.css").read_text()
+    critical_match = re.search(r"/\* @critical \*/\s*(.*?)\s*/\* @endcritical \*/", css_text, re.S)
+    if not critical_match:
+        raise SystemExit("critical css markers missing in css/site.css")
+    # Inlined CSS resolves against the document, not css/site.css.
+    critical_css = critical_match.group(1).replace('url("../', 'url("')
     payload = json.dumps(graph, ensure_ascii=False).replace("<", "\\u003c")
     json.loads(payload)
     ld = f'<script type="application/ld+json">{payload}</script>\n'
@@ -241,6 +269,7 @@ def main() -> None:
         .replace("{{STAMPSM}}", frag("_stampsm.svgfrag"))
         .replace("{{FAQ}}", items)
         .replace("{{JSONLD}}", ld)
+        .replace("{{CRITICAL}}", critical_css)
     )
     offer_tokens = {
         "DROP_PRICE": drop_price["display"],
