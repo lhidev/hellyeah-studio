@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
-<link rel="preload" href="media/one-scoop-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" imagesrcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" imagesizes="(max-width: 899px) min(64vw, 232px), 360px">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -30,9 +30,15 @@
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+{{CRITICAL}}
+</style>
+<link rel="stylesheet" href="css/site.css?v={{ASSET_V}}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}" media="print" onload="this.media='all'">
+<noscript>
 <link rel="stylesheet" href="css/site.css?v={{ASSET_V}}">
 <link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}">
+</noscript>
 <script>
 document.documentElement.classList.add("js");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce");
@@ -75,21 +81,34 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <main id="top">
 <section class="hero" aria-labelledby="h1">
   <div class="hero-ambient" aria-hidden="true">
-    <img src="media/one-scoop-ambient.jpg" alt="" width="96" height="170">
     <canvas width="48" height="86"></canvas>
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <!--
-    ONE SCOOP is the lead hero. Vertical only (1080×1918 and 720×1278). There is no 16:9 cut.
-    Do not stretch it. Desktop plays it inside the 9:16 gate; mobile keeps the same frame.
-    It is the LCP poster and the only hero video requested on load.
-      media/one-scoop-1080x1920.mp4   desktop source. JS sets it after first paint.
-      media/one-scoop-720x1280.mp4    mobile source, under 900px.
-      media/one-scoop-poster.jpg      poster, LCP image, and the head preload.
-      media/one-scoop-ambient.jpg     tiny blurred fill behind the desktop gate.
-    Regenerate the ambient fill when the poster changes:
-      ffmpeg -y -i media/one-scoop-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/one-scoop-ambient.jpg
-    Last Light is the face-down card. Its video is requested only when that card is dealt.
+    Three-card deck. Hell Yeah Coffee plays first. One Scoop, then Last Light.
+    Two cards sit face-down under the lead. A tap deals the next card to the front
+    and cycles 1 → 2 → 3 → 1. The back is CSS and SVG, not an image.
+    The lead poster is the LCP image (responsive AVIF/WebP, preloaded).
+    Its video starts after load, on idle, with preload=none. Under-card
+    videos are not requested until that card is dealt. Under 900px the
+    720 encodes play. Reduced motion swaps with no flip and never requests
+    a video. Sound stays muted until that card's Sound control is used.
+    Hell Yeah Coffee is a v14.4 placeholder. A v14.5 voiceover with the
+    same timing replaces the mp4 bytes in place. Keep these filenames.
+      media/hell-yeah-coffee-1080x1920.mp4
+      media/hell-yeah-coffee-720x1280.mp4
+      media/hell-yeah-coffee-poster.jpg / .webp / .avif
+      media/hell-yeah-coffee-poster-480.avif|webp
+      media/hell-yeah-coffee-poster-720.avif|webp
+      media/hell-yeah-coffee-ambient.jpg   desktop blur only, not fetched on mobile
+    Regenerate posters and the ambient fill when the poster still changes:
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -c:v libwebp -quality 74 -compression_level 6 media/hell-yeah-coffee-poster.webp
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=720:-2 -c:v libwebp -quality 72 -compression_level 6 media/hell-yeah-coffee-poster-720.webp
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libwebp -quality 72 -compression_level 6 media/hell-yeah-coffee-poster-480.webp
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -cpu-used 8 -pix_fmt yuv420p media/hell-yeah-coffee-poster.avif
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=720:-2 -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -cpu-used 8 -pix_fmt yuv420p media/hell-yeah-coffee-poster-720.avif
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libaom-av1 -still-picture 1 -crf 36 -b:v 0 -cpu-used 4 -pix_fmt yuv420p media/hell-yeah-coffee-poster-480.avif
+      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/hell-yeah-coffee-ambient.jpg
   -->
   <div class="hero-in">
     <div class="hero-copy">
@@ -105,47 +124,42 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <a class="btn ghost" href="#cards">See the prices</a>
       </div>
       <div class="hero-tools">
-        <p class="now-playing mono" aria-live="polite"><i aria-hidden="true"></i><span id="nowTitle">One Scoop · Chocolate Fury</span></p>
+        <p class="now-playing mono" aria-live="polite"><i aria-hidden="true"></i><span id="nowTitle">Hell Yeah Coffee</span></p>
         <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
       </div>
     </div>
-    <!--
-      Two cards. One Scoop is face-up and is the only hero video on load.
-      Last Light starts face-down. The back is CSS and SVG, not an image.
-      Dealing it is the only time its poster and video are requested
-      (1080 from 900px up, 720 below). Reduced motion swaps with no flip
-      and never requests a video. Last Light stays muted until Sound is used.
-      Poster derivatives, from media/last-light-poster.jpg:
-        ffmpeg -y -i media/last-light-poster.jpg -c:v libwebp -quality 74 -compression_level 6 media/last-light-poster.webp
-        ffmpeg -y -i media/last-light-poster.jpg -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -pix_fmt yuv420p media/last-light-poster.avif
-    -->
-    <div class="hero-deck" id="heroDeck">
+    <div class="hero-deck" id="heroDeck" data-lead="hell-yeah-coffee">
       <div class="hero-fan">
-        <article class="hcard is-lead" id="cardScoop"
-          data-id="one-scoop"
+        <article class="hcard is-lead" id="cardCoffee"
+          data-id="hell-yeah-coffee"
           data-no="001"
-          data-title="One Scoop"
-          data-now="One Scoop · Chocolate Fury"
+          data-title="Hell Yeah Coffee"
+          data-now="Hell Yeah Coffee"
           data-spec="false"
-          data-sound="false"
-          data-poster="media/one-scoop-poster.jpg"
-          data-poster-jpg="media/one-scoop-poster.jpg"
-          data-src-desktop="media/one-scoop-1080x1920.mp4"
-          data-src-mobile="media/one-scoop-720x1280.mp4"
+          data-sound="true"
+          data-poster="media/hell-yeah-coffee-poster.jpg"
+          data-poster-jpg="media/hell-yeah-coffee-poster.jpg"
+          data-src-desktop="media/hell-yeah-coffee-1080x1920.mp4"
+          data-src-mobile="media/hell-yeah-coffee-720x1280.mp4"
           data-w="1080"
-          data-h="1918"
-          data-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."
-          data-deal-label="Deal One Scoop, rec 001">
+          data-h="1920"
+          data-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."
+          data-deal-label="Deal Hell Yeah Coffee, rec 001">
           <div class="hcard-inner">
             <div class="hcard-face">
               <div class="hcard-sheet">
                 <div class="hcard-top mono">
                   <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 001</span>
-                  <span>One Scoop</span>
+                  <span class="hcard-name">Coffee</span>
+                  <button class="sound-btn mono" type="button" aria-pressed="false" aria-label="Turn Hell Yeah Coffee sound on"><i aria-hidden="true"></i><span>Sound</span></button>
                 </div>
                 <div class="hcard-win">
-                  <img class="hcard-poster" id="heroPoster" src="media/one-scoop-poster.jpg" width="1080" height="1918" alt="" fetchpriority="high" decoding="sync">
-                  <video id="heroVid" muted loop playsinline preload="none" poster="media/one-scoop-poster.jpg" width="1080" height="1918" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" aria-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."></video>
+                  <picture>
+                    <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" sizes="(max-width: 899px) min(64vw, 232px), 360px">
+                    <source type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp 480w, media/hell-yeah-coffee-poster-720.webp 720w, media/hell-yeah-coffee-poster.webp 1080w" sizes="(max-width: 899px) min(64vw, 232px), 360px">
+                    <img class="hcard-poster" id="heroPoster" src="media/hell-yeah-coffee-poster.jpg" width="1080" height="1920" alt="" fetchpriority="high" decoding="sync">
+                  </picture>
+                  <video id="heroVid" muted loop playsinline preload="none" width="1080" height="1920" aria-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."></video>
                 </div>
                 <div class="hcard-foot mono" aria-hidden="true"><span>HY-001</span><span class="hcard-flip">001</span></div>
               </div>
@@ -170,34 +184,32 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
               <span class="hback-pip hback-pip-br mono">HY</span>
             </div>
           </div>
-          <button class="hcard-deal" type="button" data-cur="DEAL" aria-describedby="dealHint" aria-label="Deal One Scoop, rec 001"></button>
+          <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal Hell Yeah Coffee, rec 001"></button>
         </article>
-        <article class="hcard is-under" id="cardLight"
-          data-id="last-light"
+        <article class="hcard is-under is-next" id="cardScoop"
+          data-id="one-scoop"
           data-no="002"
-          data-title="Last Light"
-          data-now="Last Light · Hot Sauce"
-          data-spec="true"
-          data-sound="true"
-          data-poster="media/last-light-poster.webp"
-          data-poster-jpg="media/last-light-poster.jpg"
-          data-src-desktop="media/last-light-1080x1920.mp4"
-          data-src-mobile="media/last-light-720x1280.mp4"
+          data-title="One Scoop"
+          data-now="One Scoop · Chocolate Fury"
+          data-spec="false"
+          data-sound="false"
+          data-poster="media/one-scoop-poster.webp"
+          data-poster-jpg="media/one-scoop-poster.jpg"
+          data-src-desktop="media/one-scoop-1080x1920.mp4"
+          data-src-mobile="media/one-scoop-720x1280.mp4"
           data-w="1080"
-          data-h="1920"
-          data-label="Last Light. A studio spec for Hell Yeah Hot Sauce, not a client job: a dying red sun, Earth from orbit, astronauts opening a case on the glowing bottle, then the packshot. With sound."
-          data-deal-label="Deal Last Light, rec 002, a studio spec">
+          data-h="1918"
+          data-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."
+          data-deal-label="Deal One Scoop, rec 002">
           <div class="hcard-inner">
             <div class="hcard-face">
               <div class="hcard-sheet">
                 <div class="hcard-top mono">
                   <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 002</span>
-                  <span class="hcard-name">Last Light</span>
-                  <button class="sound-btn mono" type="button" id="heroSound" hidden aria-pressed="false" aria-label="Turn Last Light sound on"><i aria-hidden="true"></i><span>Sound</span></button>
+                  <span class="hcard-name">One Scoop</span>
                 </div>
                 <div class="hcard-win">
-                  <img class="hcard-poster" id="lightPoster" alt="" width="1080" height="1920" decoding="async">
-                  <span class="chip hcard-spec">Spec</span>
+                  <img class="hcard-poster" alt="" width="1080" height="1918" decoding="async">
                 </div>
                 <div class="hcard-foot mono" aria-hidden="true"><span>HY-002</span><span class="hcard-flip">002</span></div>
               </div>
@@ -222,10 +234,62 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
               <span class="hback-pip hback-pip-br mono">HY</span>
             </div>
           </div>
-          <button class="hcard-deal" type="button" data-cur="DEAL" aria-describedby="dealHint" aria-label="Deal Last Light, rec 002, a studio spec"></button>
+          <button class="hcard-deal" type="button" data-cur="DEAL" aria-describedby="dealHint" aria-label="Deal One Scoop, rec 002"></button>
+        </article>
+        <article class="hcard is-under is-deep" id="cardLight"
+          data-id="last-light"
+          data-no="003"
+          data-title="Last Light"
+          data-now="Last Light · Hot Sauce"
+          data-spec="true"
+          data-sound="true"
+          data-poster="media/last-light-poster.webp"
+          data-poster-jpg="media/last-light-poster.jpg"
+          data-src-desktop="media/last-light-1080x1920.mp4"
+          data-src-mobile="media/last-light-720x1280.mp4"
+          data-w="1080"
+          data-h="1920"
+          data-label="Last Light. A studio spec for Hell Yeah Hot Sauce, not a client job: a dying red sun, Earth from orbit, astronauts opening a case on the glowing bottle, then the packshot. With sound."
+          data-deal-label="Deal Last Light, rec 003, a studio spec">
+          <div class="hcard-inner">
+            <div class="hcard-face">
+              <div class="hcard-sheet">
+                <div class="hcard-top mono">
+                  <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 003</span>
+                  <span class="hcard-name">Last Light</span>
+                  <button class="sound-btn mono" type="button" hidden aria-pressed="false" aria-label="Turn Last Light sound on"><i aria-hidden="true"></i><span>Sound</span></button>
+                </div>
+                <div class="hcard-win">
+                  <img class="hcard-poster" id="lightPoster" alt="" width="1080" height="1920" decoding="async">
+                  <span class="chip hcard-spec">Spec</span>
+                </div>
+                <div class="hcard-foot mono" aria-hidden="true"><span>HY-003</span><span class="hcard-flip">003</span></div>
+              </div>
+            </div>
+            <div class="hcard-back" aria-hidden="true">
+              <svg class="hback" viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="hyTapeC" width="96" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <rect width="96" height="18" fill="#0b0b0b"/>
+                    <rect width="96" height="9" fill="#ff3b1f"/>
+                    <text x="5" y="7.2" fill="#0b0b0b" font-family="Archivo, Impact, sans-serif" font-size="7" font-weight="700">HELL YEAH</text>
+                  </pattern>
+                </defs>
+                <rect width="240" height="420" fill="url(#hyTapeC)"/>
+                <rect x="16" y="16" width="208" height="388" rx="8" fill="#0c0c0c"/>
+                <path fill="#ff3b1f" opacity="0.35" d="M120 62 L210 286 L148 286 L120 150 L92 286 L30 286 Z"/>
+                <path fill="#ff3b1f" d="M120 78 L198 268 L160 268 L120 162 L80 268 L42 268 Z"/>
+                <text x="120" y="312" text-anchor="middle" fill="#f2ede4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">STUDIO · SERIES 01</text>
+                <text x="120" y="328" text-anchor="middle" fill="#ff3b1f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2">HELLYEAH.STUDIO</text>
+              </svg>
+              <span class="hback-pip mono">HY</span>
+              <span class="hback-pip hback-pip-br mono">HY</span>
+            </div>
+          </div>
+          <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal One Scoop, rec 002"></button>
         </article>
       </div>
-      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/2</span><span id="dealHint">Tap to deal</span></p>
+      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span id="dealHint">Tap to deal</span></p>
     </div>
   </div>
 </section>
@@ -278,6 +342,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <figure class="founder-frame reveal">
       <div class="founder-plate">
         <picture>
+          <source srcset="media/founder.avif" type="image/avif" width="1003" height="1254">
           <source srcset="media/founder.webp" type="image/webp" width="1003" height="1254">
           <img src="media/founder.jpg" width="1003" height="1254" alt="Dustin Bauman, founder of Hell Yeah Studio, in Tulsa, Oklahoma." loading="lazy" decoding="async">
         </picture>
@@ -329,7 +394,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
       <span class="num mono">02</span>
       <span class="chip">Temp still</span>
-      <img src="media/slot-hand.jpg" width="900" height="1594" alt="Placeholder still, not a client product: a black leather glove lifting a foil card pack from a gold-trimmed vending machine." loading="lazy" decoding="async">
+      <picture>
+        <source srcset="media/slot-hand.avif" type="image/avif" width="900" height="1594">
+        <source srcset="media/slot-hand.webp" type="image/webp" width="900" height="1594">
+        <img src="media/slot-hand.jpg" width="900" height="1594" alt="Placeholder still, not a client product: a black leather glove lifting a foil card pack from a gold-trimmed vending machine." loading="lazy" decoding="async">
+      </picture>
       <div class="cap"><div><b>The Grab</b><small class="mono">Studio spec · still · shot 02</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: beverage">
@@ -368,7 +437,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <!-- SWAP before/after: same product, same framing, 4:5.
          Put the flat packshot in .before and the film still in .after (media/after-temp.jpg). -->
     <div class="ba reveal" id="ba" role="slider" tabindex="0" aria-label="Before and after. Drag to compare a flat packshot with an AI product shot." aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="62 percent toward the film">
-      <div class="pane after"><img src="media/after-temp.jpg" width="720" height="1280" alt="After: an AI-generated shot of a foil pack inside a gold-lit luxury vending machine. Placeholder." loading="lazy" decoding="async" draggable="false"></div>
+      <div class="pane after"><picture><source srcset="media/after-temp.avif" type="image/avif" width="720" height="1280"><source srcset="media/after-temp.webp" type="image/webp" width="720" height="1280"><img src="media/after-temp.jpg" width="720" height="1280" alt="After: an AI-generated shot of a foil pack inside a gold-lit luxury vending machine. Placeholder." loading="lazy" decoding="async" draggable="false"></picture></div>
       <div class="pane before">
           <svg viewBox="0 0 800 1000" role="img" aria-label="Before: a flat illustrated packshot of a bottle on a grey backdrop. Placeholder, not a client product.">
           <rect width="800" height="1000" fill="#c8c3bb"/>
@@ -719,8 +788,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v={{ASSET_V}}"></script>
-<script src="js/pack.js?v={{ASSET_V}}"></script>
-<script src="js/main.js?v={{ASSET_V}}"></script>
+<script src="js/config.js?v={{ASSET_V}}" defer></script>
+<script src="js/pack.js?v={{ASSET_V}}" defer></script>
+<script src="js/main.js?v={{ASSET_V}}" defer></script>
 </body>
 </html>

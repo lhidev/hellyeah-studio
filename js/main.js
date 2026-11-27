@@ -10,10 +10,10 @@
   const turn = $("[data-turn]");
   const hero = $("#heroVid");
   const deck = $("#heroDeck");
-  const soundBtn = $("#heroSound");
   const nowTitle = $("#nowTitle");
   const dealCount = $("#dealCount");
   const heroWide = window.matchMedia("(min-width: 900px)");
+  const CUTS = ["hell-yeah-coffee", "one-scoop", "last-light"];
   let ticking = false;
   let heroSrc = "";
   let heroToken = 0;
@@ -45,8 +45,15 @@
   function leadCard() {
     return deck ? deck.querySelector(".hcard.is-lead") : null;
   }
-  function underCard() {
-    return deck ? deck.querySelector(".hcard.is-under") : null;
+  function nextCard() {
+    return deck ? deck.querySelector(".hcard.is-next") : null;
+  }
+  function deepCard() {
+    return deck ? deck.querySelector(".hcard.is-deep") : null;
+  }
+  function leadSoundBtn() {
+    const card = leadCard();
+    return card ? card.querySelector(".sound-btn") : null;
   }
   function leadPoster() {
     const card = leadCard();
@@ -84,18 +91,41 @@
   }
 
   function heroFile() {
-    if (!hero) return "";
-    return heroWide.matches ? hero.getAttribute("data-src-desktop") : hero.getAttribute("data-src-mobile");
+    const film = lead || readFilm(leadCard());
+    if (!film) return "";
+    return heroWide.matches ? film.desktop : film.mobile;
   }
 
   function paintSound() {
+    $$(".sound-btn").forEach(function (btn) { btn.hidden = true; });
+    const soundBtn = leadSoundBtn();
     if (!soundBtn) return;
-    const on = soundOn && lead && lead.sound && !motionOff();
-    soundBtn.hidden = !(lead && lead.sound && !motionOff());
+    const show = !!(lead && lead.sound && !motionOff());
+    soundBtn.hidden = !show;
+    const on = soundOn && show;
+    const title = (lead && lead.title) || "this film";
     soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    soundBtn.setAttribute("aria-label", on ? "Mute Last Light" : "Turn Last Light sound on");
+    soundBtn.setAttribute("aria-label", on ? "Mute " + title : "Turn " + title + " sound on");
     const label = soundBtn.querySelector("span");
     if (label) label.textContent = on ? "Mute" : "Sound";
+  }
+
+  function paintDealButtons() {
+    if (!deck) return;
+    const next = nextCard();
+    const label = next ? next.getAttribute("data-deal-label") : "Deal the next card";
+    $$(".hcard-deal", deck).forEach(function (btn) {
+      const card = btn.closest(".hcard");
+      const exposed = card && card.classList.contains("is-next");
+      if (exposed) {
+        btn.tabIndex = 0;
+        btn.removeAttribute("aria-hidden");
+        btn.setAttribute("aria-label", label);
+      } else {
+        btn.tabIndex = -1;
+        btn.setAttribute("aria-hidden", "true");
+      }
+    });
   }
 
   function armPoster(card) {
@@ -110,8 +140,12 @@
   }
 
   function paintCue(film) {
-    if (dealCount && film) dealCount.textContent = film.id === "last-light" ? "2/2" : "1/2";
+    if (dealCount && film) {
+      const i = Math.max(0, CUTS.indexOf(film.id));
+      dealCount.textContent = (i + 1) + "/3";
+    }
     if (deck && film) deck.setAttribute("data-lead", film.id);
+    paintDealButtons();
   }
 
   function applyLead(film) {
@@ -129,7 +163,7 @@
       shot.classList.remove("is-gone");
       if (film.poster && shot.getAttribute("src") !== film.poster) shot.src = film.poster;
     }
-    hero.setAttribute("poster", film.poster || "");
+    hero.removeAttribute("poster");
     hero.setAttribute("width", film.w);
     hero.setAttribute("height", film.h);
     hero.setAttribute("data-src-desktop", film.desktop || "");
@@ -147,50 +181,60 @@
     attachHero();
   }
 
-  function finishSwap(next, prev) {
-    next.classList.add("is-lead");
-    next.classList.remove("is-under");
-    prev.classList.add("is-under");
-    prev.classList.remove("is-lead");
-    if (deck) deck.classList.remove("is-dealing");
-    dealing = false;
-    applyLead(readFilm(next));
+  function fanAt(mult) {
+    const cs = deck ? getComputedStyle(deck) : null;
+    const x = cs ? parseFloat(cs.getPropertyValue("--fan-x")) || 28 : 28;
+    const y = cs ? parseFloat(cs.getPropertyValue("--fan-y")) || 20 : 20;
+    return "translate(" + (x * mult) + "px, " + (y * mult) + "px)";
   }
 
-  function fanShift() {
-    if (!deck) return { x: "28px", y: "20px" };
-    const cs = getComputedStyle(deck);
-    return {
-      x: (cs.getPropertyValue("--fan-x") || "28px").trim(),
-      y: (cs.getPropertyValue("--fan-y") || "20px").trim()
-    };
+  function restack(next, front, deep) {
+    next.classList.add("is-lead");
+    next.classList.remove("is-under", "is-next", "is-deep");
+    front.classList.remove("is-lead", "is-next");
+    front.classList.add("is-under", "is-deep");
+    deep.classList.remove("is-deep", "is-lead");
+    deep.classList.add("is-under", "is-next");
+    if (deck) deck.classList.remove("is-dealing");
+    dealing = false;
+  }
+
+  function finishSwap(next, front, deep) {
+    restack(next, front, deep);
+    applyLead(readFilm(next));
   }
 
   function deal() {
     if (dealing || !deck) return;
-    const under = underCard();
+    const next = nextCard();
     const front = leadCard();
-    if (!under || !front) return;
-    armPoster(under);
+    const deep = deepCard();
+    if (!next || !front || !deep) return;
+    armPoster(next);
     if (reduce || motionOff()) {
-      finishSwap(under, front);
+      finishSwap(next, front, deep);
       return;
     }
     dealing = true;
     deck.classList.add("is-dealing");
-    const fan = fanShift();
-    const tucked = "translate(" + fan.x + ", " + fan.y + ") rotate(5.5deg)";
-    const slide = under.animate([
-      { transform: tucked, zIndex: 1 },
-      { transform: "translate(52px, -16px) rotate(-8deg)", zIndex: 4, offset: 0.42 },
-      { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 3 }
+    const tucked = fanAt(1) + " rotate(5.5deg)";
+    const buried = fanAt(2) + " rotate(10deg)";
+    const slide = next.animate([
+      { transform: tucked, zIndex: 2 },
+      { transform: "translate(52px, -16px) rotate(-8deg)", zIndex: 5, offset: 0.42 },
+      { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 4 }
     ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
     const bury = front.animate([
-      { transform: "none", zIndex: 2 },
-      { transform: "translate(-20px, 8px) rotate(-4deg)", zIndex: 1, offset: 0.46 },
-      { transform: tucked, zIndex: 1 }
+      { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 3 },
+      { transform: "translate(-18px, 6px) rotate(-3deg)", zIndex: 1, offset: 0.46 },
+      { transform: buried, zIndex: 1 }
     ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    const open = under.querySelector(".hcard-inner").animate([
+    const rise = deep.animate([
+      { transform: buried, zIndex: 1 },
+      { transform: fanAt(1.4) + " rotate(8deg)", zIndex: 2, offset: 0.5 },
+      { transform: tucked, zIndex: 2 }
+    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
+    const open = next.querySelector(".hcard-inner").animate([
       { transform: "rotateY(180deg)", offset: 0 },
       { transform: "rotateY(180deg)", offset: 0.32 },
       { transform: "rotateY(108deg)", offset: 0.56 },
@@ -203,19 +247,15 @@
       { transform: "rotateY(180deg)", offset: 1 }
     ], { duration: 1100, easing: "linear", fill: "forwards" });
     function done() {
-      under.classList.add("is-lead");
-      under.classList.remove("is-under");
-      front.classList.add("is-under");
-      front.classList.remove("is-lead");
+      restack(next, front, deep);
       slide.cancel();
       bury.cancel();
+      rise.cancel();
       open.cancel();
       shut.cancel();
-      if (deck) deck.classList.remove("is-dealing");
-      dealing = false;
-      applyLead(readFilm(under));
+      applyLead(readFilm(next));
     }
-    Promise.all([slide.finished, bury.finished, open.finished, shut.finished]).then(done, done);
+    Promise.all([slide.finished, bury.finished, rise.finished, open.finished, shut.finished]).then(done, done);
   }
 
   function startAmbient() {
@@ -271,9 +311,13 @@
   }
 
   function bootHero() {
-    requestAnimationFrame(function () {
-      requestAnimationFrame(attachHero);
-    });
+    const start = function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(attachHero);
+      });
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
+    else window.setTimeout(start, 1);
   }
 
   function onScroll() {
@@ -320,8 +364,11 @@
       deal();
     });
   });
-  if (soundBtn && hero) {
-    soundBtn.addEventListener("click", function () {
+  if (deck && hero) {
+    deck.addEventListener("click", function (e) {
+      const btn = e.target.closest(".sound-btn");
+      if (!btn) return;
+      e.stopPropagation();
       if (!lead || !lead.sound || motionOff()) return;
       soundOn = !soundOn;
       hero.muted = !soundOn;
@@ -329,6 +376,8 @@
       if (soundOn) hero.play().catch(function () {});
     });
   }
+  paintSound();
+  paintDealButtons();
 
   const motionBtn = $("#motionToggle");
   function setMotion(off) {
