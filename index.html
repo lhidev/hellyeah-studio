@@ -31,6 +31,7 @@
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: "Archivo";
@@ -549,6 +550,14 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   letter-spacing: 0.14em;
 }
 .deal-cue #dealCount { color: var(--bone); }
+.deal-dots { display: inline-flex; gap: 5px; align-items: center; }
+.deal-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(242, 237, 228, 0.28);
+}
+.deal-dots i.is-on { background: var(--bone); }
 @media (hover: hover) {
   .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:hover,
   .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:focus-within {
@@ -574,17 +583,19 @@ body.motion-off .hcard-inner { transition: none !important; }
 .hero-eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  color: var(--bone);
+  gap: 8px;
+  margin-bottom: 14px;
+  color: rgba(242, 237, 228, 0.55);
 }
 .hero-eyebrow::before, .eyebrow::before {
   content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--red);
+  width: 12px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
   flex: none;
 }
+.hero-eyebrow .idx, .eyebrow .idx { color: rgba(242, 237, 228, 0.78); }
 .hero h1 { font-size: min(108px, 12.4cqi); }
 .hero h1 .ln {
   display: block;
@@ -682,9 +693,10 @@ body.motion-off .hcard-inner { transition: none !important; }
 
 @media (max-width: 899px) {
   .hero {
-    display: block;
+    display: flex;
+    flex-direction: column;
     min-height: 0;
-    padding: calc(var(--nav-h) + 18px) var(--pad) 28px;
+    padding: calc(var(--nav-h) + 4px) 16px 8px;
     overflow: visible;
     background: var(--ink);
   }
@@ -692,55 +704,65 @@ body.motion-off .hcard-inner { transition: none !important; }
   .hero-in {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     position: relative;
     width: 100%;
     min-height: 0;
-    gap: 20px;
+    gap: 6px;
   }
+  .hero-copy { display: contents; }
+  .hero-eyebrow { order: 1; margin-bottom: 2px; }
+  .hero h1 { order: 2; }
+  .lede { order: 3; }
+  .ctas { order: 4; }
   .hero-deck {
-    --fan-x: 16px;
-    --fan-y: 12px;
+    --fan-x: 10px;
+    --fan-y: 6px;
     --film-h: auto;
-    order: -1;
-    align-self: flex-start;
-    width: 100%;
+    order: 5;
+    align-self: center;
+    width: auto;
+    touch-action: pan-y;
   }
-  .hero-fan { max-width: 100%; }
+  .hero-tools { order: 6; }
+  .hero-fan { max-width: 100%; margin: 0 calc(var(--fan-x) * 2) calc(var(--fan-y) * 2) 0; }
+  .hcard-face { padding: 5px; }
+  .hcard-sheet { gap: 4px; padding: 5px 5px 4px; }
+  .hcard-top, .hcard-foot { min-height: 16px; font-size: 9px; }
   .hcard-win {
-    height: auto;
-    width: min(64vw, 232px);
+    height: 32svh;
+    width: min(58vw, 220px);
+    max-height: 280px;
+    aspect-ratio: auto;
   }
-  .hcard-top { flex-wrap: wrap; }
-  .sound-btn { font-size: 10px; letter-spacing: 0.1em; min-width: 0; }
-  .deal-cue { margin-top: 10px; }
-  .hero-copy {
-    grid-row: 2;
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background: none;
+  .sound-btn { font-size: 9px; letter-spacing: 0.08em; min-width: 0; min-height: 24px; }
+  .deal-cue { margin-top: 6px; justify-content: center; }
+  .hero-eyebrow { font-size: 10px; }
+  .hero h1 { font-size: clamp(30px, 8.6vw, 38px); }
+  .lede {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .hero-eyebrow { margin-bottom: 8px; }
-  .hero h1 { font-size: min(44px, calc(100cqi / 7.5)); }
-  .lede { margin-top: 10px; font-size: 15px; line-height: 1.34; }
-  .ctas { margin-top: 12px; gap: 8px; }
-  .hero-tools { margin-top: 2px; }
-  .now-playing, .hero .motion-btn { white-space: nowrap; }
-  .hero .ctas { display: grid; width: 100%; }
-  .hero .ctas .btn { width: 100%; justify-content: space-between; min-height: 44px; padding-block: 12px; }
+  .ctas { margin-top: 8px; gap: 8px; }
+  .hero-tools { margin-top: 0; gap: 2px 14px; }
+  .now-playing, .hero .motion-btn { white-space: nowrap; min-height: 32px; font-size: 10px; }
+  .hero .ctas { display: grid; width: 100%; grid-template-columns: 1fr; }
+  .hero .ctas .btn { width: 100%; justify-content: space-between; min-height: 42px; padding: 8px 14px; letter-spacing: 0.08em; }
 }
 @media (min-width: 900px) {
   .hero-ambient::before { background-image: url("media/hell-yeah-coffee-ambient.jpg"); }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=3917a3a129a5" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/pack.css?v=3917a3a129a5" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=b028d07fa7ae" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/pack.css?v=b028d07fa7ae" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=3917a3a129a5">
-<link rel="stylesheet" href="css/pack.css?v=3917a3a129a5">
+<link rel="stylesheet" href="css/site.css?v=b028d07fa7ae">
+<link rel="stylesheet" href="css/pack.css?v=b028d07fa7ae">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -815,7 +837,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   -->
   <div class="hero-in">
     <div class="hero-copy">
-      <p class="hero-eyebrow mono">DTC · ecommerce · no shoot</p>
+      <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · ecommerce</p>
       <h1 class="disp" id="h1">
         <span class="ln"><span>AI product video</span></span>
         <span class="ln"><span>that gets a</span></span>
@@ -992,7 +1014,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal One Scoop, rec 002"></button>
         </article>
       </div>
-      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span id="dealHint">Tap to deal</span></p>
+      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span id="dealHint">Swipe</span></p>
     </div>
   </div>
 </section>
@@ -1006,15 +1028,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
-    <p class="eyebrow mono reveal">Hell no → hell yeah</p>
+    <p class="eyebrow mono reveal"><span class="idx">02</span></p>
     <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
   <div class="turn" data-turn>
     <div class="turn-sticky">
       <p class="turn-phrase" aria-hidden="true">
         <span class="tp-no disp">Hell no<span class="strike"></span></span>
-        <span class="tp-arrow" aria-hidden="true">→</span>
-        <span class="tp-yes it">hell yeah.</span>
+        <span class="tp-yes disp">Hell <span class="it">yeah.</span></span>
       </p>
     </div>
   </div>
@@ -1054,7 +1075,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <figcaption class="mono"><span>Dustin Bauman</span><span>01</span></figcaption>
     </figure>
     <div class="founder-copy">
-      <p class="eyebrow mono reveal">The founder</p>
+      <p class="eyebrow mono reveal"><span class="idx">03</span></p>
       <h2 class="disp reveal" id="h-founder">Dustin<br><span class="it red">Bauman.</span></h2>
       <p class="founder-meta mono reveal">Tulsa, OK</p>
       <p class="founder-bio reveal">Florida-born. Tulsa-made since 2026. Fifteen years in ecommerce, six in brand and web design, three wiring AI into how a small team actually works. <span class="beat it">Little bit redneck, little bit high tech.</span> I work with small and growing brands, because one sharp move changes the whole game. Off the clock I play guitar and sing proudly out of key.</p>
@@ -1065,7 +1086,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block flush" id="work" aria-labelledby="h-work">
   <div class="work-head wrap">
     <div>
-      <p class="eyebrow mono reveal">The reel</p>
+      <p class="eyebrow mono reveal"><span class="idx">04</span> Reel</p>
       <h2 class="big disp reveal" id="h-work">Larger <br>than <span class="it red">life.</span></h2>
     </div>
     <p class="prose reveal">AI product films, planned shot by shot before a frame moves. New work lands here as it ships. The open slots stay open. One of them can be yours.</p>
@@ -1132,7 +1153,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="before-after" aria-labelledby="h-ba">
   <div class="ba-wrap wrap">
     <div class="ba-copy">
-      <p class="eyebrow mono reveal">Before / after</p>
+      <p class="eyebrow mono reveal"><span class="idx">05</span> Before / after</p>
       <h2 class="disp reveal" id="h-ba">Same product. <br><span class="it red">Different</span> <br>planet.</h2>
       <p class="prose reveal">Drag the line. Left is the flat packshot most brands post. Right is an AI product shot from the same photos. No studio. No samples in the mail. No reshoots.</p>
       <p class="note mono reveal">Placeholder pair. A real client before/after goes here once one is cleared to show.</p>
@@ -1166,7 +1187,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block flush" id="process" aria-labelledby="h-process">
   <div class="wrap">
-    <p class="eyebrow mono reveal">How it works</p>
+    <p class="eyebrow mono reveal"><span class="idx">06</span></p>
     <h2 class="big disp reveal" id="h-process">Planned like a film. <br><span class="it red">Delivered</span> like a drop.</h2>
     <ol class="steps">
       <li class="step reveal"><span class="n" aria-hidden="true">01</span><h3>The pitch</h3><p>Send the product link, the photos, and the one thing a buyer should feel. You get a concept and a shot-by-shot storyboard back.</p><span class="t mono">Kickoff</span></li>
@@ -1177,7 +1198,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="3917a3a129a5" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="b028d07fa7ae" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1191,7 +1212,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   })();
   </script>
   <div class="pull-head wrap">
-    <p class="eyebrow mono reveal">Pricing · rip the pack</p>
+    <p class="eyebrow mono reveal"><span class="idx">07</span> Pricing</p>
     <h2 class="big disp reveal" id="h-cards">Pull your <span class="it red">card.</span></h2>
     <p class="prose reveal">Three ways in. The price is on the card. No discovery call, no “let’s circle back.” Rip the foil, or skip straight to the three.</p>
   </div>
@@ -1272,6 +1293,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <i style="--dx:152px;--dy:-70px"></i>
       </div>
     </div>
+    <div class="tier-nav mono" id="tierNav" role="tablist" aria-label="Plans">
+      <button type="button" role="tab" id="tierDrop" aria-selected="true" data-tier="0">Drop</button>
+      <button type="button" role="tab" id="tierPack" aria-selected="false" data-tier="1">Pack</button>
+      <button type="button" role="tab" id="tierTake" aria-selected="false" data-tier="2">Takeover</button>
+    </div>
     <p class="pack-hint mono" id="packHint">Grab the notch. Rip down the middle. Tap the pack, or press Enter.</p>
     <button class="btn sm" type="button" id="packRip">Rip the pack <span class="ar" aria-hidden="true">→</span></button>
     <button class="btn" type="button" id="pullNext" hidden><span class="label">Pull the next card</span> <span class="ar" aria-hidden="true">→</span></button>
@@ -1300,6 +1326,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 <li>Cleared music + sound design</li>
                 <li>1 still tweak + 1 edit · 5–7 days</li>
               </ul>
+              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
               <div class="price"><b data-price>$750</b><small class="mono" data-cadence>One-time</small></div>
               <button class="btn" type="button" data-offer="drop" data-buy="The Drop · $750"><span class="label">Buy The Drop</span> <span class="ar" aria-hidden="true">→</span></button>
             </div>
@@ -1339,6 +1366,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 <li>Storyboard + key-frame sign-off</li>
                 <li>Cleared music + sound · 10–14 days</li>
               </ul>
+              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
               <div class="price"><b data-price>$1,750</b><small class="mono" data-cadence>One-time</small></div>
               <button class="btn" type="button" data-offer="pack" data-buy="The Pack · $1,750"><span class="label">Buy The Pack</span> <span class="ar" aria-hidden="true">→</span></button>
             </div>
@@ -1369,6 +1397,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 <li>5–8 stills: hero, PDP, thumbs</li>
                 <li>Sign-off, audio, SFX · 2–3 weeks</li>
               </ul>
+              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
               <div class="price"><b data-price>$3,500</b><small class="mono" data-cadence>One-time</small></div>
               <button class="btn" type="button" data-offer="takeover" data-buy="The Takeover · $3,500"><span class="label">Book The Takeover</span> <span class="ar" aria-hidden="true">→</span></button>
             </div>
@@ -1430,7 +1459,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block test" id="test" aria-labelledby="h-test">
   <div class="test-grid wrap">
     <div class="test-copy">
-      <p class="eyebrow mono">Free · no call · no catch</p>
+      <p class="eyebrow mono"><span class="idx">08</span> Free · no call</p>
       <h2 class="disp" id="h-test">5 seconds. <br>Your product. <br><span class="it">On us.</span></h2>
       <p class="test-lede">Drop a product link. We’ll cut five seconds of it doing something it has never done, and email you the file. If you don’t say hell yeah out loud, ignore us forever.</p>
       <p class="fine mono">One per brand. Made from the photos already on your site. Email only. No sales call. We never post it without a yes.</p>
@@ -1454,7 +1483,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="faq" aria-labelledby="h-faq">
   <div class="faq wrap">
     <div>
-      <p class="eyebrow mono reveal">FAQ</p>
+      <p class="eyebrow mono reveal"><span class="idx">09</span></p>
       <h2 class="big disp reveal" id="h-faq">Fair <br><span class="it red">questions.</span></h2>
     </div>
     <div>
@@ -1500,8 +1529,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=3917a3a129a5" defer></script>
-<script src="js/pack.js?v=3917a3a129a5" defer></script>
-<script src="js/main.js?v=3917a3a129a5" defer></script>
+<script src="js/config.js?v=b028d07fa7ae" defer></script>
+<script src="js/pack.js?v=b028d07fa7ae" defer></script>
+<script src="js/main.js?v=b028d07fa7ae" defer></script>
 </body>
 </html>

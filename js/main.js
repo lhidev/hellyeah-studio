@@ -143,6 +143,9 @@
     if (dealCount && film) {
       const i = Math.max(0, CUTS.indexOf(film.id));
       dealCount.textContent = (i + 1) + "/3";
+      $$("#dealDots i").forEach(function (dot, n) {
+        dot.classList.toggle("is-on", n === i);
+      });
     }
     if (deck && film) deck.setAttribute("data-lead", film.id);
     paintDealButtons();
@@ -188,72 +191,82 @@
     return "translate(" + (x * mult) + "px, " + (y * mult) + "px)";
   }
 
-  function restack(next, front, deep) {
-    next.classList.add("is-lead");
-    next.classList.remove("is-under", "is-next", "is-deep");
-    front.classList.remove("is-lead", "is-next");
-    front.classList.add("is-under", "is-deep");
-    deep.classList.remove("is-deep", "is-lead");
-    deep.classList.add("is-under", "is-next");
+  function restack(incoming, front, shifting, dir) {
+    incoming.classList.add("is-lead");
+    incoming.classList.remove("is-under", "is-next", "is-deep");
+    front.classList.remove("is-lead", "is-next", "is-deep");
+    shifting.classList.remove("is-lead", "is-next", "is-deep");
+    if (dir === -1) {
+      front.classList.add("is-under", "is-next");
+      shifting.classList.add("is-under", "is-deep");
+    } else {
+      front.classList.add("is-under", "is-deep");
+      shifting.classList.add("is-under", "is-next");
+    }
     if (deck) deck.classList.remove("is-dealing");
     dealing = false;
   }
 
-  function finishSwap(next, front, deep) {
-    restack(next, front, deep);
-    applyLead(readFilm(next));
-  }
-
-  function deal() {
+  function deal(dir) {
+    dir = dir === -1 ? -1 : 1;
     if (dealing || !deck) return;
-    const next = nextCard();
     const front = leadCard();
+    const nxt = nextCard();
     const deep = deepCard();
-    if (!next || !front || !deep) return;
-    armPoster(next);
+    if (!front || !nxt || !deep) return;
+    const incoming = dir === -1 ? deep : nxt;
+    const shifting = dir === -1 ? nxt : deep;
+    armPoster(incoming);
     if (reduce || motionOff()) {
-      finishSwap(next, front, deep);
+      restack(incoming, front, shifting, dir);
+      applyLead(readFilm(incoming));
       return;
     }
     dealing = true;
     deck.classList.add("is-dealing");
     const tucked = fanAt(1) + " rotate(5.5deg)";
     const buried = fanAt(2) + " rotate(10deg)";
-    const slide = next.animate([
-      { transform: tucked, zIndex: 2 },
-      { transform: "translate(52px, -16px) rotate(-8deg)", zIndex: 5, offset: 0.42 },
+    const sign = dir === -1 ? -1 : 1;
+    const from = dir === -1 ? buried : tucked;
+    const frontTo = dir === -1 ? tucked : buried;
+    const shiftFrom = dir === -1 ? tucked : buried;
+    const shiftTo = dir === -1 ? buried : tucked;
+    const ease = { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" };
+    const flip = { duration: 1100, easing: "linear", fill: "forwards" };
+    const slide = incoming.animate([
+      { transform: from, zIndex: 2 },
+      { transform: "translate(" + (sign * 46) + "px, -16px) rotate(" + (sign * -7) + "deg)", zIndex: 5, offset: 0.42 },
       { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 4 }
-    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
+    ], ease);
     const bury = front.animate([
       { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 3 },
-      { transform: "translate(-18px, 6px) rotate(-3deg)", zIndex: 1, offset: 0.46 },
-      { transform: buried, zIndex: 1 }
-    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    const rise = deep.animate([
-      { transform: buried, zIndex: 1 },
-      { transform: fanAt(1.4) + " rotate(8deg)", zIndex: 2, offset: 0.5 },
-      { transform: tucked, zIndex: 2 }
-    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    const open = next.querySelector(".hcard-inner").animate([
+      { transform: "translate(" + (sign * -18) + "px, 8px) rotate(" + (sign * -3) + "deg)", zIndex: 1, offset: 0.46 },
+      { transform: frontTo, zIndex: 1 }
+    ], ease);
+    const rise = shifting.animate([
+      { transform: shiftFrom, zIndex: 1 },
+      { transform: shiftTo, zIndex: 2 }
+    ], ease);
+    const open = incoming.querySelector(".hcard-inner").animate([
       { transform: "rotateY(180deg)", offset: 0 },
       { transform: "rotateY(180deg)", offset: 0.32 },
       { transform: "rotateY(108deg)", offset: 0.56 },
       { transform: "rotateY(0deg)", offset: 1 }
-    ], { duration: 1100, easing: "linear", fill: "forwards" });
+    ], flip);
     const shut = front.querySelector(".hcard-inner").animate([
       { transform: "rotateY(0deg)", offset: 0 },
       { transform: "rotateY(0deg)", offset: 0.36 },
       { transform: "rotateY(78deg)", offset: 0.6 },
       { transform: "rotateY(180deg)", offset: 1 }
-    ], { duration: 1100, easing: "linear", fill: "forwards" });
+    ], flip);
     function done() {
-      restack(next, front, deep);
+      restack(incoming, front, shifting, dir);
       slide.cancel();
       bury.cancel();
       rise.cancel();
       open.cancel();
       shut.cancel();
-      applyLead(readFilm(next));
+      applyLead(readFilm(incoming));
     }
     Promise.all([slide.finished, bury.finished, rise.finished, open.finished, shut.finished]).then(done, done);
   }
@@ -331,8 +344,16 @@
       const rect = turn.getBoundingClientRect();
       const span = turn.offsetHeight - window.innerHeight;
       const p = span <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / span));
-      turn.style.setProperty("--strike", String(Math.min(1, p / 0.42)));
-      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.28) / 0.42))));
+      turn.style.setProperty("--strike", String(Math.min(1, p / 0.36)));
+      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.3) / 0.28))));
+      if (!turn.dataset.hit && p > 0.08) {
+        turn.dataset.hit = "1";
+        turn.classList.add("is-hit");
+      }
+      if (!turn.dataset.slam && p > 0.34) {
+        turn.dataset.slam = "1";
+        turn.classList.add("is-slam");
+      }
     }
     syncHero();
     syncReels();
@@ -359,11 +380,51 @@
       if (shot) shot.classList.add("is-gone");
     });
   }
+  let swipeLock = false;
   $$(".hcard-deal").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      deal();
+    btn.addEventListener("click", function (e) {
+      if (swipeLock) { swipeLock = false; e.preventDefault(); return; }
+      deal(1);
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); deal(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); deal(-1); }
     });
   });
+  if (deck) {
+    let gesture = null;
+    deck.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      if (e.target.closest(".sound-btn")) return;
+      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: "" };
+    });
+    deck.addEventListener("pointermove", function (e) {
+      if (!gesture || e.pointerId !== gesture.id) return;
+      const dx = e.clientX - gesture.x;
+      const dy = e.clientY - gesture.y;
+      if (!gesture.axis) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        gesture.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (gesture.axis === "y") { gesture = null; return; }
+        if (deck.setPointerCapture) deck.setPointerCapture(e.pointerId);
+      }
+      if (gesture && gesture.axis === "x") e.preventDefault();
+    }, { passive: false });
+    function endSwipe(e) {
+      if (!gesture || e.pointerId !== gesture.id) return;
+      const dx = e.clientX - gesture.x;
+      const axis = gesture.axis;
+      gesture = null;
+      if (axis === "x" && Math.abs(dx) > 36) {
+        swipeLock = true;
+        deal(dx < 0 ? 1 : -1);
+      }
+    }
+    deck.addEventListener("pointerup", endSwipe);
+    deck.addEventListener("pointercancel", function (e) {
+      if (gesture && e.pointerId === gesture.id) gesture = null;
+    });
+  }
   if (deck && hero) {
     deck.addEventListener("click", function (e) {
       const btn = e.target.closest(".sound-btn");
@@ -677,7 +738,9 @@
     if (!summary || !ans || reduce) return;
     summary.addEventListener("click", function (e) {
       e.preventDefault();
-      if (item.open) {
+      const closing = item.classList.contains("is-open");
+      if (closing) {
+        item.classList.remove("is-open");
         ans.style.height = ans.scrollHeight + "px";
         requestAnimationFrame(function () { ans.style.height = "0px"; });
         ans.addEventListener("transitionend", function done(ev) {
@@ -687,6 +750,7 @@
           ans.removeEventListener("transitionend", done);
         });
       } else {
+        item.classList.add("is-open");
         item.open = true;
         ans.style.height = "0px";
         const h = ans.scrollHeight;
@@ -699,6 +763,46 @@
       }
     });
   });
+
+  $$(".more").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const card = btn.closest(".card");
+      if (!card) return;
+      const open = card.classList.toggle("is-more");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Show less" : "What's in it";
+    });
+  });
+  const tierNav = $("#tierNav");
+  const priceDeck = $("#deck");
+  if (tierNav && priceDeck) {
+    function tierButtons() { return $$("[data-tier]", tierNav); }
+    function markTier(index) {
+      tierButtons().forEach(function (btn, n) {
+        btn.setAttribute("aria-selected", n === index ? "true" : "false");
+      });
+    }
+    tierNav.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-tier]");
+      if (!btn) return;
+      const index = parseInt(btn.getAttribute("data-tier"), 10) || 0;
+      const card = priceDeck.querySelectorAll(".card")[index];
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      markTier(index);
+    });
+    priceDeck.addEventListener("scroll", function () {
+      const cards = priceDeck.querySelectorAll(".card");
+      if (!cards.length) return;
+      const left = priceDeck.getBoundingClientRect().left;
+      let best = 0;
+      let dist = Infinity;
+      Array.prototype.forEach.call(cards, function (card, n) {
+        const d = Math.abs(card.getBoundingClientRect().left - left);
+        if (d < dist) { dist = d; best = n; }
+      });
+      markTier(best);
+    }, { passive: true });
+  }
 
   const modal = $("#modal");
   let returnFocus = null;

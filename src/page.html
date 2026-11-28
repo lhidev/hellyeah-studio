@@ -30,6 +30,7 @@
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 {{CRITICAL}}
 </style>
@@ -112,7 +113,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   -->
   <div class="hero-in">
     <div class="hero-copy">
-      <p class="hero-eyebrow mono">DTC · ecommerce · no shoot</p>
+      <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · ecommerce</p>
       <h1 class="disp" id="h1">
         <span class="ln"><span>AI product video</span></span>
         <span class="ln"><span>that gets a</span></span>
@@ -289,7 +290,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal One Scoop, rec 002"></button>
         </article>
       </div>
-      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span id="dealHint">Tap to deal</span></p>
+      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span id="dealHint">Swipe</span></p>
     </div>
   </div>
 </section>
@@ -303,15 +304,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
-    <p class="eyebrow mono reveal">Hell no → hell yeah</p>
+    <p class="eyebrow mono reveal"><span class="idx">02</span></p>
     <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
   <div class="turn" data-turn>
     <div class="turn-sticky">
       <p class="turn-phrase" aria-hidden="true">
         <span class="tp-no disp">Hell no<span class="strike"></span></span>
-        <span class="tp-arrow" aria-hidden="true">→</span>
-        <span class="tp-yes it">hell yeah.</span>
+        <span class="tp-yes disp">Hell <span class="it">yeah.</span></span>
       </p>
     </div>
   </div>
@@ -351,7 +351,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <figcaption class="mono"><span>Dustin Bauman</span><span>01</span></figcaption>
     </figure>
     <div class="founder-copy">
-      <p class="eyebrow mono reveal">The founder</p>
+      <p class="eyebrow mono reveal"><span class="idx">03</span></p>
       <h2 class="disp reveal" id="h-founder">Dustin<br><span class="it red">Bauman.</span></h2>
       <p class="founder-meta mono reveal">Tulsa, OK</p>
       <p class="founder-bio reveal">Florida-born. Tulsa-made since 2026. Fifteen years in ecommerce, six in brand and web design, three wiring AI into how a small team actually works. <span class="beat it">Little bit redneck, little bit high tech.</span> I work with small and growing brands, because one sharp move changes the whole game. Off the clock I play guitar and sing proudly out of key.</p>
@@ -362,7 +362,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block flush" id="work" aria-labelledby="h-work">
   <div class="work-head wrap">
     <div>
-      <p class="eyebrow mono reveal">The reel</p>
+      <p class="eyebrow mono reveal"><span class="idx">04</span> Reel</p>
       <h2 class="big disp reveal" id="h-work">Larger <br>than <span class="it red">life.</span></h2>
     </div>
     <p class="prose reveal">AI product films, planned shot by shot before a frame moves. New work lands here as it ships. The open slots stay open. One of them can be yours.</p>
@@ -429,7 +429,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="before-after" aria-labelledby="h-ba">
   <div class="ba-wrap wrap">
     <div class="ba-copy">
-      <p class="eyebrow mono reveal">Before / after</p>
+      <p class="eyebrow mono reveal"><span class="idx">05</span> Before / after</p>
       <h2 class="disp reveal" id="h-ba">Same product. <br><span class="it red">Different</span> <br>planet.</h2>
       <p class="prose reveal">Drag the line. Left is the flat packshot most brands post. Right is an AI product shot from the same photos. No studio. No samples in the mail. No reshoots.</p>
       <p class="note mono reveal">Placeholder pair. A real client before/after goes here once one is cleared to show.</p>
@@ -463,7 +463,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block flush" id="process" aria-labelledby="h-process">
   <div class="wrap">
-    <p class="eyebrow mono reveal">How it works</p>
+    <p class="eyebrow mono reveal"><span class="idx">06</span></p>
     <h2 class="big disp reveal" id="h-process">Planned like a film. <br><span class="it red">Delivered</span> like a drop.</h2>
     <ol class="steps">
       <li class="step reveal"><span class="n" aria-hidden="true">01</span><h3>The pitch</h3><p>Send the product link, the photos, and the one thing a buyer should feel. You get a concept and a shot-by-shot storyboard back.</p><span class="t mono">Kickoff</span></li>
@@ -488,7 +488,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   })();
   </script>
   <div class="pull-head wrap">
-    <p class="eyebrow mono reveal">Pricing · rip the pack</p>
+    <p class="eyebrow mono reveal"><span class="idx">07</span> Pricing</p>
     <h2 class="big disp reveal" id="h-cards">Pull your <span class="it red">card.</span></h2>
     <p class="prose reveal">Three ways in. The price is on the card. No discovery call, no “let’s circle back.” Rip the foil, or skip straight to the three.</p>
   </div>
@@ -569,6 +569,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <i style="--dx:152px;--dy:-70px"></i>
       </div>
     </div>
+    <div class="tier-nav mono" id="tierNav" role="tablist" aria-label="Plans">
+      <button type="button" role="tab" id="tierDrop" aria-selected="true" data-tier="0">Drop</button>
+      <button type="button" role="tab" id="tierPack" aria-selected="false" data-tier="1">Pack</button>
+      <button type="button" role="tab" id="tierTake" aria-selected="false" data-tier="2">Takeover</button>
+    </div>
     <p class="pack-hint mono" id="packHint">Grab the notch. Rip down the middle. Tap the pack, or press Enter.</p>
     <button class="btn sm" type="button" id="packRip">Rip the pack <span class="ar" aria-hidden="true">→</span></button>
     <button class="btn" type="button" id="pullNext" hidden><span class="label">Pull the next card</span> <span class="ar" aria-hidden="true">→</span></button>
@@ -597,6 +602,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 <li>Cleared music + sound design</li>
                 <li>1 still tweak + 1 edit · 5–7 days</li>
               </ul>
+              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
               <div class="price"><b data-price>{{DROP_PRICE}}</b><small class="mono" data-cadence>{{DROP_CADENCE}}</small></div>
               <button class="btn" type="button" data-offer="drop" data-buy="{{DROP_BUY}}"><span class="label">{{DROP_CTA}}</span> <span class="ar" aria-hidden="true">→</span></button>
             </div>
@@ -636,6 +642,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 <li>Storyboard + key-frame sign-off</li>
                 <li>Cleared music + sound · 10–14 days</li>
               </ul>
+              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
               <div class="price"><b data-price>{{PACK_PRICE}}</b><small class="mono" data-cadence>{{PACK_CADENCE}}</small></div>
               <button class="btn" type="button" data-offer="pack" data-buy="{{PACK_BUY}}"><span class="label">{{PACK_CTA}}</span> <span class="ar" aria-hidden="true">→</span></button>
             </div>
@@ -666,6 +673,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 <li>5–8 stills: hero, PDP, thumbs</li>
                 <li>Sign-off, audio, SFX · 2–3 weeks</li>
               </ul>
+              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
               <div class="price"><b data-price>{{TAKEOVER_PRICE}}</b><small class="mono" data-cadence>{{TAKEOVER_CADENCE}}</small></div>
               <button class="btn" type="button" data-offer="takeover" data-buy="{{TAKEOVER_BUY}}"><span class="label">{{TAKEOVER_CTA}}</span> <span class="ar" aria-hidden="true">→</span></button>
             </div>
@@ -727,7 +735,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block test" id="test" aria-labelledby="h-test">
   <div class="test-grid wrap">
     <div class="test-copy">
-      <p class="eyebrow mono">Free · no call · no catch</p>
+      <p class="eyebrow mono"><span class="idx">08</span> Free · no call</p>
       <h2 class="disp" id="h-test">5 seconds. <br>Your product. <br><span class="it">On us.</span></h2>
       <p class="test-lede">Drop a product link. We’ll cut five seconds of it doing something it has never done, and email you the file. If you don’t say hell yeah out loud, ignore us forever.</p>
       <p class="fine mono">One per brand. Made from the photos already on your site. Email only. No sales call. We never post it without a yes.</p>
@@ -751,7 +759,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="faq" aria-labelledby="h-faq">
   <div class="faq wrap">
     <div>
-      <p class="eyebrow mono reveal">FAQ</p>
+      <p class="eyebrow mono reveal"><span class="idx">09</span></p>
       <h2 class="big disp reveal" id="h-faq">Fair <br><span class="it red">questions.</span></h2>
     </div>
     <div>
