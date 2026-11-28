@@ -29,10 +29,12 @@
 
   var tear = section.classList.contains("is-open") ? 1 : 0;
   var opened = section.classList.contains("is-open");
+  var dealt = false;
+  var dealToken = 0;
   var openToken = 0;
   var facesReady = preloadOfferArt();
   function preloadOfferArt() {
-    var imgs = [].slice.call(section.querySelectorAll(".card .thumb img"));
+    var imgs = [].slice.call(section.querySelectorAll(".card img"));
     return Promise.all(imgs.map(function (img) {
       img.loading = "eager";
       if (typeof img.decode === "function") return img.decode().catch(function () {});
@@ -273,15 +275,55 @@
       if (!opened) return;
       if (visual) visual.classList.add("is-split");
     }, 920);
-    if (pullBtn) pullBtn.hidden = false;
     if (tearEl) tearEl.tabIndex = -1;
-    save("pull:" + pulled);
-    status("Pack’s open. The Campaign is on top.");
+    dealBoth(true);
     updatePullLabel();
     noise(0.16, 880, 0.45, 0.16);
     tone(78, 0.22, "sine", 0.1);
     var active = document.activeElement;
     if (pullBtn && (active === tearEl || active === ripBtn)) pullBtn.focus();
+  }
+  function dealBoth(animate) {
+    if (dealt) return;
+    dealt = true;
+    var token = ++dealToken;
+    var origin = visual ? visual.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+    var ox = origin.left + origin.width / 2;
+    var oy = origin.top + origin.height * 0.42;
+    section.classList.add("is-dealing");
+    cards.forEach(function (card) {
+      if (deck) deck.appendChild(card);
+      card.classList.remove("is-down", "is-turning", "is-showpiece");
+      card.classList.add("is-out");
+      card.style.transform = "";
+    });
+    showOffers();
+    if (pullBtn) pullBtn.hidden = true;
+    save("static");
+    status("Both offers. The Campaign and Always On.");
+    function finish() {
+      if (token !== dealToken) return;
+      section.classList.remove("is-dealing", "is-open");
+      document.documentElement.classList.remove("pack-live");
+      document.documentElement.classList.add("pack-static");
+      if (rerip && !reduce) rerip.hidden = false;
+    }
+    if (!animate || reduce) {
+      finish();
+      return;
+    }
+    cards.forEach(function (card, i) {
+      var to = card.getBoundingClientRect();
+      var dx = ox - (to.left + to.width / 2);
+      var dy = oy - (to.top + to.height / 2);
+      var rot = i === 0 ? -8 : 8;
+      if (!card.animate) return;
+      card.animate([
+        { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) rotate(" + rot + "deg) scale(0.55)", opacity: 0 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 500, delay: i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+    });
+    later(finish, 700);
   }
   function updatePullLabel() {
     if (!pullBtn) return;
@@ -383,23 +425,10 @@
   function goStatic(moveFocus) {
     clearTimers();
     drag = null;
-    save("static");
-    cards.forEach(function (card) {
-      if (deck) deck.appendChild(card);
-      card.classList.remove("is-down", "is-turning", "is-showpiece");
-      card.classList.add("is-out");
-      card.style.transform = "";
-    });
-    showOffers();
-    section.classList.remove("is-open", "is-reveal", "is-flicking", "is-clear");
+    dealBoth(false);
     if (call) call.hidden = true;
-    if (pullBtn) pullBtn.hidden = true;
-    if (rerip && !reduce) rerip.hidden = false;
-    document.documentElement.classList.remove("pack-live");
-    document.documentElement.classList.add("pack-static");
-    status("Both offers.");
     if (moveFocus && cards[0]) {
-      var heading = cards[0].querySelector("h3");
+      var heading = cards[0].querySelector(".offer-name");
       if (heading) heading.focus();
     }
   }
@@ -407,6 +436,12 @@
     clearTimers();
     openToken += 1;
     opened = false;
+    dealt = false;
+    dealToken += 1;
+    cards.forEach(function (card) {
+      if (card.getAnimations) card.getAnimations().forEach(function (anim) { anim.cancel(); });
+    });
+    section.classList.remove("is-dealing");
     pulled = 0;
     tear = 0;
     cards.forEach(function (card, index) {
@@ -437,7 +472,7 @@
   function onPointerDown(event) {
     if (event.button != null && event.button !== 0) return;
     if (event.target.closest("button, a")) return;
-    if (opened && busy) return;
+    if (opened || dealt) return;
     if (event.pointerType === "touch") event.preventDefault();
     arm();
     if (soundOn) ensureAudio();
@@ -447,7 +482,7 @@
       y: event.clientY,
       lastY: event.clientY,
       tear: tear,
-      pull: opened,
+      pull: false,
       card: opened ? topCard() : null,
       lift: 0
     };
@@ -631,6 +666,26 @@
       }
     });
   }
+  var sheet = document.getElementById("offerSheet");
+  if (sheet) {
+    section.addEventListener("click", function (event) {
+      var opener = event.target.closest("[data-sheet]");
+      if (!opener || !section.contains(opener)) return;
+      var id = opener.getAttribute("data-sheet");
+      sheet.querySelectorAll("[data-panel]").forEach(function (panel) {
+        var on = panel.getAttribute("data-panel") === id;
+        panel.hidden = !on;
+        var title = panel.querySelector("h3");
+        if (on && title) title.id = "sheetTitle";
+        else if (title && title.id === "sheetTitle") title.removeAttribute("id");
+      });
+      if (sheet.showModal) sheet.showModal();
+    });
+    sheet.addEventListener("click", function (event) {
+      if (event.target.closest("[data-close]") || event.target === sheet) sheet.close();
+    });
+  }
+
   if (skip) {
     skip.addEventListener("click", function (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
