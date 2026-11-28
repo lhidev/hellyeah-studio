@@ -916,8 +916,10 @@ section[id] { scroll-margin-top: 84px; }
 .cross {
   --strike: 1;
   --yes: 1;
+  --cross-vh: 100svh;
   position: relative;
-  height: 200svh;
+  height: 230svh;
+  height: calc(var(--cross-vh) * 2.4);
   background: #000;
 }
 .js:not(.reduce) .cross { --strike: 0; --yes: 0; }
@@ -925,6 +927,8 @@ section[id] { scroll-margin-top: 84px; }
   position: sticky;
   top: 0;
   height: 100svh;
+  height: 100dvh;
+  height: var(--cross-vh);
   overflow: hidden;
   background: #000;
 }

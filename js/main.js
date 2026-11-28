@@ -383,11 +383,12 @@
     }
     if (turn && !reduce) {
       const rect = turn.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
+      const pin = turn.querySelector(".cross-pin");
+      const vh = (pin && pin.offsetHeight) || window.innerHeight || 1;
       const travel = Math.max(1, rect.height - vh);
       const p = Math.min(1, Math.max(0, -rect.top / travel));
-      const strike = Math.min(1, Math.max(0, (p - 0.06) / 0.22));
-      const yes = Math.min(1, Math.max(0, (p - 0.30) / 0.12));
+      const strike = Math.min(1, Math.max(0, (p - 0.04) / 0.2));
+      const yes = Math.min(1, Math.max(0, (p - 0.26) / 0.12));
       turn.style.setProperty("--strike", strike.toFixed(3));
       turn.style.setProperty("--yes", yes.toFixed(3));
       if (strike > 0.82 && !turn.dataset.hit) {
@@ -526,10 +527,21 @@
       setMotion(motionOff() ? false : true);
     });
   }
+  function visibleHeight() {
+    const vv = window.visualViewport;
+    const h = vv && vv.height ? vv.height : window.innerHeight;
+    return Math.max(1, Math.round(h || 1));
+  }
+  function sizeCrossStage() {
+    if (!turn || reduce) return;
+    const h = visibleHeight();
+    turn.style.setProperty("--cross-vh", h + "px");
+  }
   function fitCrossLines() {
     const lines = $$(".cross-no > span, .cross-yes:not(.cross-yes-ghost) > span");
     const ghosts = $$(".cross-yes-ghost > span");
     if (!lines.length) return;
+    sizeCrossStage();
     if (heroWide.matches) {
       lines.concat(ghosts).forEach(function (line) { line.style.fontSize = ""; });
       return;
@@ -537,6 +549,7 @@
     const stack = document.querySelector(".cross-stack");
     const yes = document.querySelector(".cross-yes:not(.cross-yes-ghost)");
     const wrap = document.querySelector(".cross-yes-wrap");
+    const pin = turn ? turn.querySelector(".cross-pin") : null;
     const target = stack ? stack.clientWidth : 0;
     if (target < 40) return;
     const held = yes ? yes.style.transform : "";
@@ -548,6 +561,17 @@
       if (width < 1) return;
       line.style.fontSize = ((100 * target) / width) + "px";
     });
+    const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 76;
+    const pinH = pin ? pin.clientHeight : visibleHeight();
+    const avail = Math.max(120, pinH - navH - 28);
+    const stackH = stack ? stack.getBoundingClientRect().height : 0;
+    if (stackH > avail) {
+      const scale = avail / stackH;
+      lines.forEach(function (line) {
+        const size = parseFloat(line.style.fontSize);
+        if (size) line.style.fontSize = (size * scale) + "px";
+      });
+    }
     lines.forEach(function (line, i) {
       if (ghosts[i]) ghosts[i].style.fontSize = line.style.fontSize;
     });
@@ -557,10 +581,24 @@
     }
     if (yes) yes.style.transform = held;
   }
+  let crossFitQueued = false;
+  function queueCrossFit() {
+    if (crossFitQueued) return;
+    crossFitQueued = true;
+    requestAnimationFrame(function () {
+      crossFitQueued = false;
+      fitCrossLines();
+    });
+  }
   fitCrossLines();
-  window.addEventListener("resize", fitCrossLines);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCrossLines);
-  heroWide.addEventListener("change", fitCrossLines);
+  window.addEventListener("resize", queueCrossFit);
+  window.addEventListener("orientationchange", queueCrossFit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", queueCrossFit);
+    window.visualViewport.addEventListener("scroll", queueCrossFit);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueCrossFit);
+  heroWide.addEventListener("change", queueCrossFit);
 
   if (document.readyState === "complete") bootHero();
   else window.addEventListener("load", bootHero, { once: true });
