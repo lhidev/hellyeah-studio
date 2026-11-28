@@ -112,6 +112,25 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libaom-av1 -still-picture 1 -crf 36 -b:v 0 -cpu-used 4 -pix_fmt yuv420p media/hell-yeah-coffee-poster-480.avif
       ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/hell-yeah-coffee-ambient.jpg
   -->
+  <div class="hero-story">
+    <div class="story-frame">
+      <picture>
+        <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
+        <img class="story-poster" id="storyPoster" alt="" width="480" height="854" fetchpriority="high" decoding="sync">
+      </picture>
+      <video class="story-vid" id="storyA" muted playsinline preload="none" width="720" height="1280"></video>
+      <video class="story-vid" id="storyB" muted playsinline preload="none" width="720" height="1280"></video>
+      <span class="chip story-spec" id="storySpec" hidden>Spec</span>
+    </div>
+    <div class="story-bars" aria-hidden="true">
+      <span class="story-bar is-on"><i></i></span>
+      <span class="story-bar"><i></i></span>
+      <span class="story-bar"><i></i></span>
+    </div>
+    <p class="story-now mono" aria-live="polite"><span id="storyRec">Rec 001</span><span id="storyName">Hell Yeah Coffee</span></p>
+    <button class="story-zone story-prev" type="button" aria-label="Previous film"></button>
+    <button class="story-zone story-next" type="button" aria-label="Next film"></button>
+  </div>
   <div class="hero-in">
     <div class="hero-copy">
       <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · ecommerce</p>

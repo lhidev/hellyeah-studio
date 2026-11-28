@@ -698,134 +698,96 @@ body.motion-off .hcard-inner { transition: none !important; }
   flex: none;
 }
 
+.hero-story { display: none; }
 @media (max-width: 899px) {
   .hero {
-    height: max(640px, 100svh);
-    min-height: max(640px, 100svh);
+    height: 88svh;
+    min-height: 0;
     padding: 0;
     overflow: hidden;
     background: #000;
+    touch-action: pan-y;
   }
-  .hero-ambient, .hero-scrim { display: none; }
+  .hero-ambient, .hero-scrim, .hero-deck, .deal-cue { display: none; }
+  .hero-story { display: block; position: absolute; inset: 0; z-index: 1; }
+  .story-frame, .story-poster, .story-vid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .story-poster, .story-vid { object-fit: cover; transform: translateZ(0); }
+  .story-poster { z-index: 1; opacity: 1; transition: opacity 0.6s linear; }
+  .story-poster.is-gone { opacity: 0; }
+  .story-vid { z-index: 2; opacity: 0; transition: opacity 0.6s linear; background: transparent; }
+  .story-vid.is-show { opacity: 1; }
+  .story-spec { position: absolute; z-index: 4; top: calc(var(--nav-h) + 42px); right: 12px; }
+  .story-spec[hidden] { display: none !important; }
+  .story-bars {
+    position: absolute;
+    z-index: 5;
+    top: calc(var(--nav-h) + 8px);
+    left: 12px;
+    right: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .story-bar {
+    height: 3px;
+    background: rgba(242, 237, 228, 0.78);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .story-bar i {
+    display: block;
+    height: 100%;
+    background: var(--bone);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .story-bar.is-done i { transform: scaleX(1); }
+  .story-bar.is-on i { background: #ff3b1f; }
+  .story-now {
+    position: absolute;
+    z-index: 5;
+    top: calc(var(--nav-h) + 16px);
+    left: 12px;
+    display: flex;
+    gap: 10px;
+    color: var(--bone);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    pointer-events: none;
+  }
+  .story-zone { position: absolute; top: 0; bottom: 0; z-index: 3; }
+  .story-prev { left: 0; width: 33.34%; }
+  .story-next { right: 0; width: 66.66%; }
   .hero-in {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: stretch;
+    position: relative;
+    z-index: 4;
     height: 100%;
     width: 100%;
     gap: 0;
+    pointer-events: none;
   }
+  .hero-copy, .hero-copy a, .hero-copy button { pointer-events: auto; }
   .hero-in::after {
     content: "";
     position: absolute;
-    z-index: 4;
+    z-index: 0;
     pointer-events: none;
-    left: 11px;
-    right: 23px;
-    bottom: 11px;
-    height: 68%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.92) 26%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0) 100%);
-  }
-  .hero-deck {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    justify-self: stretch;
-    align-self: stretch;
-    touch-action: pan-y;
-  }
-  .hero-fan {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
-  .hcard.is-lead,
-  .hcard.is-under.is-next,
-  .hcard.is-under.is-deep { position: absolute; width: auto; height: auto; }
-  .hcard.is-lead {
-    z-index: 3;
-    top: calc(var(--nav-h) + 6px);
-    left: 6px;
-    right: 18px;
-    bottom: 6px;
-    transform: none;
-  }
-  .hcard.is-under.is-next {
-    z-index: 6;
-    top: calc(var(--nav-h) + 6px);
-    bottom: 6px;
-    left: auto;
+    left: 0;
     right: 0;
-    width: calc(100% - 10px);
-    transform: translateX(calc(100% - 16px)) rotate(3deg);
+    bottom: 0;
+    height: 62%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.78) 34%, rgba(0, 0, 0, 0.28) 68%, rgba(0, 0, 0, 0) 100%);
   }
-  .hcard.is-under.is-deep {
-    z-index: 1;
-    inset: 0;
-    transform: translateX(110%);
-    pointer-events: none;
-  }
-  .hcard.is-lead .hcard-inner,
-  .hcard.is-next .hcard-inner { position: absolute; inset: 0; height: auto; }
-  .hcard.is-under .hcard-inner { transform: none; }
-  .hcard.is-lead .hcard-face,
-  .hcard.is-next .hcard-face {
-    position: absolute;
-    inset: 0;
-    padding: 5px;
-    border-radius: 12px;
-    box-shadow: none;
-  }
-  .hcard.is-lead .hcard-sheet,
-  .hcard.is-under.is-next .hcard-sheet {
-    position: absolute;
-    inset: 5px;
-    display: block;
-    padding: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #000;
-    box-shadow: none;
-  }
-  .hcard.is-lead .hcard-win,
-  .hcard.is-under.is-next .hcard-win {
-    position: absolute;
-    inset: 0;
-    width: auto;
-    height: auto;
-    max-height: none;
-    aspect-ratio: auto;
-    border-radius: 0;
-  }
-  .hcard.is-lead .hcard-top {
-    position: absolute;
-    z-index: 4;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    min-height: 0;
-    gap: 6px;
-    font-size: 9px;
-    color: var(--bone);
-  }
-  .hcard.is-lead .hcard-plaque,
-  .hcard.is-lead .hcard-name,
-  .hcard.is-lead .sound-btn {
-    background: rgba(0, 0, 0, 0.62);
-    padding: 4px 6px;
-  }
-  .hcard.is-lead .hcard-foot,
-  .hcard.is-under.is-next .hcard-foot,
-  .hcard.is-under.is-next .hcard-back,
-  .hcard.is-under.is-deep .hcard-sheet,
-  .hcard.is-under.is-deep .hcard-back { display: none; }
-  .hcard.is-lead .hcard-spec { top: 40px; }
-  .sound-btn { font-size: 9px; letter-spacing: 0.08em; min-width: 0; min-height: 24px; border-bottom: 0; }
   .hero-copy {
     position: relative;
     z-index: 5;
@@ -837,29 +799,7 @@ body.motion-off .hcard-inner { transition: none !important; }
     padding: 0 28px calc(10px + env(safe-area-inset-bottom)) 18px;
     box-sizing: border-box;
   }
-  .deal-cue {
-    position: relative;
-    z-index: 5;
-    order: 1;
-    width: auto;
-    max-width: 100%;
-    margin: 0;
-    padding: 0 28px 8px 18px;
-    box-sizing: border-box;
-    color: var(--bone);
-  }
-  .deal-dots { gap: 2px; }
-  .deal-dots button { width: 22px; height: 22px; background: transparent; }
-  .deal-dots button::before {
-    content: "";
-    display: block;
-    width: 7px;
-    height: 7px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background: rgba(242, 237, 228, 0.4);
-  }
-  .deal-dots button.is-on::before { background: var(--bone); }
+  .now-playing { display: none; }
   .hero-eyebrow { margin-bottom: 6px; font-size: 10px; color: rgba(242, 237, 228, 0.82); }
   .hero h1 { width: 100%; font-size: clamp(34px, 9.6vw, 44px); }
   .lede {
@@ -881,10 +821,10 @@ body.motion-off .hcard-inner { transition: none !important; }
   .hero-ambient::before { background-image: url("media/hell-yeah-coffee-ambient.jpg"); }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=499c470b388c" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=fa54b2f2eb83" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=499c470b388c">
-<link rel="stylesheet" href="css/pack.css?v=499c470b388c">
+<link rel="stylesheet" href="css/site.css?v=fa54b2f2eb83">
+<link rel="stylesheet" href="css/pack.css?v=fa54b2f2eb83">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -958,6 +898,25 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libaom-av1 -still-picture 1 -crf 36 -b:v 0 -cpu-used 4 -pix_fmt yuv420p media/hell-yeah-coffee-poster-480.avif
       ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/hell-yeah-coffee-ambient.jpg
   -->
+  <div class="hero-story">
+    <div class="story-frame">
+      <picture>
+        <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
+        <img class="story-poster" id="storyPoster" alt="" width="480" height="854" fetchpriority="high" decoding="sync">
+      </picture>
+      <video class="story-vid" id="storyA" muted playsinline preload="none" width="720" height="1280"></video>
+      <video class="story-vid" id="storyB" muted playsinline preload="none" width="720" height="1280"></video>
+      <span class="chip story-spec" id="storySpec" hidden>Spec</span>
+    </div>
+    <div class="story-bars" aria-hidden="true">
+      <span class="story-bar is-on"><i></i></span>
+      <span class="story-bar"><i></i></span>
+      <span class="story-bar"><i></i></span>
+    </div>
+    <p class="story-now mono" aria-live="polite"><span id="storyRec">Rec 001</span><span id="storyName">Hell Yeah Coffee</span></p>
+    <button class="story-zone story-prev" type="button" aria-label="Previous film"></button>
+    <button class="story-zone story-next" type="button" aria-label="Next film"></button>
+  </div>
   <div class="hero-in">
     <div class="hero-copy">
       <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · ecommerce</p>
@@ -1336,7 +1295,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="499c470b388c" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="fa54b2f2eb83" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1667,17 +1626,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=499c470b388c" defer></script>
-<script src="js/main.js?v=499c470b388c" defer></script>
+<script src="js/config.js?v=fa54b2f2eb83" defer></script>
+<script src="js/main.js?v=fa54b2f2eb83" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=499c470b388c";
+    packCss.href = "css/pack.css?v=fa54b2f2eb83";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=499c470b388c";
+    packJs.src = "js/pack.js?v=fa54b2f2eb83";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");

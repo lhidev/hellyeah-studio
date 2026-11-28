@@ -214,7 +214,7 @@
 
   function deal(dir) {
     dir = dir === -1 ? -1 : 1;
-    if (dealing || !deck) return;
+    if (!heroWide.matches || dealing || !deck) return;
     const front = leadCard();
     const nxt = nextCard();
     const deep = deepCard();
@@ -229,39 +229,6 @@
     }
     dealing = true;
     deck.classList.add("is-dealing");
-    if (!heroWide.matches) {
-      const ease = { duration: 540, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" };
-      const peek = "translateX(calc(100% - 16px)) rotate(3deg)";
-      const offLeft = "translateX(-78%) rotate(-5deg)";
-      const fromLeft = "translateX(-105%) rotate(-4deg)";
-      const slide = incoming.animate([
-        { transform: dir === -1 ? fromLeft : peek, zIndex: 6 },
-        { transform: "translateX(0) rotate(0deg)", zIndex: 6 }
-      ], ease);
-      const bury = front.animate([
-        { transform: "translateX(0) rotate(0deg)", zIndex: 4 },
-        { transform: dir === -1 ? peek : offLeft, zIndex: 3 }
-      ], ease);
-      const open = incoming.querySelector(".hcard-inner").animate([
-        { transform: "rotateY(" + (dir === -1 ? "-18deg" : "16deg") + ")" },
-        { transform: "rotateY(0deg)" }
-      ], ease);
-      function doneMobile() {
-        slide.cancel();
-        bury.cancel();
-        open.cancel();
-        restack(incoming, front, shifting, dir);
-        if (deck) deck.classList.add("is-dealing");
-        applyLead(readFilm(incoming));
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            if (deck) deck.classList.remove("is-dealing");
-          });
-        });
-      }
-      Promise.all([slide.finished, bury.finished, open.finished]).then(doneMobile, doneMobile);
-      return;
-    }
     const tucked = fanAt(1) + " rotate(5.5deg)";
     const buried = fanAt(2) + " rotate(10deg)";
     const sign = dir === -1 ? -1 : 1;
@@ -361,7 +328,258 @@
     if (heroSection) heroWatch.observe(heroSection);
   }
 
+  let storyPause = function () {};
+  let storyResume = function () {};
+  function bootStory() {
+    const root = document.querySelector(".hero-story");
+    const poster = $("#storyPoster");
+    const bars = $$(".story-bar");
+    const recEl = $("#storyRec");
+    const nameEl = $("#storyName");
+    const specEl = $("#storySpec");
+    const vidA = $("#storyA");
+    const vidB = $("#storyB");
+    if (!root || !poster || !vidA || !vidB || bars.length < 3) return;
+    const posters = [
+      "media/hell-yeah-coffee-poster-480.avif",
+      "media/one-scoop-poster.webp",
+      "media/last-light-poster.webp"
+    ];
+    const films = $$("#heroDeck .hcard").map(function (card, i) {
+      const film = readFilm(card);
+      film.still = posters[i] || film.poster;
+      return film;
+    });
+    if (films.length < 3) return;
+    const CAP = 7000;
+    let index = 0;
+    let front = vidA;
+    let back = vidB;
+    let fading = false;
+    let seen = true;
+    let stamp = 0;
+    let carried = 0;
+    let raf = 0;
+    let flick = null;
+    let flicked = false;
+
+    function elapsed() {
+      return carried + (stamp ? performance.now() - stamp : 0);
+    }
+    function allowed() {
+      return seen && document.visibilityState !== "hidden" && !motionOff() && !reduce;
+    }
+    function paintBars(p) {
+      bars.forEach(function (bar, n) {
+        const fill = bar.querySelector("i");
+        const on = n === index;
+        bar.classList.toggle("is-on", on);
+        bar.classList.toggle("is-done", n < index);
+        if (!fill) return;
+        if (n < index) fill.style.transform = "scaleX(1)";
+        else if (on) fill.style.transform = "scaleX(" + (reduce ? 1 : p) + ")";
+        else fill.style.transform = "scaleX(0)";
+      });
+    }
+    function paintChrome() {
+      const film = films[index];
+      if (recEl) recEl.textContent = "Rec " + film.no;
+      if (nameEl) nameEl.textContent = film.title;
+      if (specEl) specEl.hidden = !film.spec;
+      const prev = root.querySelector(".story-prev");
+      const next = root.querySelector(".story-next");
+      if (prev) prev.setAttribute("aria-label", "Previous film, before " + film.title);
+      if (next) next.setAttribute("aria-label", "Next film, after " + film.title);
+    }
+    function stopClock() {
+      if (stamp) {
+        carried += performance.now() - stamp;
+        stamp = 0;
+      }
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    function tick() {
+      const p = Math.min(1, elapsed() / CAP);
+      paintBars(p);
+      if (p >= 1) {
+        go(1);
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function startClock() {
+      stopClock();
+      carried = 0;
+      if (!allowed()) {
+        paintBars(0);
+        return;
+      }
+      stamp = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function release(video) {
+      if (!video.getAttribute("src")) return;
+      video.pause();
+      video.removeAttribute("src");
+      video.dataset.cut = "";
+      video.load();
+    }
+    function assign(video, i, mode) {
+      const src = films[i].mobile;
+      video.poster = films[i].still;
+      if (video.dataset.cut === String(i) && video.getAttribute("src") === src) {
+        video.preload = mode;
+        return;
+      }
+      video.dataset.cut = String(i);
+      video.preload = mode;
+      video.src = src;
+    }
+    function primeNext() {
+      const upcoming = (index + 1) % films.length;
+      assign(back, upcoming, "metadata");
+      [vidA, vidB].forEach(function (video) {
+        if (video === front || video === back) return;
+        release(video);
+      });
+    }
+    function finishSwap(incoming, next) {
+      front.classList.remove("is-show");
+      front.pause();
+      const old = front;
+      front = incoming;
+      back = old;
+      index = next;
+      fading = false;
+      if (poster) poster.classList.add("is-gone");
+      paintChrome();
+      primeNext();
+      startClock();
+    }
+    function go(dir) {
+      if (fading) return;
+      const next = (index + (dir === -1 ? -1 : 1) + films.length) % films.length;
+      if (reduce || motionOff()) {
+        index = next;
+        if (poster) {
+          poster.classList.remove("is-gone");
+          poster.src = films[next].still;
+        }
+        paintChrome();
+        paintBars(1);
+        return;
+      }
+      fading = true;
+      stopClock();
+      assign(back, next, "auto");
+      function begin() {
+        back.removeEventListener("playing", begin);
+        back.classList.add("is-show");
+        window.setTimeout(function () { finishSwap(back, next); }, 640);
+      }
+      back.addEventListener("playing", begin);
+      const attempt = back.play();
+      if (attempt && attempt.catch) attempt.catch(function () { fading = false; startClock(); });
+    }
+    function pauseStory() {
+      stopClock();
+      front.pause();
+      back.pause();
+    }
+    function resumeStory() {
+      if (!allowed() || fading || reduce) return;
+      if (front.getAttribute("src")) {
+        const attempt = front.play();
+        if (attempt && attempt.catch) attempt.catch(function () {});
+      }
+      stamp = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    storyPause = pauseStory;
+    storyResume = resumeStory;
+
+    paintChrome();
+    paintBars(reduce ? 1 : 0);
+
+    const heroSection = document.querySelector(".hero");
+    if (heroSection && "IntersectionObserver" in window) {
+      const watch = new IntersectionObserver(function (entries) {
+        seen = entries.some(function (entry) { return entry.isIntersecting; });
+        if (seen) resumeStory();
+        else pauseStory();
+      }, { threshold: 0.2 });
+      watch.observe(heroSection);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") pauseStory();
+      else resumeStory();
+    });
+    root.querySelector(".story-prev").addEventListener("click", function () {
+      if (flicked) { flicked = false; return; }
+      go(-1);
+    });
+    root.querySelector(".story-next").addEventListener("click", function () {
+      if (flicked) { flicked = false; return; }
+      go(1);
+    });
+    root.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      if (e.target.closest("a, .motion-btn")) return;
+      flick = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: "" };
+    });
+    root.addEventListener("pointermove", function (e) {
+      if (!flick || e.pointerId !== flick.id) return;
+      const dx = e.clientX - flick.x;
+      const dy = e.clientY - flick.y;
+      if (!flick.axis) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        flick.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (flick.axis === "y") { flick = null; return; }
+      }
+      if (flick && flick.axis === "x") e.preventDefault();
+    }, { passive: false });
+    root.addEventListener("pointerup", function (e) {
+      if (!flick || e.pointerId !== flick.id) return;
+      const dx = e.clientX - flick.x;
+      const axis = flick.axis;
+      flick = null;
+      if (axis === "x" && Math.abs(dx) > 42) {
+        flicked = true;
+        go(dx < 0 ? 1 : -1);
+      }
+    });
+    root.addEventListener("pointercancel", function () { flick = null; });
+
+    function onEnded(e) {
+      if (e.target === front && !fading) go(1);
+    }
+    vidA.addEventListener("ended", onEnded);
+    vidB.addEventListener("ended", onEnded);
+    if (reduce) return;
+
+    const start = function () {
+      assign(front, 0, "auto");
+      primeNext();
+      function begin() {
+        front.removeEventListener("playing", begin);
+        front.classList.add("is-show");
+        if (poster) poster.classList.add("is-gone");
+        startClock();
+      }
+      front.addEventListener("playing", begin);
+      const attempt = front.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
+    else window.setTimeout(start, 1);
+
+  }
   function bootHero() {
+    if (!heroWide.matches) {
+      bootStory();
+      return;
+    }
     const start = function () {
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
@@ -445,6 +663,7 @@
   if (swipeRoot) {
     let gesture = null;
     swipeRoot.addEventListener("pointerdown", function (e) {
+      if (!heroWide.matches) return;
       if (e.button && e.button !== 0) return;
       if (e.target.closest("a, button, input, textarea, summary")) return;
       gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: "" };
@@ -516,7 +735,9 @@
     }
     paintSound();
     $$("video").forEach(function (v) { if (off) v.pause(); });
-    if (!off) {
+    if (off) storyPause();
+    else if (!heroWide.matches) storyResume();
+    else {
       attachHero();
       syncReels();
     }
