@@ -28,8 +28,8 @@ def main() -> None:
     page = (SRC / "page.html").read_text()
     faq = json.loads((SRC / "faq.json").read_text())
     prices = json.loads((SRC / "prices.json").read_text())
-    drop_price = prices["drop"]
-    pack_price = prices["pack"]
+    campaign_price = prices["campaign"]
+    always_price = prices["always"]
     takeover_price = prices["takeover"]
     items = "\n".join(
         "      <details>"
@@ -130,21 +130,21 @@ def main() -> None:
                     "name": "AI product video and video ads",
                     "itemListElement": [
                         money_offer(
-                            "The Drop",
-                            "One 10–15 second AI product spot in 9:16 or 16:9, with storyboard and key-frame sign-off, cleared music and sound design, one still tweak and one edit tweak. About 5–7 business days.",
-                            "https://hellyeah.studio/#offer-drop",
-                            drop_price,
+                            "The Campaign",
+                            "Founding price $500, full price $1,000, one time. We study the site and pitch 3 campaign ideas. You pick 1. Includes 1 hero spot, 3 hook cutdowns, and stills. Credits toward the first month of Always On if you upgrade within 30 days.",
+                            "https://hellyeah.studio/#offer-campaign",
+                            campaign_price,
                         ),
                         money_offer(
-                            "The Pack",
-                            "One 15–20 second hero plus three hook cutdowns in a shared world, cut 9:16 for Meta, TikTok, and Reels testing. Storyboard and key-frame sign-off, cleared music and sound design. About 10–14 days.",
-                            "https://hellyeah.studio/#offer-pack",
-                            pack_price,
+                            "Always On",
+                            "Founding price $1,000 per month, full price $2,000 per month, 3-month minimum. Each month: 1 hero, 4–6 cutdowns, 8 stills, and 12–16 posts. We post and schedule on 2 organic social channels, with an optional weekly email and a monthly performance report. No paid ad management. The report is not a sales guarantee.",
+                            "https://hellyeah.studio/#offer-always",
+                            always_price,
                         ),
                         money_offer(
                             "The Takeover",
-                            "A 2–3 week launch sprint: one 15–30 second flagship film, two to three 6–10 second ad cutdowns, and five to eight campaign stills. Storyboard, key-frame sign-off, full audio and SFX.",
-                            "https://hellyeah.studio/#offer-takeover",
+                            "Ask-for-it launch sprint, $3,500. Two to three weeks: a 15–30 second flagship, 2–3 cutdowns, and 5–8 stills.",
+                            "https://hellyeah.studio/#test",
                             takeover_price,
                         ),
                     ],
@@ -271,25 +271,24 @@ def main() -> None:
         .replace("{{CRITICAL}}", critical_css)
     )
     offer_tokens = {
-        "DROP_PRICE": drop_price["display"],
-        "DROP_CADENCE": drop_price["cadence"],
-        "DROP_SPOKEN": drop_price["spoken"],
-        "DROP_BUY": drop_price["buy"],
-        "DROP_CTA": drop_price["cta"],
-        "PACK_PRICE": pack_price["display"],
-        "PACK_CADENCE": pack_price["cadence"],
-        "PACK_SPOKEN": pack_price["spoken"],
-        "PACK_BUY": pack_price["buy"],
-        "PACK_CTA": pack_price["cta"],
+        "CAMPAIGN_PRICE": campaign_price["display"],
+        "CAMPAIGN_FULL": campaign_price["fullDisplay"],
+        "CAMPAIGN_CADENCE": campaign_price["cadence"],
+        "CAMPAIGN_SPOKEN": campaign_price["spoken"],
+        "CAMPAIGN_CTA": campaign_price["cta"],
+        "ALWAYS_PRICE": always_price["display"],
+        "ALWAYS_FULL": always_price["fullDisplay"],
+        "ALWAYS_CADENCE": always_price["cadence"],
+        "ALWAYS_SPOKEN": always_price["spoken"],
+        "ALWAYS_CTA": always_price["cta"],
         "TAKEOVER_PRICE": takeover_price["display"],
         "TAKEOVER_CADENCE": takeover_price["cadence"],
         "TAKEOVER_SPOKEN": takeover_price["spoken"],
-        "TAKEOVER_BUY": takeover_price["buy"],
         "TAKEOVER_CTA": takeover_price["cta"],
     }
     for key, value in offer_tokens.items():
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
-    public_prices = {key: prices[key] for key in ("drop", "pack", "takeover")}
+    public_prices = {key: prices[key] for key in ("campaign", "always", "takeover")}
     page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
     digest = hashlib.sha256()
     for rel in ("css/site.css", "css/pack.css", "js/config.js", "js/pack.js", "js/main.js"):

@@ -864,14 +864,14 @@
       }).then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
         form.classList.add("is-sent");
-        if (ok) ok.textContent = "Hell yeah. We’ll email the 5-second shot to that address.";
+        if (ok) ok.textContent = "Hell yeah. We’ll email the brand read to that address.";
       }).catch(function () {
         if (button) {
           button.disabled = false;
           const label = button.querySelector(".label");
-          if (label) label.textContent = "Cut my test shot";
+          if (label) label.textContent = "Read my brand";
         }
-        if (alert) alert.textContent = "Didn’t send. Email hello@hellyeah.studio and we’ll cut the shot anyway.";
+        if (alert) alert.textContent = "Didn’t send. Email hello@hellyeah.studio and we’ll read the brand anyway.";
       });
     });
   }

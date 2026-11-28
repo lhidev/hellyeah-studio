@@ -1532,6 +1532,38 @@ body.sub .banner {
 body.sub footer { margin-top: auto; padding-top: 48px; color: var(--mute); font-size: 12px; letter-spacing: 0.08em; }
 body.sub footer a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 59, 31, 0.85); }
 
+/* ---------- OFFERS ---------- */
+.founding {
+  max-width: 40rem;
+  margin: 0 0 28px;
+  padding: 18px 0 18px 16px;
+  border-left: 3px solid var(--red);
+}
+.founding-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--red);
+  letter-spacing: 0.16em;
+}
+.founding-line {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.founding p:last-child { margin-top: 10px; max-width: 36rem; color: var(--bone); }
+.takeover-ask {
+  max-width: 40rem;
+  margin: 28px auto 0;
+  text-align: center;
+}
+.takeover-kicker { color: var(--red); letter-spacing: 0.16em; }
+.takeover-line { font-size: clamp(32px, 5vw, 56px); line-height: 0.9; text-transform: uppercase; margin: 6px 0 10px; }
+.takeover-ask p:nth-of-type(3) { margin: 0 auto 16px; max-width: 34rem; }
+.takeover-ask .btn { display: inline-flex; }
+
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

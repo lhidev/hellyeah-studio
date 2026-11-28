@@ -77,6 +77,8 @@
         var label = card.querySelector(".label");
         var btn = card.querySelector("[data-buy]");
         if (price) price.textContent = offer.display;
+        var full = card.querySelector("[data-full]");
+        if (full && offer.fullDisplay) full.textContent = offer.fullDisplay;
         if (cadence) cadence.textContent = offer.cadence;
         if (label) label.textContent = offer.cta;
         if (btn) btn.setAttribute("data-buy", offer.buy);
@@ -232,7 +234,7 @@
     if (pullBtn) pullBtn.hidden = false;
     if (tearEl) tearEl.tabIndex = -1;
     save("pull:" + pulled);
-    status("Pack’s open. Common card on top.");
+    status("Pack’s open. The Campaign is on top.");
     updatePullLabel();
     noise(0.16, 880, 0.45, 0.16);
     tone(78, 0.22, "sine", 0.1);
@@ -250,9 +252,9 @@
     pullBtn.hidden = false;
     var text = "Pull the next card";
     var offer = card.getAttribute("data-offer");
-    if (offer === "drop") text = "Pull The Drop";
-    else if (offer === "pack") text = "Pull The Pack";
-    else text = "Pull The Takeover";
+    if (offer === "campaign") text = "Pull The Campaign";
+    else if (offer === "always") text = "Pull Always On";
+    else text = "Pull the next card";
     if (label) label.textContent = text;
   }
   function topCard() {
@@ -283,7 +285,7 @@
       busy = false;
       if (pulled >= cards.length) {
         save("static");
-        status("All three plans. The Takeover is the holo.");
+        status("Both offers. The Campaign and Always On.");
         section.classList.add("is-clear");
         if (pullBtn) pullBtn.hidden = true;
         later(function () {
@@ -297,8 +299,8 @@
       }
       save("pull:" + pulled);
       updatePullLabel();
-      if (card.getAttribute("data-offer") === "drop") status("The Drop is out. Rare is next.");
-      else status("The Pack is out. Last card is the holo.");
+      if (card.getAttribute("data-offer") === "campaign") status("The Campaign is out. Always On is next.");
+      else status("Always On is out.");
       if (refocus && pullBtn && !pullBtn.hidden) pullBtn.focus();
     }
     if (card.animate && !reduce) {
@@ -353,7 +355,7 @@
     if (rerip && !reduce) rerip.hidden = false;
     document.documentElement.classList.remove("pack-live");
     document.documentElement.classList.add("pack-static");
-    status("All three plans.");
+    status("Both offers.");
     if (moveFocus && cards[0]) {
       var heading = cards[0].querySelector("h3");
       if (heading) heading.focus();

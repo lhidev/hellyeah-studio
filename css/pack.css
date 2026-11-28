@@ -516,8 +516,7 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
 }
 .deck:empty { display: none; margin: 0; }
 @media (min-width: 1000px) {
-  .deck { grid-template-columns: repeat(3, minmax(0, 340px)); gap: 22px; align-items: start; }
-  html.pack-static .deck .card:nth-child(2) { margin-top: 28px; }
+  .deck { grid-template-columns: repeat(2, minmax(0, 380px)); gap: 22px; align-items: start; }
 }
 html.pack-live .deck {
   display: flex;
@@ -770,12 +769,19 @@ html.pack-static .card .inner {
   padding-top: 8px;
   border-top: 1.5px solid rgba(242, 237, 228, 0.35);
 }
+.pull .price .now { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .pull .price b {
   font-stretch: 62%;
   font-weight: 900;
   font-size: clamp(32px, 3.6vw, 44px);
   line-height: 0.85;
   letter-spacing: -0.03em;
+}
+.pull .price s {
+  color: rgba(242, 237, 228, 0.45);
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: line-through;
 }
 .pull .price small { font-size: 10px; letter-spacing: 0.12em; text-align: right; }
 .pull .face .btn { width: 100%; justify-content: space-between; }
@@ -911,7 +917,7 @@ html.pack-live:has(#deck:target) .stack .card {
 html.pack-live:has(#deck:target) .stack .inner,
 html.pack-live:has(#deck:target) .stack .face { position: relative; transform: none !important; height: auto; inset: auto; }
 @media (min-width: 1000px) {
-  html.pack-live:has(#deck:target) .stack { width: 100%; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; }
+  html.pack-live:has(#deck:target) .stack { width: 100%; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
