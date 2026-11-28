@@ -2,7 +2,7 @@
    Leave a string empty until the real service exists.
    The page never invents a destination.
 
-   formEndpoint   POST url for the test-shot form.
+   formEndpoint   POST url for the brand-read form.
                   Any form backend (Formspree, Basin, your own).
                   Not MailerLite. Fields: name, email, brand, product_url.
    stripe.drop      Stripe Payment Link for The Drop.
