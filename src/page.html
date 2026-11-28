@@ -239,7 +239,26 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <div class="cap"><div><b>Devil Horns</b><small class="mono">Energy drink · silent spot</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <!--
-      Reel 002. Hell Yeah Hot Sauce. Studio spec, not a client job.
+      Hell Yeah Energy, Pack Rip. Studio spec, not a client job.
+      Vertical 9:16, silent, 4.0s, 24fps. One 720 master for every screen.
+      Poster first. The reel script loads the file when the tile is near
+      the viewport, plays while it is on screen, and pauses when it leaves.
+        assets/work/pack-rip/pack-rip-720.mp4
+        assets/work/pack-rip/pack-rip-poster.webp
+        assets/work/pack-rip/pack-rip-poster.jpg
+    -->
+    <a class="tile reel reveal" id="pack-rip" href="#test" data-cur="PLAY" aria-label="Hell Yeah Energy, pack rip. Silent studio spec, not a client job. Lightning rips a red foil pack and reveals an ultra rare holo card.">
+      <span class="num mono">02</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/pack-rip/pack-rip-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/pack-rip/pack-rip-poster.jpg" width="720" height="1280" alt="Hell Yeah Energy pack rip, a studio spec: an ultra rare holo card with a black can, torn open by red lightning." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/pack-rip/pack-rip-poster.webp" width="720" height="1280" data-src-desktop="assets/work/pack-rip/pack-rip-720.mp4" data-src-mobile="assets/work/pack-rip/pack-rip-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Hell Yeah Energy</b><small class="mono">Pack rip · foil spot</small></div><span class="play" aria-hidden="true">▶</span></div>
+    </a>
+    <!--
+      Reel 003. Hell Yeah Hot Sauce. Studio spec, not a client job.
       Vertical 9:16, 24fps, 7.3s, no audio. Poster first.
       JS loads a source only when the tile is near the viewport, plays while
       it is on screen, and pauses when it leaves. Reduced motion never loads it.
@@ -249,8 +268,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         media/hot-sauce-poster.webp     poster, 1080×1920
         media/hot-sauce-poster.avif     poster, 1080×1920
     -->
-    <a class="tile reel reveal" id="hot-sauce" href="#test" data-cur="PLAY" aria-label="Reel 002, Hell Yeah Hot Sauce. Studio spec product film, not a client job. A glass bottle in a black void, a red sauce ribbon spiraling with garlic, red chilies, and red onion, then a glowing packshot. No dialogue.">
-      <span class="num mono">02</span>
+    <a class="tile reel reveal" id="hot-sauce" href="#test" data-cur="PLAY" aria-label="Reel 003, Hell Yeah Hot Sauce. Studio spec product film, not a client job. A glass bottle in a black void, a red sauce ribbon spiraling with garlic, red chilies, and red onion, then a glowing packshot. No dialogue.">
+      <span class="num mono">03</span>
       <span class="chip">Spec</span>
       <picture class="poster">
         <source srcset="media/hot-sauce-poster.avif" type="image/avif" width="1080" height="1920">
@@ -258,11 +277,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <img src="media/hot-sauce-poster.jpg" width="1080" height="1920" alt="Packshot from Hell Yeah Hot Sauce, a studio spec: a glowing glass bottle of red sauce with a black Hell Yeah label on a dark ground." loading="lazy" decoding="async">
       </picture>
       <video muted loop playsinline preload="none" width="1080" height="1920" data-src-desktop="media/hot-sauce-1080x1920.mp4" data-src-mobile="media/hot-sauce-720x1280.mp4" aria-hidden="true"></video>
-      <div class="cap"><div><b>Hell Yeah Hot Sauce</b><small class="mono">Reel 002 · ribbon, then the bottle</small></div><span class="play" aria-hidden="true">▶</span></div>
+      <div class="cap"><div><b>Hell Yeah Hot Sauce</b><small class="mono">Reel 003 · ribbon, then the bottle</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <!-- SWAP tile 02: still src, or replace the img with a video using the tile 01 pattern. -->
     <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
-      <span class="num mono">03</span>
+      <span class="num mono">04</span>
       <span class="chip">Temp still</span>
       <picture>
         <source srcset="media/slot-hand.avif" type="image/avif" width="900" height="1594">
@@ -272,17 +291,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <div class="cap"><div><b>The Grab</b><small class="mono">Studio spec · still · shot 02</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: beverage">
-      <span class="num mono">04</span><span class="chip">Slot open</span>
+      <span class="num mono">05</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Beverage</span>
       <div class="cap"><div><b>Can vs. Wave</b><small class="mono">Beverage commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: fragrance and candles">
-      <span class="num mono">05</span><span class="chip">Slot open</span>
+      <span class="num mono">06</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Fragrance</span>
       <div class="cap"><div><b>Lunar Burn</b><small class="mono">Candle commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: spirits">
-      <span class="num mono">06</span><span class="chip">Slot open</span>
+      <span class="num mono">07</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Spirits</span>
       <div class="cap"><div><b>Last Call</b><small class="mono">Spirits commercial · open</small></div></div>
     </a>
