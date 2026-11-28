@@ -526,6 +526,42 @@
       setMotion(motionOff() ? false : true);
     });
   }
+  function fitCrossLines() {
+    const lines = $$(".cross-no > span, .cross-yes:not(.cross-yes-ghost) > span");
+    const ghosts = $$(".cross-yes-ghost > span");
+    if (!lines.length) return;
+    if (heroWide.matches) {
+      lines.concat(ghosts).forEach(function (line) { line.style.fontSize = ""; });
+      return;
+    }
+    const stack = document.querySelector(".cross-stack");
+    const yes = document.querySelector(".cross-yes:not(.cross-yes-ghost)");
+    const wrap = document.querySelector(".cross-yes-wrap");
+    const target = stack ? stack.clientWidth : 0;
+    if (target < 40) return;
+    const held = yes ? yes.style.transform : "";
+    if (yes) yes.style.transform = "none";
+    if (wrap) wrap.style.maxHeight = "none";
+    lines.forEach(function (line) {
+      line.style.fontSize = "100px";
+      const width = line.getBoundingClientRect().width;
+      if (width < 1) return;
+      line.style.fontSize = ((100 * target) / width) + "px";
+    });
+    lines.forEach(function (line, i) {
+      if (ghosts[i]) ghosts[i].style.fontSize = line.style.fontSize;
+    });
+    if (wrap) {
+      wrap.style.maxHeight = "";
+      wrap.style.setProperty("--yes-h", wrap.scrollHeight + "px");
+    }
+    if (yes) yes.style.transform = held;
+  }
+  fitCrossLines();
+  window.addEventListener("resize", fitCrossLines);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCrossLines);
+  heroWide.addEventListener("change", fitCrossLines);
+
   if (document.readyState === "complete") bootHero();
   else window.addEventListener("load", bootHero, { once: true });
   heroWide.addEventListener("change", function () {

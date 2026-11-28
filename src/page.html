@@ -315,9 +315,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <h2 class="sr" id="h-cross">Hell no. Hell yeah.</h2>
   <div class="cross-pin">
     <div class="cross-stage">
-      <p class="cross-no disp" aria-hidden="true"><span>Hell</span><span>no</span><svg class="cross-mark cross-mark-stack" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="34" stroke-linecap="round" d="M-8 8 L 412 214"/><path pathLength="1" fill="none" stroke="#9a1408" stroke-width="14" stroke-linecap="round" d="M8 28 L 400 198"/></svg><svg class="cross-mark cross-mark-wide" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="26" stroke-linecap="round" d="M-24 96 L 424 108"/><path pathLength="1" fill="none" stroke="#9a1408" stroke-width="10" stroke-linecap="round" d="M-16 112 L 416 122"/></svg></p>
-      <p class="cross-yes disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
-      <p class="cross-yes cross-yes-ghost disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+      <div class="cross-stack">
+        <div class="cross-no-wrap">
+          <p class="cross-no disp" aria-hidden="true"><span>Hell</span><span>no</span></p>
+          <svg class="cross-mark cross-mark-stack" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="58" stroke-linecap="butt" d="M-48 -16 L 460 246"/></svg>
+          <svg class="cross-mark cross-mark-wide" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="46" stroke-linecap="butt" d="M-48 100 L 460 132"/></svg>
+        </div>
+        <div class="cross-yes-wrap">
+          <p class="cross-yes disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+          <p class="cross-yes cross-yes-ghost disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+        </div>
+      </div>
       <div class="cross-flash" aria-hidden="true"></div>
     </div>
   </div>
