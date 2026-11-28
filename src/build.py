@@ -57,10 +57,9 @@ def main() -> None:
     coffee_id = "https://hellyeah.studio/#hell-yeah-coffee"
     sauce_id = "https://hellyeah.studio/#hot-sauce"
     # Hell Yeah Coffee master, probed from media/hell-yeah-coffee-1080x1920.mp4:
-    # 1080×1920, 33.514s, 24fps, AAC. Published duration is PT34S.
-    # uploadDate is 2026-11-26. This cut is a v14.4 placeholder. A v14.5
-    # voiceover with the same timing replaces the mp4 bytes in place.
-    # Keep the filenames. Do not version them.
+    # 1080×1920, 34.005s, 24fps, AAC. Published duration stays PT34S.
+    # uploadDate is 2026-11-26. This is the v14.7 final cut, with the
+    # final voiceover. Keep the filenames. Do not version them.
     # One Scoop master, probed from media/one-scoop-1080x1920.mp4:
     # 1080×1918, 26.9s, no audio track. uploadDate is the commit that
     # landed the flagship file in this repo (2026-11-23), not a guess.
