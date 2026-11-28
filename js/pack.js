@@ -1,8 +1,8 @@
 /* PACK_REV rip-foil silver edge
    Hell Yeah foil pack.
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
-   Common → Rare → Holo. Skip, reduced motion, and a finished pack
-   all land on the static three-up. Session key: hy-pack.
+   The Campaign, then Always On. Skip, reduced motion, and a finished
+   pack land on the static two-up. Session key: hy-pack.
    Art files: media/pack/{pack,back,holo,can}.{avif,webp} */
 (function () {
   "use strict";
@@ -23,9 +23,7 @@
   var statusEl = document.getElementById("packStatus");
   var plain = document.getElementById("packPlain");
   var call = document.getElementById("holoCall");
-  var cards = ["drop", "pack", "takeover"].map(function (key) {
-    return section.querySelector('.card[data-offer="' + key + '"]');
-  }).filter(Boolean);
+  var cards = Array.prototype.slice.call(section.querySelectorAll(".card"));
   var reduce = document.documentElement.classList.contains("reduce");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -307,9 +305,9 @@
       var motion = card.animate([
         { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")" },
         { transform: "translate(0,0) scale(1)" }
-      ], { duration: 680, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+      ], { duration: 520, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
       motion.onfinish = function () { motion.cancel(); done(); };
-      later(done, 760);
+      later(done, 560);
     } else {
       done();
     }
@@ -324,7 +322,7 @@
     card.classList.add("is-turning");
     noise(0.05, 2500, 1.1, 0.1);
     var holo = card.classList.contains("c-holo");
-    var wait = 560;
+    var wait = 420;
     if (holo) {
       section.classList.add("is-reveal");
       card.classList.add("is-showpiece");
@@ -391,7 +389,7 @@
     if (rerip) rerip.hidden = true;
     if (call) call.hidden = true;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    status("Sealed foil. Three cards inside.");
+    status("Sealed foil. Two cards inside.");
     updatePullLabel();
     boot();
     if (tearEl) tearEl.focus();
@@ -603,6 +601,29 @@
   }
   if (rerip) {
     rerip.addEventListener("click", resetPlay);
+  }
+
+  if (!reduce && deck) {
+    deck.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      var card = event.target.closest(".card");
+      if (!card || !deck.contains(card)) return;
+      var box = card.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      var px = (event.clientX - box.left) / box.width - 0.5;
+      var py = (event.clientY - box.top) / box.height - 0.5;
+      card.classList.add("is-tilting");
+      card.style.setProperty("--ry", (Math.max(-5, Math.min(5, px * 10))).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (Math.max(-5, Math.min(5, -py * 8))).toFixed(2) + "deg");
+    });
+    function restTilt() {
+      cards.forEach(function (card) {
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    }
+    deck.addEventListener("pointerleave", restTilt);
   }
 
   if (reduce) {

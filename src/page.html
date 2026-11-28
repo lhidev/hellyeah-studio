@@ -114,19 +114,16 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           </picture>
           <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
           <p class="dcard-chip mono"><i></i>Rec 001 · Hell Yeah Coffee</p>
-          <span class="chip dcard-spec">Spec</span>
         </article>
         <article class="dcard is-next" data-i="1" data-id="one-scoop">
           <img class="dcard-still" alt="" width="720" height="1280" decoding="async">
           <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
           <p class="dcard-chip mono"><i></i>Rec 002 · One Scoop</p>
-          <span class="chip dcard-spec">Spec</span>
         </article>
         <article class="dcard is-deep" data-i="2" data-id="last-light">
           <img class="dcard-still" alt="" width="720" height="1280" decoding="async">
           <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
           <p class="dcard-chip mono"><i></i>Rec 003 · Last Light</p>
-          <span class="chip dcard-spec">Spec</span>
         </article>
       </div>
       <p class="film-count mono" aria-live="polite"><span id="deckNum">1 / 3</span></p>
@@ -369,15 +366,15 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
-            <source srcset="media/pack/pack.avif" type="image/avif">
-            <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            <source srcset="media/pack/pack.avif?v={{ASSET_V}}" type="image/avif">
+            <img src="media/pack/pack.webp?v={{ASSET_V}}" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
         </div>
         <div class="foil-left">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif" type="image/avif">
-              <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v={{ASSET_V}}" type="image/avif">
+              <img src="media/pack/pack.webp?v={{ASSET_V}}" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -385,8 +382,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="foil-right">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif" type="image/avif">
-              <img src="media/pack/pack.webp" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v={{ASSET_V}}" type="image/avif">
+              <img src="media/pack/pack.webp?v={{ASSET_V}}" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>

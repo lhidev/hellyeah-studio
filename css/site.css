@@ -1534,15 +1534,16 @@ body.sub footer a { color: var(--bone); text-decoration: underline; text-underli
 
 /* ---------- OFFERS ---------- */
 .founding {
-  max-width: 40rem;
-  margin: 0 0 28px;
-  padding: 18px 0 18px 16px;
-  border-left: 3px solid var(--red);
+  max-width: 38rem;
+  margin: 8px auto 28px;
+  padding: 0;
+  text-align: left;
 }
+.pull-head .founding,
+.pull-head .founding p,
+.pull-head .founding .founding-line { text-align: left; }
 .founding-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: block;
   margin-bottom: 8px;
   color: var(--red);
   letter-spacing: 0.16em;
@@ -1553,7 +1554,7 @@ body.sub footer a { color: var(--bone); text-decoration: underline; text-underli
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
-.founding p:last-child { margin-top: 10px; max-width: 36rem; color: var(--bone); }
+.founding p:last-child { margin-top: 10px; color: var(--bone); }
 .takeover-ask {
   max-width: 40rem;
   margin: 28px auto 0;
