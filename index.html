@@ -425,7 +425,7 @@ html.reduce .blur-live { transition: none; }
   transform: none;
   animation: none;
 }
-.hero h1 .it { color: var(--red); font-size: 0.96em; line-height: 0.82; }
+.hero h1 .it { color: var(--red); font-size: 1.08em; line-height: 0.78; }
 .lede {
   max-width: 34rem;
   margin-top: 22px;
@@ -433,6 +433,7 @@ html.reduce .blur-live { transition: none; }
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.45;
 }
+.lede-short { display: none; }
 .lede b { font-weight: 700; }
 .ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 26px; }
 .hero-tools {
@@ -606,17 +607,29 @@ html.reduce .blur-live { transition: none; }
   }
   .hero-copy { position: relative; flex: none; width: 100%; }
   .hero-tools { position: absolute; top: 0; right: 0; margin: 0; }
-  .hero-eyebrow { margin-bottom: 2px; font-size: 10px; }
-  .hero h1 { font-size: 24px; width: 100%; }
-  .lede {
-    margin-top: 4px;
-    font-size: 12.5px;
-    line-height: 1.25;
+  .hero-eyebrow {
+    margin-bottom: 12px;
+    max-width: calc(100% - 120px);
+    font-size: 10px;
   }
-  .ctas { margin-top: 6px; gap: 8px; }
-  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; font-size: 11px; letter-spacing: 0.06em; }
-  .hero-tools { margin-top: 0; }
-  .hero .motion-btn { min-height: 24px; font-size: 10px; padding: 0; }
+  .hero h1 {
+    font-size: clamp(40px, 11.4vw, 52px);
+    line-height: 0.84;
+    width: 100%;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .ln { padding-bottom: 0.02em; margin-bottom: -0.02em; }
+  .hero h1 .it { font-size: 1.22em; line-height: 0.72; }
+  .lede-long { display: none; }
+  .lede-short { display: block; }
+  .lede {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .ctas { margin-top: 16px; gap: 10px; }
+  .hero .ctas .btn { min-height: 40px; padding: 8px 12px; font-size: 12px; letter-spacing: 0.06em; }
+  .hero .motion-btn { min-height: 32px; font-size: 10px; padding: 0; }
   .film-deck {
     flex: 1;
     width: 100%;
@@ -633,10 +646,11 @@ html.reduce .blur-live { transition: none; }
   .film-count { margin-top: 8px; color: #fff; }
 }
 @media (max-width: 899px) and (max-height: 700px) {
-  .hero h1 { font-size: 22px; }
-  .lede { margin-top: 2px; font-size: 12px; }
-  .ctas { margin-top: 4px; }
-  .hero .ctas .btn { min-height: 32px; padding: 4px 8px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 44px); }
+  .hero-eyebrow { margin-bottom: 8px; }
+  .lede { margin-top: 10px; font-size: 14px; }
+  .ctas { margin-top: 12px; }
+  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; }
 }
 @media (min-width: 900px) {
   .hero-scrim {
@@ -662,10 +676,10 @@ html.reduce .blur-live { transition: none; }
   .dcard-chip { font-size: 10px; letter-spacing: 0.12em; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=407324117307" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=d12773bcdd0a" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=407324117307">
-<link rel="stylesheet" href="css/pack.css?v=407324117307">
+<link rel="stylesheet" href="css/site.css?v=d12773bcdd0a">
+<link rel="stylesheet" href="css/pack.css?v=d12773bcdd0a">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -682,8 +696,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <a class="logo" href="#top" aria-label="Hell Yeah Studio, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 142"><path fill="currentColor" d="M8.0 142.4V4.80H44.6V57.0H58.0V4.80H94.60V142.4H58.0V88.4H44.6V142.4Z M108.60 142.4V4.80H187.60V36.40H145.20V56.8H180.40V88.4H145.20V110.80H188.60V142.4Z M199.0 142.4V4.80H235.6V110.80H275.4V142.4Z M282.2 142.4V4.80H318.8V110.80H358.6V142.4Z M414.8 142.4V90.0L382.2 4.80H420.0L432.8 50.8H434.0L447.8 4.80H483.4L451.4 90.0V142.4Z M484.8 142.4V4.80H563.8V36.40H521.4V56.8H556.6V88.4H521.4V110.80H564.8V142.4Z M682.0 142.4V4.80H718.6V57.0H732.0V4.80H768.6V142.4H732.0V88.4H718.6V142.4Z"/><path fill="var(--red,#FF3B1F)" class="dl" fill-rule="evenodd" d="M570.00 142.40 L608.91 142.40 L624.80 100.40 L640.69 142.40 L679.60 142.40 L624.80 0.00 Z"/></svg></a>
   <nav class="nav-desk" aria-label="Main">
     <ul class="mono">
-      <li><a href="#work">Work</a></li>
       <li><a href="#founder">Studio</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#process">How it works</a></li>
       <li><a href="#cards">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -697,12 +711,12 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
-    <a href="#work"><span>01</span> Work</a>
-    <a href="#founder"><span>02</span> Studio</a>
-    <a href="#process"><span>03</span> How it works</a>
-    <a href="#cards"><span>04</span> Pricing</a>
-    <a href="#faq"><span>05</span> FAQ</a>
-    <a href="#test"><span>06</span> Free brand read</a>
+    <a href="#founder">Studio</a>
+    <a href="#work">Work</a>
+    <a href="#process">How it works</a>
+    <a href="#cards">Pricing</a>
+    <a href="#test">Free brand read</a>
+    <a href="#faq">FAQ</a>
   </nav>
 </div>
 
@@ -722,7 +736,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <span class="ln"><span>that gets a</span></span>
         <span class="ln"><span class="it">hell yeah.</span></span>
       </h1>
-      <p class="lede">Ring lights are how products disappear. Hell Yeah runs AI campaigns for DTC product brands: we read your site, pitch the idea, and make the film a crew and $40k used to buy. No shoot. On Always On, we post it too. Built to <b>sell the damn thing.</b></p>
+      <p class="lede lede-short">We read your site, pitch the idea, and make the film. No shoot. Built to <b>sell the damn thing.</b></p>
+      <p class="lede lede-long">Ring lights are how products disappear. Hell Yeah runs AI campaigns for DTC product brands: we read your site, pitch the idea, and make the film a crew and $40k used to buy. No shoot. On Always On, we post it too. Built to <b>sell the damn thing.</b></p>
       <div class="ctas">
         <a class="btn" href="#test">Free brand read <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#cards">See the prices</a>
@@ -845,7 +860,46 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
   <div class="grid wrap">
     <!--
-      Reel 002. Hell Yeah Hot Sauce. Studio spec, not a client job.
+      Devil Horns. Energy drink spot. Studio spec, not a client job.
+      Vertical 9:16, silent. Poster first. The reel script loads the
+      720 file under 900px and the 1080 file above it, plays while the
+      tile is on screen, and pauses when it leaves.
+        assets/work/devil-horns/devil-horns-1080.mp4
+        assets/work/devil-horns/devil-horns-720.mp4
+        assets/work/devil-horns/devil-horns-poster.webp
+        assets/work/devil-horns/devil-horns-poster.jpg
+    -->
+    <a class="tile reel reveal" id="devil-horns" href="#test" data-cur="PLAY" aria-label="Devil Horns, energy drink spot. Silent studio spec, not a client job. A black can with green liquid horns.">
+      <span class="num mono">01</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/devil-horns/devil-horns-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/devil-horns/devil-horns-poster.jpg" width="720" height="1280" alt="Devil Horns energy drink, a studio spec: a black can with green liquid horns on a dark ground." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/devil-horns/devil-horns-poster.webp" width="720" height="1280" data-src-desktop="assets/work/devil-horns/devil-horns-1080.mp4" data-src-mobile="assets/work/devil-horns/devil-horns-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Devil Horns</b><small class="mono">Energy drink · silent spot</small></div><span class="play" aria-hidden="true">▶</span></div>
+    </a>
+    <!--
+      Hell Yeah Energy, Pack Rip. Studio spec, not a client job.
+      Vertical 9:16, silent, 4.0s, 24fps. One 720 master for every screen.
+      Poster first. The reel script loads the file when the tile is near
+      the viewport, plays while it is on screen, and pauses when it leaves.
+        assets/work/pack-rip/pack-rip-720.mp4
+        assets/work/pack-rip/pack-rip-poster.webp
+        assets/work/pack-rip/pack-rip-poster.jpg
+    -->
+    <a class="tile reel reveal" id="pack-rip" href="#test" data-cur="PLAY" aria-label="Hell Yeah Energy, pack rip. Silent studio spec, not a client job. Lightning rips a red foil pack and reveals an ultra rare holo card.">
+      <span class="num mono">02</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/pack-rip/pack-rip-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/pack-rip/pack-rip-poster.jpg" width="720" height="1280" alt="Hell Yeah Energy pack rip, a studio spec: an ultra rare holo card with a black can, torn open by red lightning." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/pack-rip/pack-rip-poster.webp" width="720" height="1280" data-src-desktop="assets/work/pack-rip/pack-rip-720.mp4" data-src-mobile="assets/work/pack-rip/pack-rip-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Hell Yeah Energy</b><small class="mono">Pack rip · foil spot</small></div><span class="play" aria-hidden="true">▶</span></div>
+    </a>
+    <!--
+      Reel 003. Hell Yeah Hot Sauce. Studio spec, not a client job.
       Vertical 9:16, 24fps, 7.3s, no audio. Poster first.
       JS loads a source only when the tile is near the viewport, plays while
       it is on screen, and pauses when it leaves. Reduced motion never loads it.
@@ -855,8 +909,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         media/hot-sauce-poster.webp     poster, 1080×1920
         media/hot-sauce-poster.avif     poster, 1080×1920
     -->
-    <a class="tile reel reveal" id="hot-sauce" href="#test" data-cur="PLAY" aria-label="Reel 002, Hell Yeah Hot Sauce. Studio spec product film, not a client job. A glass bottle in a black void, a red sauce ribbon spiraling with garlic, red chilies, and red onion, then a glowing packshot. No dialogue.">
-      <span class="num mono">01</span>
+    <a class="tile reel reveal" id="hot-sauce" href="#test" data-cur="PLAY" aria-label="Reel 003, Hell Yeah Hot Sauce. Studio spec product film, not a client job. A glass bottle in a black void, a red sauce ribbon spiraling with garlic, red chilies, and red onion, then a glowing packshot. No dialogue.">
+      <span class="num mono">03</span>
       <span class="chip">Spec</span>
       <picture class="poster">
         <source srcset="media/hot-sauce-poster.avif" type="image/avif" width="1080" height="1920">
@@ -864,11 +918,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <img src="media/hot-sauce-poster.jpg" width="1080" height="1920" alt="Packshot from Hell Yeah Hot Sauce, a studio spec: a glowing glass bottle of red sauce with a black Hell Yeah label on a dark ground." loading="lazy" decoding="async">
       </picture>
       <video muted loop playsinline preload="none" width="1080" height="1920" data-src-desktop="media/hot-sauce-1080x1920.mp4" data-src-mobile="media/hot-sauce-720x1280.mp4" aria-hidden="true"></video>
-      <div class="cap"><div><b>Hell Yeah Hot Sauce</b><small class="mono">Reel 002 · ribbon, then the bottle</small></div><span class="play" aria-hidden="true">▶</span></div>
+      <div class="cap"><div><b>Hell Yeah Hot Sauce</b><small class="mono">Reel 003 · ribbon, then the bottle</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <!-- SWAP tile 02: still src, or replace the img with a video using the tile 01 pattern. -->
     <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
-      <span class="num mono">02</span>
+      <span class="num mono">04</span>
       <span class="chip">Temp still</span>
       <picture>
         <source srcset="media/slot-hand.avif" type="image/avif" width="900" height="1594">
@@ -878,17 +932,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <div class="cap"><div><b>The Grab</b><small class="mono">Studio spec · still · shot 02</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: beverage">
-      <span class="num mono">03</span><span class="chip">Slot open</span>
+      <span class="num mono">05</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Beverage</span>
       <div class="cap"><div><b>Can vs. Wave</b><small class="mono">Beverage commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: fragrance and candles">
-      <span class="num mono">04</span><span class="chip">Slot open</span>
+      <span class="num mono">06</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Fragrance</span>
       <div class="cap"><div><b>Lunar Burn</b><small class="mono">Candle commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: spirits">
-      <span class="num mono">05</span><span class="chip">Slot open</span>
+      <span class="num mono">07</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Spirits</span>
       <div class="cap"><div><b>Last Call</b><small class="mono">Spirits commercial · open</small></div></div>
     </a>
@@ -950,7 +1004,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="407324117307" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="d12773bcdd0a" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -986,15 +1040,15 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
-            <source srcset="media/pack/pack.avif?v=407324117307" type="image/avif">
-            <img src="media/pack/pack.webp?v=407324117307" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            <source srcset="media/pack/pack.avif?v=d12773bcdd0a" type="image/avif">
+            <img src="media/pack/pack.webp?v=d12773bcdd0a" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
         </div>
         <div class="foil-left">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=407324117307" type="image/avif">
-              <img src="media/pack/pack.webp?v=407324117307" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=d12773bcdd0a" type="image/avif">
+              <img src="media/pack/pack.webp?v=d12773bcdd0a" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1002,8 +1056,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="foil-right">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=407324117307" type="image/avif">
-              <img src="media/pack/pack.webp?v=407324117307" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=d12773bcdd0a" type="image/avif">
+              <img src="media/pack/pack.webp?v=d12773bcdd0a" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1047,65 +1101,41 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       </p>
     </div>
     <div class="deck" id="deck">
-      <article class="card c-common is-down" data-offer="campaign" style="--stack:0;--z:2">
+      <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <button class="card-open" type="button" data-sheet="campaign" aria-controls="offerSheet">
-                <span class="art art-hit">
-                  <span class="hero-still">
-                    <picture>
-                      <source srcset="media/pack/campaign-hero.avif" type="image/avif">
-                      <img src="media/pack/campaign-hero.webp" alt="" width="640" height="800" decoding="async" loading="lazy">
-                    </picture>
-                    <span class="rec mono">1 SPOT</span>
-                  </span>
-                  <span class="hooks">
-                    <img src="media/pack/hook-coffee.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                    <img src="media/pack/hook-scoop.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                    <img src="media/pack/hook-light.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                  </span>
-                </span>
-                <span class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</span>
-                <span class="price"><b data-price>$500</b><s data-full>$1,000</s></span>
-                <span class="cadence mono" data-cadence>One-time</span>
-                <span class="outcome">You pick one idea.</span>
-                <span class="rows">
-                  <span><b>1</b> hero spot</span>
-                  <span><b>3</b> hook cutdowns</span>
-                  <span><b>+</b> stills</span>
-                </span>
-              </button>
-              <a class="btn" href="#test"><span class="label">Start The Campaign</span> <span class="ar" aria-hidden="true">→</span></a>
+              <p class="pick mono">Stay on this</p>
+              <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
+              <h3 class="outcome">A campaign every month. We post it.</h3>
+              <p class="price"><b data-price>$1,000</b><s data-full>$2,000</s></p>
+              <p class="cadence mono"><span data-cadence>/mo</span> · 3-month min</p>
+              <ul class="rows">
+                <li><b>1</b><span>hero a month</span></li>
+                <li><b>4–6</b><span>cutdowns</span></li>
+                <li><b>12–16</b><span>posts</span></li>
+              </ul>
+              <a class="btn" href="#test"><span class="label">Start Always On</span> <span class="ar" aria-hidden="true">→</span></a>
+              <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="card c-rare is-down" data-offer="always" style="--stack:1;--z:1">
+      <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <button class="card-open" type="button" data-sheet="always" aria-controls="offerSheet">
-                <span class="art art-stream">
-                  <span class="stream">
-                    <picture>
-                      <source srcset="media/pack/always-sheet.avif" type="image/avif">
-                      <img src="media/pack/always-sheet.webp" alt="" width="360" height="1280" decoding="async" loading="lazy">
-                    </picture>
-                    <i class="stream-hot" aria-hidden="true"></i>
-                  </span>
-                </span>
-                <span class="offer-name mono" id="offer-always" tabindex="-1">Always On</span>
-                <span class="price"><b data-price>$1,000</b><s data-full>$2,000</s></span>
-                <span class="cadence mono"><span data-cadence>/mo</span> · 3-mo min</span>
-                <span class="outcome">A campaign every month.</span>
-                <span class="rows">
-                  <span><b>1</b> hero a month</span>
-                  <span><b>4–6</b> cutdowns</span>
-                  <span><b>12–16</b> posts</span>
-                </span>
-              </button>
-              <a class="btn" href="#test"><span class="label">Start Always On</span> <span class="ar" aria-hidden="true">→</span></a>
+              <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
+              <h3 class="outcome">One hero film. Your brand owns it.</h3>
+              <p class="price"><b data-price>$500</b><s data-full>$1,000</s></p>
+              <p class="cadence mono" data-cadence>One-time</p>
+              <ul class="rows">
+                <li><b>1</b><span>hero spot</span></li>
+                <li><b>3</b><span>hook cutdowns</span></li>
+                <li><b>+</b><span>stills</span></li>
+              </ul>
+              <a class="btn" href="#test"><span class="label">Start The Campaign</span> <span class="ar" aria-hidden="true">→</span></a>
+              <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
             </div>
           </div>
         </div>
@@ -1119,14 +1149,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <button class="sheet-x mono" type="button" data-close>Close</button>
     <div data-panel="campaign">
       <p class="mono sheet-kicker">The Campaign</p>
-      <h3 class="disp" id="sheetTitle">You pick one idea.</h3>
+      <h3 class="disp" id="sheetTitle">One hero film. Your brand owns it.</h3>
       <p>We study your site and pitch 3 ideas. You pick 1.</p>
       <p>One hero spot, 3 hook cutdowns, and stills.</p>
       <p>Credits toward month one of Always On if you upgrade within 30 days.</p>
     </div>
     <div data-panel="always" hidden>
       <p class="mono sheet-kicker">Always On</p>
-      <h3 class="disp">A campaign every month.</h3>
+      <h3 class="disp">A campaign every month. We post it.</h3>
       <p>Each month: 1 hero, 4–6 cutdowns, 8 stills, and 12–16 posts. Three-month minimum.</p>
       <p>We post and schedule on 2 organic channels, plus an optional weekly email.</p>
       <p>Monthly performance report. No paid ad management.</p>
@@ -1254,17 +1284,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=407324117307" defer></script>
-<script src="js/main.js?v=407324117307" defer></script>
+<script src="js/config.js?v=d12773bcdd0a" defer></script>
+<script src="js/main.js?v=d12773bcdd0a" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=407324117307";
+    packCss.href = "css/pack.css?v=d12773bcdd0a";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=407324117307";
+    packJs.src = "js/pack.js?v=d12773bcdd0a";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");
