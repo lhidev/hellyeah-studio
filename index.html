@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" media="(max-width: 899px)">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster.avif" media="(min-width: 900px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-720.avif" media="(min-width: 900px)">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -334,35 +334,35 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   background: #000;
   overflow: hidden;
 }
-.hero-ambient {
-  position: absolute;
-  inset: -8%;
-  z-index: 0;
-}
-.hero-ambient::before,
-.hero-ambient canvas {
+
+.hero-blur {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blur-layer {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
   object-fit: cover;
-  filter: blur(26px) saturate(1.05) brightness(0.78);
+  filter: blur(52px) saturate(1.08) brightness(0.7);
+  opacity: 0;
   transform: scale(1.08);
+  transition: opacity 400ms linear;
 }
-.hero-ambient::before {
-  content: "";
-  background-position: center;
-  background-size: cover;
-}
-.hero-ambient canvas { opacity: 0; }
-.hero-ambient canvas.is-on { opacity: 1; }
+.blur-layer.is-on { opacity: 1; }
+html.reduce .blur-layer { transition: none; }
 .hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(11, 11, 11, 0.94) 0%, rgba(11, 11, 11, 0.8) 32%, rgba(11, 11, 11, 0.22) 58%, rgba(11, 11, 11, 0.08) 100%),
-    linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0.02) 28%, rgba(11, 11, 11, 0.4) 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 0.32) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.12) 36%, rgba(0, 0, 0, 0.55) 100%);
 }
 .hero-in {
   position: relative;
@@ -493,226 +493,164 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   flex: none;
 }
 
-.hero-story { display: none; }
+
+.film-deck { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.film-deck:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+.film-stage { position: relative; aspect-ratio: 9 / 16; touch-action: pan-y; }
+.dcard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #141414;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform-origin: 50% 70%;
+}
+.js:not(.reduce) .dcard { transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms linear; }
+.dcard.is-front { z-index: 3; transform: translate3d(0, 0, 0) rotate(0deg); }
+.dcard.is-next {
+  z-index: 2;
+  transform: translate3d(9%, 5%, 0) scale(0.92) rotate(3.6deg);
+}
+.dcard.is-deep {
+  z-index: 1;
+  transform: translate3d(-11%, 8%, 0) scale(0.84) rotate(-3.6deg);
+  opacity: 0.95;
+}
+.dcard.is-next::after,
+.dcard.is-deep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #000;
+  pointer-events: none;
+}
+.dcard.is-next::after { opacity: 0.38; }
+.dcard.is-deep::after { opacity: 0.68; }
+.dcard.is-out { z-index: 6; pointer-events: none; }
+.dcard.is-next, .dcard.is-deep { pointer-events: none; }
+.dcard-still, .dcard-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dcard > .dcard-still:not([src]) { visibility: hidden; }
+.dcard-vid { z-index: 1; opacity: 0; background: transparent; }
+.dcard.is-front .dcard-vid.is-on { opacity: 1; }
+.dcard-chip {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dcard-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--film, #2ec4b6);
+  flex: none;
+}
+.dcard[data-id="hell-yeah-coffee"] { --film: #2ec4b6; }
+.dcard[data-id="one-scoop"] { --film: #e7e2d8; }
+.dcard[data-id="last-light"] { --film: #ff3b1f; }
+.dcard-spec { position: absolute; z-index: 4; top: 10px; right: 10px; }
+.film-count {
+  margin: 10px 0 0;
+  color: rgba(242, 237, 228, 0.82);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
 @media (max-width: 899px) {
   .hero {
-    height: 88svh;
+    height: 100svh;
+    height: 100dvh;
     min-height: 0;
-    padding: 0;
-    overflow: hidden;
-    background: #000;
-    touch-action: pan-y;
+    padding: 56px 14px 6px;
+    justify-content: flex-start;
   }
-  .hero-ambient, .hero-scrim, .hero-deck, .deal-cue { display: none; }
-  .hero-story { display: block; position: absolute; inset: 0; z-index: 1; }
-  .story-frame, .story-poster, .story-vid {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .story-poster, .story-vid { object-fit: cover; transform: translateZ(0); }
-  .story-poster { z-index: 1; opacity: 1; transition: opacity 0.6s linear; }
-  .story-poster.is-gone { opacity: 0; }
-  .story-vid { z-index: 2; opacity: 0; transition: opacity 0.6s linear; background: transparent; }
-  .story-vid.is-show { opacity: 1; }
-  .story-spec { position: absolute; z-index: 4; top: calc(var(--nav-h) + 42px); right: 12px; }
-  .story-spec[hidden] { display: none !important; }
-  .story-bars {
-    position: absolute;
-    z-index: 5;
-    top: calc(var(--nav-h) + 8px);
-    left: 12px;
-    right: 12px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 5px;
-    pointer-events: none;
-  }
-  .story-bar {
-    height: 3px;
-    background: rgba(242, 237, 228, 0.78);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
-    overflow: hidden;
-  }
-  .story-bar i {
-    display: block;
-    height: 100%;
-    background: var(--bone);
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-  .story-bar.is-done i { transform: scaleX(1); }
-  .story-bar.is-on i { background: #ff3b1f; }
-  .story-now {
-    position: absolute;
-    z-index: 5;
-    top: calc(var(--nav-h) + 16px);
-    left: 12px;
-    display: flex;
-    gap: 10px;
-    color: var(--bone);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    pointer-events: none;
-  }
-  .story-zone { position: absolute; top: 0; bottom: 0; z-index: 3; }
-  .story-prev { left: 0; width: 33.34%; }
-  .story-next { right: 0; width: 66.66%; }
   .hero-in {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    align-items: stretch;
-    position: relative;
-    z-index: 4;
-    height: 100%;
     width: 100%;
-    gap: 0;
-    pointer-events: none;
-  }
-  .hero-copy, .hero-copy a, .hero-copy button { pointer-events: auto; }
-  .hero-in::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 62%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.78) 34%, rgba(0, 0, 0, 0.28) 68%, rgba(0, 0, 0, 0) 100%);
-  }
-  .hero-copy {
-    position: relative;
-    z-index: 5;
-    order: 2;
-    align-items: stretch;
-    width: auto;
-    max-width: 100%;
+    height: 100%;
+    min-height: 0;
     margin: 0;
-    padding: 0 28px calc(10px + env(safe-area-inset-bottom)) 18px;
-    box-sizing: border-box;
   }
-  .now-playing { display: none; }
-  .hero-eyebrow { margin-bottom: 6px; font-size: 10px; color: rgba(242, 237, 228, 0.82); }
-  .hero h1 { width: 100%; font-size: clamp(34px, 9.6vw, 44px); }
+  .hero-copy { flex: none; width: 100%; }
+  .hero-eyebrow { margin-bottom: 2px; font-size: 10px; }
+  .hero h1 { font-size: 26px; width: 100%; }
   .lede {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.3;
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .ctas { margin-top: 12px; gap: 8px; }
-  .hero-tools { margin-top: 4px; gap: 0 14px; }
-  .now-playing, .hero .motion-btn { white-space: nowrap; min-height: 32px; font-size: 10px; }
-  .hero .ctas { display: grid; width: 100%; grid-template-columns: 1fr; }
-  .hero .ctas .btn { width: 100%; justify-content: space-between; min-height: 42px; padding: 8px 14px; letter-spacing: 0.08em; }
+  @media (max-height: 720px) {
+    .lede { -webkit-line-clamp: 1; }
+  }
+  .ctas { margin-top: 6px; gap: 8px; }
+  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; font-size: 11px; letter-spacing: 0.06em; }
+  .hero-tools { margin-top: 0; }
+  .hero .motion-btn { min-height: 24px; font-size: 10px; padding: 0; }
+  .film-deck {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    justify-content: flex-end;
+    align-items: center;
+    container-type: size;
+  }
+  .film-stage {
+    width: min(68cqw, calc((100cqh - 16px) * 9 / 16));
+    height: auto;
+    margin-inline: auto;
+  }
+  .film-count { margin-top: 6px; }
 }
 @media (min-width: 900px) {
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 11fr) minmax(260px, 9fr);
-    align-items: stretch;
-    column-gap: clamp(32px, 4vw, 72px);
-  }
-  .hero-ambient, .hero-scrim, .now-playing { display: none; }
-  .hero-in {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    grid-column: 1;
-    grid-row: 1;
-    width: 100%;
-    min-height: 0;
-    margin: 0;
-  }
-  .hero-copy { max-width: 640px; padding-right: clamp(8px, 2vw, 24px); }
-  .hero h1 { font-size: min(92px, 11.4cqi); }
-  .hero-story {
-    display: flex;
-    position: relative;
-    inset: auto;
-    grid-column: 2;
-    grid-row: 1;
-    z-index: 1;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
     align-items: center;
-    justify-content: center;
-    min-width: 0;
-    min-height: 0;
-    container-type: size;
+    column-gap: clamp(28px, 4vw, 72px);
   }
-  .story-frame {
-    position: relative;
-    box-sizing: content-box;
-    height: min(calc(100cqh - 20px), calc((100cqw - 20px) * 16 / 9));
+  .hero-in { display: contents; }
+  .hero-copy, .film-deck { position: relative; z-index: 2; }
+  .hero-copy { grid-column: 1; grid-row: 1; max-width: 640px; }
+  .hero h1 { font-size: min(92px, 11.2cqi); }
+  .film-deck { grid-column: 2; grid-row: 1; }
+  .film-stage {
+    height: min(68svh, calc(100svh - var(--nav-h) - 140px));
     width: auto;
-    aspect-ratio: 9 / 16;
-    border: 7px solid #141414;
-    border-image: repeating-linear-gradient(-45deg, #2ec4b6 0 8px, #141414 8px 16px) 1;
-    overflow: hidden;
+    max-width: 100%;
   }
-  .hero-story[data-film="one-scoop"] .story-frame {
-    border-image: repeating-linear-gradient(-45deg, #e7e2d8 0 8px, #141414 8px 16px) 1;
-  }
-  .hero-story[data-film="last-light"] .story-frame {
-    border-image: repeating-linear-gradient(-45deg, var(--red) 0 8px, #141414 8px 16px) 1;
-  }
-  .story-poster, .story-vid {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: translateZ(0);
-  }
-  .story-poster { z-index: 1; transition: opacity 0.6s linear; }
-  .story-poster.is-gone { opacity: 0; }
-  .story-vid { z-index: 2; opacity: 0; transition: opacity 0.6s linear; background: #000; }
-  .story-vid.is-show { opacity: 1; }
-  .story-bars {
-    position: absolute;
-    z-index: 5;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 5px;
-    pointer-events: none;
-  }
-  .story-bar { height: 3px; background: rgba(242, 237, 228, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); overflow: hidden; }
-  .story-bar i { display: block; height: 100%; background: var(--bone); transform: scaleX(0); transform-origin: left center; }
-  .story-bar.is-done i { transform: scaleX(1); }
-  .story-bar.is-on i { background: #ff3b1f; }
-  .story-now {
-    position: absolute;
-    z-index: 5;
-    top: 20px;
-    left: 10px;
-    display: flex;
-    gap: 10px;
-    color: var(--bone);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    pointer-events: none;
-  }
-  .story-spec { position: absolute; z-index: 5; top: 46px; right: 10px; }
-  .story-spec[hidden] { display: none !important; }
-  .story-zone { position: absolute; top: 0; bottom: 0; z-index: 4; }
-  .story-prev, .story-next { width: 50%; }
-  .story-prev { left: 0; }
-  .story-next { right: 0; }
-  .hero-story:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+  .dcard { border-radius: 24px; }
+  .dcard-chip { font-size: 10px; letter-spacing: 0.12em; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=4929ca901b7b" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=0a08f72d1878" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=4929ca901b7b">
-<link rel="stylesheet" href="css/pack.css?v=4929ca901b7b">
+<link rel="stylesheet" href="css/site.css?v=0a08f72d1878">
+<link rel="stylesheet" href="css/pack.css?v=0a08f72d1878">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -755,57 +693,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-ambient" aria-hidden="true">
-    <canvas width="48" height="86"></canvas>
+  <div class="hero-blur" aria-hidden="true">
+    <img class="blur-layer" id="blurA" alt="" width="480" height="854">
+    <img class="blur-layer" id="blurB" alt="" width="480" height="854">
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
-  <!--
-    Three-card deck. Hell Yeah Coffee plays first. One Scoop, then Last Light.
-    Two cards sit face-down under the lead. A tap deals the next card to the front
-    and cycles 1 → 2 → 3 → 1. The back is CSS and SVG, not an image.
-    The lead poster is the LCP image (responsive AVIF/WebP, preloaded).
-    Its video starts after load, on idle, with preload=none. Under-card
-    videos are not requested until that card is dealt. Under 900px the
-    lead film is full-bleed behind the headline, and the 720 encodes play.
-    Reduced motion swaps with no flip and never requests
-    a video. Sound stays muted until that card's Sound control is used.
-    Hell Yeah Coffee is the v14.7 final cut, with the final voiceover, 34.0s.
-    Keep these filenames.
-      media/hell-yeah-coffee-1080x1920.mp4
-      media/hell-yeah-coffee-720x1280.mp4
-      media/hell-yeah-coffee-poster.jpg / .webp / .avif
-      media/hell-yeah-coffee-poster-480.avif|webp
-      media/hell-yeah-coffee-poster-720.avif|webp
-      media/hell-yeah-coffee-ambient.jpg   desktop blur only, not fetched on mobile
-    Regenerate posters and the ambient fill when the poster still changes:
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -c:v libwebp -quality 74 -compression_level 6 media/hell-yeah-coffee-poster.webp
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=720:-2 -c:v libwebp -quality 72 -compression_level 6 media/hell-yeah-coffee-poster-720.webp
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libwebp -quality 72 -compression_level 6 media/hell-yeah-coffee-poster-480.webp
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -cpu-used 8 -pix_fmt yuv420p media/hell-yeah-coffee-poster.avif
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=720:-2 -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -cpu-used 8 -pix_fmt yuv420p media/hell-yeah-coffee-poster-720.avif
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libaom-av1 -still-picture 1 -crf 36 -b:v 0 -cpu-used 4 -pix_fmt yuv420p media/hell-yeah-coffee-poster-480.avif
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/hell-yeah-coffee-ambient.jpg
-  -->
-  <div class="hero-story" data-film="hell-yeah-coffee">
-    <div class="story-frame">
-      <picture>
-        <source media="(min-width: 900px)" type="image/avif" srcset="media/hell-yeah-coffee-poster.avif">
-        <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
-        <img class="story-poster" id="storyPoster" alt="" width="1080" height="1920" fetchpriority="high" decoding="sync">
-      </picture>
-      <video class="story-vid" id="storyA" muted playsinline preload="none" width="720" height="1280"></video>
-      <video class="story-vid" id="storyB" muted playsinline preload="none" width="720" height="1280"></video>
-      <span class="chip story-spec" id="storySpec" hidden>Spec</span>
-      <div class="story-bars" aria-hidden="true">
-        <span class="story-bar is-on"><i></i></span>
-        <span class="story-bar"><i></i></span>
-        <span class="story-bar"><i></i></span>
-      </div>
-      <p class="story-now mono" aria-live="polite"><span id="storyRec">Rec 001</span><span id="storyName">Hell Yeah Coffee</span></p>
-      <button class="story-zone story-prev" type="button" aria-label="Previous film"></button>
-      <button class="story-zone story-next" type="button" aria-label="Next film"></button>
-    </div>
-  </div>
   <div class="hero-in">
     <div class="hero-copy">
       <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · ecommerce</p>
@@ -820,14 +712,33 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <a class="btn ghost" href="#cards">See the prices</a>
       </div>
       <div class="hero-tools">
-        <p class="now-playing mono" aria-live="polite"><i aria-hidden="true"></i><span id="nowTitle">Hell Yeah Coffee</span></p>
         <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
       </div>
     </div>
-    <div id="heroDeck" hidden>
-      <article class="hcard" data-id="hell-yeah-coffee" data-no="001" data-title="Hell Yeah Coffee" data-now="Hell Yeah Coffee" data-spec="false" data-sound="true" data-poster="media/hell-yeah-coffee-poster.jpg" data-poster-jpg="media/hell-yeah-coffee-poster.jpg" data-src-desktop="media/hell-yeah-coffee-1080x1920.mp4" data-src-mobile="media/hell-yeah-coffee-720x1280.mp4" data-w="1080" data-h="1920" data-label="Hell Yeah Coffee. But Wait, There's More."></article>
-      <article class="hcard" data-id="one-scoop" data-no="002" data-title="One Scoop" data-now="One Scoop · Chocolate Fury" data-spec="false" data-sound="false" data-poster="media/one-scoop-poster.webp" data-poster-jpg="media/one-scoop-poster.jpg" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" data-w="1080" data-h="1918" data-label="One Scoop. Chocolate Fury."></article>
-      <article class="hcard" data-id="last-light" data-no="003" data-title="Last Light" data-now="Last Light · Hot Sauce" data-spec="true" data-sound="true" data-poster="media/last-light-poster.webp" data-poster-jpg="media/last-light-poster.jpg" data-src-desktop="media/last-light-1080x1920.mp4" data-src-mobile="media/last-light-720x1280.mp4" data-w="1080" data-h="1920" data-label="Last Light. A studio spec."></article>
+    <div class="film-deck" id="heroDeck" tabindex="0" aria-label="Hell Yeah Coffee. Film 1 of 3.">
+      <div class="film-stage">
+        <article class="dcard is-front" data-i="0" data-id="hell-yeah-coffee">
+          <picture>
+            <source media="(min-width: 900px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-720.avif">
+            <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
+            <img class="dcard-still" alt="" width="720" height="1280" fetchpriority="high" decoding="sync">
+          </picture>
+          <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
+          <p class="dcard-chip mono"><i></i>Rec 001 · Hell Yeah Coffee</p>
+        </article>
+        <article class="dcard is-next" data-i="1" data-id="one-scoop">
+          <img class="dcard-still" alt="" width="720" height="1280" decoding="async">
+          <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
+          <p class="dcard-chip mono"><i></i>Rec 002 · One Scoop</p>
+        </article>
+        <article class="dcard is-deep" data-i="2" data-id="last-light">
+          <img class="dcard-still" alt="" width="720" height="1280" decoding="async">
+          <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
+          <p class="dcard-chip mono"><i></i>Rec 003 · Last Light</p>
+          <span class="chip dcard-spec">Spec</span>
+        </article>
+      </div>
+      <p class="film-count mono" aria-live="polite"><span id="deckNum">1 / 3</span></p>
     </div>
   </div>
 </section>
@@ -1024,7 +935,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="4929ca901b7b" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="0a08f72d1878" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1355,17 +1266,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=4929ca901b7b" defer></script>
-<script src="js/main.js?v=4929ca901b7b" defer></script>
+<script src="js/config.js?v=0a08f72d1878" defer></script>
+<script src="js/main.js?v=0a08f72d1878" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=4929ca901b7b";
+    packCss.href = "css/pack.css?v=0a08f72d1878";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=4929ca901b7b";
+    packJs.src = "js/pack.js?v=0a08f72d1878";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");

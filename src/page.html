@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" media="(max-width: 899px)">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster.avif" media="(min-width: 900px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-720.avif" media="(min-width: 900px)">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -81,57 +81,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-ambient" aria-hidden="true">
-    <canvas width="48" height="86"></canvas>
+  <div class="hero-blur" aria-hidden="true">
+    <img class="blur-layer" id="blurA" alt="" width="480" height="854">
+    <img class="blur-layer" id="blurB" alt="" width="480" height="854">
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
-  <!--
-    Three-card deck. Hell Yeah Coffee plays first. One Scoop, then Last Light.
-    Two cards sit face-down under the lead. A tap deals the next card to the front
-    and cycles 1 → 2 → 3 → 1. The back is CSS and SVG, not an image.
-    The lead poster is the LCP image (responsive AVIF/WebP, preloaded).
-    Its video starts after load, on idle, with preload=none. Under-card
-    videos are not requested until that card is dealt. Under 900px the
-    lead film is full-bleed behind the headline, and the 720 encodes play.
-    Reduced motion swaps with no flip and never requests
-    a video. Sound stays muted until that card's Sound control is used.
-    Hell Yeah Coffee is the v14.7 final cut, with the final voiceover, 34.0s.
-    Keep these filenames.
-      media/hell-yeah-coffee-1080x1920.mp4
-      media/hell-yeah-coffee-720x1280.mp4
-      media/hell-yeah-coffee-poster.jpg / .webp / .avif
-      media/hell-yeah-coffee-poster-480.avif|webp
-      media/hell-yeah-coffee-poster-720.avif|webp
-      media/hell-yeah-coffee-ambient.jpg   desktop blur only, not fetched on mobile
-    Regenerate posters and the ambient fill when the poster still changes:
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -c:v libwebp -quality 74 -compression_level 6 media/hell-yeah-coffee-poster.webp
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=720:-2 -c:v libwebp -quality 72 -compression_level 6 media/hell-yeah-coffee-poster-720.webp
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libwebp -quality 72 -compression_level 6 media/hell-yeah-coffee-poster-480.webp
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -cpu-used 8 -pix_fmt yuv420p media/hell-yeah-coffee-poster.avif
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=720:-2 -c:v libaom-av1 -still-picture 1 -crf 30 -b:v 0 -cpu-used 8 -pix_fmt yuv420p media/hell-yeah-coffee-poster-720.avif
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libaom-av1 -still-picture 1 -crf 36 -b:v 0 -cpu-used 4 -pix_fmt yuv420p media/hell-yeah-coffee-poster-480.avif
-      ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/hell-yeah-coffee-ambient.jpg
-  -->
-  <div class="hero-story" data-film="hell-yeah-coffee">
-    <div class="story-frame">
-      <picture>
-        <source media="(min-width: 900px)" type="image/avif" srcset="media/hell-yeah-coffee-poster.avif">
-        <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
-        <img class="story-poster" id="storyPoster" alt="" width="1080" height="1920" fetchpriority="high" decoding="sync">
-      </picture>
-      <video class="story-vid" id="storyA" muted playsinline preload="none" width="720" height="1280"></video>
-      <video class="story-vid" id="storyB" muted playsinline preload="none" width="720" height="1280"></video>
-      <span class="chip story-spec" id="storySpec" hidden>Spec</span>
-      <div class="story-bars" aria-hidden="true">
-        <span class="story-bar is-on"><i></i></span>
-        <span class="story-bar"><i></i></span>
-        <span class="story-bar"><i></i></span>
-      </div>
-      <p class="story-now mono" aria-live="polite"><span id="storyRec">Rec 001</span><span id="storyName">Hell Yeah Coffee</span></p>
-      <button class="story-zone story-prev" type="button" aria-label="Previous film"></button>
-      <button class="story-zone story-next" type="button" aria-label="Next film"></button>
-    </div>
-  </div>
   <div class="hero-in">
     <div class="hero-copy">
       <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · ecommerce</p>
@@ -146,14 +100,33 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <a class="btn ghost" href="#cards">See the prices</a>
       </div>
       <div class="hero-tools">
-        <p class="now-playing mono" aria-live="polite"><i aria-hidden="true"></i><span id="nowTitle">Hell Yeah Coffee</span></p>
         <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
       </div>
     </div>
-    <div id="heroDeck" hidden>
-      <article class="hcard" data-id="hell-yeah-coffee" data-no="001" data-title="Hell Yeah Coffee" data-now="Hell Yeah Coffee" data-spec="false" data-sound="true" data-poster="media/hell-yeah-coffee-poster.jpg" data-poster-jpg="media/hell-yeah-coffee-poster.jpg" data-src-desktop="media/hell-yeah-coffee-1080x1920.mp4" data-src-mobile="media/hell-yeah-coffee-720x1280.mp4" data-w="1080" data-h="1920" data-label="Hell Yeah Coffee. But Wait, There's More."></article>
-      <article class="hcard" data-id="one-scoop" data-no="002" data-title="One Scoop" data-now="One Scoop · Chocolate Fury" data-spec="false" data-sound="false" data-poster="media/one-scoop-poster.webp" data-poster-jpg="media/one-scoop-poster.jpg" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" data-w="1080" data-h="1918" data-label="One Scoop. Chocolate Fury."></article>
-      <article class="hcard" data-id="last-light" data-no="003" data-title="Last Light" data-now="Last Light · Hot Sauce" data-spec="true" data-sound="true" data-poster="media/last-light-poster.webp" data-poster-jpg="media/last-light-poster.jpg" data-src-desktop="media/last-light-1080x1920.mp4" data-src-mobile="media/last-light-720x1280.mp4" data-w="1080" data-h="1920" data-label="Last Light. A studio spec."></article>
+    <div class="film-deck" id="heroDeck" tabindex="0" aria-label="Hell Yeah Coffee. Film 1 of 3.">
+      <div class="film-stage">
+        <article class="dcard is-front" data-i="0" data-id="hell-yeah-coffee">
+          <picture>
+            <source media="(min-width: 900px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-720.avif">
+            <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
+            <img class="dcard-still" alt="" width="720" height="1280" fetchpriority="high" decoding="sync">
+          </picture>
+          <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
+          <p class="dcard-chip mono"><i></i>Rec 001 · Hell Yeah Coffee</p>
+        </article>
+        <article class="dcard is-next" data-i="1" data-id="one-scoop">
+          <img class="dcard-still" alt="" width="720" height="1280" decoding="async">
+          <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
+          <p class="dcard-chip mono"><i></i>Rec 002 · One Scoop</p>
+        </article>
+        <article class="dcard is-deep" data-i="2" data-id="last-light">
+          <img class="dcard-still" alt="" width="720" height="1280" decoding="async">
+          <video class="dcard-vid" muted playsinline preload="none" width="720" height="1280"></video>
+          <p class="dcard-chip mono"><i></i>Rec 003 · Last Light</p>
+          <span class="chip dcard-spec">Spec</span>
+        </article>
+      </div>
+      <p class="film-count mono" aria-live="polite"><span id="deckNum">1 / 3</span></p>
     </div>
   </div>
 </section>
