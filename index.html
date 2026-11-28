@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" imagesrcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" imagesizes="(max-width: 899px) min(64vw, 232px), 360px">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" media="(max-width: 899px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-720.avif" imagesrcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" imagesizes="360px" media="(min-width: 900px)">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -159,7 +160,6 @@ button { background: none; border: 0; cursor: pointer; }
   z-index: 30;
   pointer-events: none;
   opacity: 0.22;
-  background-image: url("media/grain.png");
   background-size: 180px 180px;
   mix-blend-mode: overlay;
 }
@@ -369,11 +369,16 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy deck" "copy cue";
   align-items: end;
-  gap: clamp(28px, 4vw, 72px);
+  column-gap: clamp(28px, 4vw, 72px);
+  row-gap: 0;
   width: min(1440px, 100%);
   margin-inline: auto;
 }
+.hero-copy { grid-area: copy; }
+.hero-deck { grid-area: deck; }
+.deal-cue { grid-area: cue; }
 .hero-deck {
   --fan-x: 28px;
   --fan-y: 20px;
@@ -520,6 +525,7 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 .hcard-win picture,
 .hcard-win > img { z-index: 1; }
 .hcard-win video { z-index: 0; background: transparent; }
+.hcard-win.is-live video { z-index: 2; }
 .hcard-win picture { display: block; }
 .hcard-poster { transition: opacity 0.45s var(--ease); }
 .hcard-poster.is-gone { opacity: 0; }
@@ -551,13 +557,14 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
 }
 .deal-cue #dealCount { color: var(--bone); }
 .deal-dots { display: inline-flex; gap: 5px; align-items: center; }
-.deal-dots i {
+.deal-dots button {
   width: 6px;
   height: 6px;
+  padding: 0;
   border-radius: 50%;
   background: rgba(242, 237, 228, 0.28);
 }
-.deal-dots i.is-on { background: var(--bone); }
+.deal-dots button.is-on { background: var(--bone); }
 @media (hover: hover) {
   .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:hover,
   .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:focus-within {
@@ -693,70 +700,179 @@ body.motion-off .hcard-inner { transition: none !important; }
 
 @media (max-width: 899px) {
   .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: calc(var(--nav-h) + 4px) 16px 8px;
-    overflow: visible;
-    background: var(--ink);
+    height: max(640px, 100svh);
+    min-height: max(640px, 100svh);
+    padding: 0;
+    overflow: hidden;
+    background: #000;
   }
   .hero-ambient, .hero-scrim { display: none; }
   .hero-in {
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     align-items: stretch;
-    position: relative;
+    height: 100%;
     width: 100%;
-    min-height: 0;
-    gap: 6px;
+    gap: 0;
   }
-  .hero-copy { display: contents; }
-  .hero-eyebrow { order: 1; margin-bottom: 2px; }
-  .hero h1 { order: 2; }
-  .lede { order: 3; }
-  .ctas { order: 4; }
+  .hero-in::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    left: 11px;
+    right: 23px;
+    bottom: 11px;
+    height: 68%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.92) 26%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0) 100%);
+  }
   .hero-deck {
-    --fan-x: 10px;
-    --fan-y: 6px;
-    --film-h: auto;
-    order: 5;
-    align-self: center;
-    width: auto;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    justify-self: stretch;
+    align-self: stretch;
     touch-action: pan-y;
   }
-  .hero-tools { order: 6; }
-  .hero-fan { max-width: 100%; margin: 0 14px 48px 0; }
+  .hero-fan {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .hcard.is-lead,
+  .hcard.is-under.is-next,
+  .hcard.is-under.is-deep { position: absolute; width: auto; height: auto; }
+  .hcard.is-lead {
+    z-index: 3;
+    top: calc(var(--nav-h) + 6px);
+    left: 6px;
+    right: 18px;
+    bottom: 6px;
+    transform: none;
+  }
+  .hcard.is-under.is-next {
+    z-index: 6;
+    top: calc(var(--nav-h) + 6px);
+    bottom: 6px;
+    left: auto;
+    right: 0;
+    width: calc(100% - 10px);
+    transform: translateX(calc(100% - 16px)) rotate(3deg);
+  }
+  .hcard.is-under.is-deep {
+    z-index: 1;
+    inset: 0;
+    transform: translateX(110%);
+    pointer-events: none;
+  }
+  .hcard.is-lead .hcard-inner,
+  .hcard.is-next .hcard-inner { position: absolute; inset: 0; height: auto; }
+  .hcard.is-under .hcard-inner { transform: none; }
+  .hcard.is-lead .hcard-face,
+  .hcard.is-next .hcard-face {
+    position: absolute;
+    inset: 0;
+    padding: 5px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .hcard.is-lead .hcard-sheet,
+  .hcard.is-under.is-next .hcard-sheet {
+    position: absolute;
+    inset: 5px;
+    display: block;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: none;
+  }
+  .hcard.is-lead .hcard-win,
+  .hcard.is-under.is-next .hcard-win {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .hcard.is-lead .hcard-top {
+    position: absolute;
+    z-index: 4;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    min-height: 0;
+    gap: 6px;
+    font-size: 9px;
+    color: var(--bone);
+  }
+  .hcard.is-lead .hcard-plaque,
+  .hcard.is-lead .hcard-name,
+  .hcard.is-lead .sound-btn {
+    background: rgba(0, 0, 0, 0.62);
+    padding: 4px 6px;
+  }
+  .hcard.is-lead .hcard-foot,
+  .hcard.is-under.is-next .hcard-foot,
+  .hcard.is-under.is-next .hcard-back,
+  .hcard.is-under.is-deep .hcard-sheet,
+  .hcard.is-under.is-deep .hcard-back { display: none; }
+  .hcard.is-lead .hcard-spec { top: 40px; }
+  .sound-btn { font-size: 9px; letter-spacing: 0.08em; min-width: 0; min-height: 24px; border-bottom: 0; }
+  .hero-copy {
+    position: relative;
+    z-index: 5;
+    order: 2;
+    align-items: stretch;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 28px calc(10px + env(safe-area-inset-bottom)) 18px;
+    box-sizing: border-box;
+  }
   .deal-cue {
     position: relative;
-    z-index: 6;
-    margin-top: 2px;
-    padding: 4px 0 2px;
-    background: var(--ink);
+    z-index: 5;
+    order: 1;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 28px 8px 18px;
+    box-sizing: border-box;
+    color: var(--bone);
   }
-  .hcard-face { padding: 5px; }
-  .hcard-sheet { gap: 4px; padding: 5px 5px 4px; }
-  .hcard-top, .hcard-foot { min-height: 16px; font-size: 9px; }
-  .hcard-win {
-    height: 32svh;
-    width: min(58vw, 220px);
-    max-height: 280px;
-    aspect-ratio: auto;
+  .deal-dots { gap: 2px; }
+  .deal-dots button { width: 22px; height: 22px; background: transparent; }
+  .deal-dots button::before {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: rgba(242, 237, 228, 0.4);
   }
-  .sound-btn { font-size: 9px; letter-spacing: 0.08em; min-width: 0; min-height: 24px; }
-  .deal-cue { margin-top: 0; justify-content: center; }
-  .hero-eyebrow { font-size: 10px; }
-  .hero h1 { font-size: clamp(30px, 8.6vw, 38px); }
+  .deal-dots button.is-on::before { background: var(--bone); }
+  .hero-eyebrow { margin-bottom: 6px; font-size: 10px; color: rgba(242, 237, 228, 0.82); }
+  .hero h1 { width: 100%; font-size: clamp(34px, 9.6vw, 44px); }
   .lede {
-    margin-top: 4px;
-    font-size: 13px;
-    line-height: 1.28;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.3;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .ctas { margin-top: 8px; gap: 8px; }
-  .hero-tools { margin-top: 0; gap: 2px 14px; }
+  .ctas { margin-top: 12px; gap: 8px; }
+  .hero-tools { margin-top: 4px; gap: 0 14px; }
   .now-playing, .hero .motion-btn { white-space: nowrap; min-height: 32px; font-size: 10px; }
   .hero .ctas { display: grid; width: 100%; grid-template-columns: 1fr; }
   .hero .ctas .btn { width: 100%; justify-content: space-between; min-height: 42px; padding: 8px 14px; letter-spacing: 0.08em; }
@@ -765,11 +881,10 @@ body.motion-off .hcard-inner { transition: none !important; }
   .hero-ambient::before { background-image: url("media/hell-yeah-coffee-ambient.jpg"); }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=88cbd01d27aa" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/pack.css?v=88cbd01d27aa" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=fe23640e5d48" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=88cbd01d27aa">
-<link rel="stylesheet" href="css/pack.css?v=88cbd01d27aa">
+<link rel="stylesheet" href="css/site.css?v=fe23640e5d48">
+<link rel="stylesheet" href="css/pack.css?v=fe23640e5d48">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -823,7 +938,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     The lead poster is the LCP image (responsive AVIF/WebP, preloaded).
     Its video starts after load, on idle, with preload=none. Under-card
     videos are not requested until that card is dealt. Under 900px the
-    720 encodes play. Reduced motion swaps with no flip and never requests
+    lead film is full-bleed behind the headline, and the 720 encodes play.
+    Reduced motion swaps with no flip and never requests
     a video. Sound stays muted until that card's Sound control is used.
     Hell Yeah Coffee is the v14.7 final cut, with the final voiceover, 34.0s.
     Keep these filenames.
@@ -887,11 +1003,13 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 </div>
                 <div class="hcard-win">
                   <picture>
-                    <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" sizes="(max-width: 899px) min(64vw, 232px), 360px">
-                    <source type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp 480w, media/hell-yeah-coffee-poster-720.webp 720w, media/hell-yeah-coffee-poster.webp 1080w" sizes="(max-width: 899px) min(64vw, 232px), 360px">
+                    <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif" sizes="100vw">
+                    <source media="(max-width: 899px)" type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp" sizes="100vw">
+                    <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" sizes="360px">
+                    <source type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp 480w, media/hell-yeah-coffee-poster-720.webp 720w, media/hell-yeah-coffee-poster.webp 1080w" sizes="360px">
                     <img class="hcard-poster" id="heroPoster" src="media/hell-yeah-coffee-poster.jpg" width="1080" height="1920" alt="" fetchpriority="high" decoding="sync">
                   </picture>
-                  <video id="heroVid" muted loop playsinline preload="none" width="1080" height="1920" aria-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."></video>
+                  <video id="heroVid" muted loop playsinline preload="none" fetchpriority="low" width="1080" height="1920" aria-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."></video>
                 </div>
                 <div class="hcard-foot mono" aria-hidden="true"><span>HY-001</span><span class="hcard-flip">001</span></div>
               </div>
@@ -1021,8 +1139,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal One Scoop, rec 002"></button>
         </article>
       </div>
-      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span id="dealHint">Swipe</span></p>
     </div>
+    <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots"><button type="button" class="is-on" data-i="0" aria-current="true" aria-label="Show Hell Yeah Coffee"></button><button type="button" data-i="1" aria-label="Show One Scoop"></button><button type="button" data-i="2" aria-label="Show Last Light"></button></span><span id="dealHint">Swipe</span></p>
   </div>
 </section>
 
@@ -1033,19 +1151,24 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div></div>
 </div>
 
-<section class="block" id="why" aria-labelledby="h-why">
+<section class="block why-open" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
     <p class="eyebrow mono reveal"><span class="idx">02</span></p>
     <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
-  <div class="turn" data-turn>
-    <div class="turn-sticky">
-      <p class="turn-phrase" aria-hidden="true">
-        <span class="tp-no disp">Hell no<span class="strike"></span></span>
-        <span class="tp-yes disp">Hell yeah.</span>
-      </p>
+</section>
+<section class="cross" id="cross" data-turn aria-labelledby="h-cross">
+  <h2 class="sr" id="h-cross">Hell no. Hell yeah.</h2>
+  <div class="cross-pin">
+    <div class="cross-stage">
+      <p class="cross-no disp" aria-hidden="true"><span>Hell</span><span>no</span><svg class="cross-mark cross-mark-stack" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="34" stroke-linecap="round" d="M-8 8 L 412 214"/><path pathLength="1" fill="none" stroke="#9a1408" stroke-width="14" stroke-linecap="round" d="M8 28 L 400 198"/></svg><svg class="cross-mark cross-mark-wide" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="26" stroke-linecap="round" d="M-24 96 L 424 108"/><path pathLength="1" fill="none" stroke="#9a1408" stroke-width="10" stroke-linecap="round" d="M-16 112 L 416 122"/></svg></p>
+      <p class="cross-yes disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+      <p class="cross-yes cross-yes-ghost disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+      <div class="cross-flash" aria-hidden="true"></div>
     </div>
   </div>
+</section>
+<section class="block compare" aria-label="Hell no versus hell yeah">
   <div class="versus wrap reveal">
     <div class="vs no">
       <h3 class="disp">Hell no</h3>
@@ -1205,7 +1328,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="88cbd01d27aa" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="fe23640e5d48" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1536,8 +1659,23 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=88cbd01d27aa" defer></script>
-<script src="js/pack.js?v=88cbd01d27aa" defer></script>
-<script src="js/main.js?v=88cbd01d27aa" defer></script>
+<script src="js/config.js?v=fe23640e5d48" defer></script>
+<script src="js/main.js?v=fe23640e5d48" defer></script>
+<script>
+window.addEventListener("load", function () {
+  window.setTimeout(function () {
+    var packCss = document.createElement("link");
+    packCss.rel = "stylesheet";
+    packCss.href = "css/pack.css?v=fe23640e5d48";
+    document.head.appendChild(packCss);
+    var packJs = document.createElement("script");
+    packJs.src = "js/pack.js?v=fe23640e5d48";
+    packJs.defer = true;
+    document.body.appendChild(packJs);
+    var grain = document.querySelector(".grain");
+    if (grain) grain.style.backgroundImage = "url(\"media/grain.png\")";
+  }, 600);
+});
+</script>
 </body>
 </html>

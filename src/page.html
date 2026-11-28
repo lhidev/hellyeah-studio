@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" imagesrcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" imagesizes="(max-width: 899px) min(64vw, 232px), 360px">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" media="(max-width: 899px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-720.avif" imagesrcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" imagesizes="360px" media="(min-width: 900px)">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -35,7 +36,6 @@
 {{CRITICAL}}
 </style>
 <link rel="stylesheet" href="css/site.css?v={{ASSET_V}}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}" media="print" onload="this.media='all'">
 <noscript>
 <link rel="stylesheet" href="css/site.css?v={{ASSET_V}}">
 <link rel="stylesheet" href="css/pack.css?v={{ASSET_V}}">
@@ -92,7 +92,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     The lead poster is the LCP image (responsive AVIF/WebP, preloaded).
     Its video starts after load, on idle, with preload=none. Under-card
     videos are not requested until that card is dealt. Under 900px the
-    720 encodes play. Reduced motion swaps with no flip and never requests
+    lead film is full-bleed behind the headline, and the 720 encodes play.
+    Reduced motion swaps with no flip and never requests
     a video. Sound stays muted until that card's Sound control is used.
     Hell Yeah Coffee is the v14.7 final cut, with the final voiceover, 34.0s.
     Keep these filenames.
@@ -156,11 +157,13 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
                 </div>
                 <div class="hcard-win">
                   <picture>
-                    <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" sizes="(max-width: 899px) min(64vw, 232px), 360px">
-                    <source type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp 480w, media/hell-yeah-coffee-poster-720.webp 720w, media/hell-yeah-coffee-poster.webp 1080w" sizes="(max-width: 899px) min(64vw, 232px), 360px">
+                    <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif" sizes="100vw">
+                    <source media="(max-width: 899px)" type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp" sizes="100vw">
+                    <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" sizes="360px">
+                    <source type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp 480w, media/hell-yeah-coffee-poster-720.webp 720w, media/hell-yeah-coffee-poster.webp 1080w" sizes="360px">
                     <img class="hcard-poster" id="heroPoster" src="media/hell-yeah-coffee-poster.jpg" width="1080" height="1920" alt="" fetchpriority="high" decoding="sync">
                   </picture>
-                  <video id="heroVid" muted loop playsinline preload="none" width="1080" height="1920" aria-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."></video>
+                  <video id="heroVid" muted loop playsinline preload="none" fetchpriority="low" width="1080" height="1920" aria-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."></video>
                 </div>
                 <div class="hcard-foot mono" aria-hidden="true"><span>HY-001</span><span class="hcard-flip">001</span></div>
               </div>
@@ -290,8 +293,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal One Scoop, rec 002"></button>
         </article>
       </div>
-      <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span id="dealHint">Swipe</span></p>
     </div>
+    <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots"><button type="button" class="is-on" data-i="0" aria-current="true" aria-label="Show Hell Yeah Coffee"></button><button type="button" data-i="1" aria-label="Show One Scoop"></button><button type="button" data-i="2" aria-label="Show Last Light"></button></span><span id="dealHint">Swipe</span></p>
   </div>
 </section>
 
@@ -302,19 +305,24 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div></div>
 </div>
 
-<section class="block" id="why" aria-labelledby="h-why">
+<section class="block why-open" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
     <p class="eyebrow mono reveal"><span class="idx">02</span></p>
     <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
-  <div class="turn" data-turn>
-    <div class="turn-sticky">
-      <p class="turn-phrase" aria-hidden="true">
-        <span class="tp-no disp">Hell no<span class="strike"></span></span>
-        <span class="tp-yes disp">Hell yeah.</span>
-      </p>
+</section>
+<section class="cross" id="cross" data-turn aria-labelledby="h-cross">
+  <h2 class="sr" id="h-cross">Hell no. Hell yeah.</h2>
+  <div class="cross-pin">
+    <div class="cross-stage">
+      <p class="cross-no disp" aria-hidden="true"><span>Hell</span><span>no</span><svg class="cross-mark cross-mark-stack" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="34" stroke-linecap="round" d="M-8 8 L 412 214"/><path pathLength="1" fill="none" stroke="#9a1408" stroke-width="14" stroke-linecap="round" d="M8 28 L 400 198"/></svg><svg class="cross-mark cross-mark-wide" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" fill="none" stroke="#ff3b1f" stroke-width="26" stroke-linecap="round" d="M-24 96 L 424 108"/><path pathLength="1" fill="none" stroke="#9a1408" stroke-width="10" stroke-linecap="round" d="M-16 112 L 416 122"/></svg></p>
+      <p class="cross-yes disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+      <p class="cross-yes cross-yes-ghost disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+      <div class="cross-flash" aria-hidden="true"></div>
     </div>
   </div>
+</section>
+<section class="block compare" aria-label="Hell no versus hell yeah">
   <div class="versus wrap reveal">
     <div class="vs no">
       <h3 class="disp">Hell no</h3>
@@ -797,7 +805,22 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 </dialog>
 
 <script src="js/config.js?v={{ASSET_V}}" defer></script>
-<script src="js/pack.js?v={{ASSET_V}}" defer></script>
 <script src="js/main.js?v={{ASSET_V}}" defer></script>
+<script>
+window.addEventListener("load", function () {
+  window.setTimeout(function () {
+    var packCss = document.createElement("link");
+    packCss.rel = "stylesheet";
+    packCss.href = "css/pack.css?v={{ASSET_V}}";
+    document.head.appendChild(packCss);
+    var packJs = document.createElement("script");
+    packJs.src = "js/pack.js?v={{ASSET_V}}";
+    packJs.defer = true;
+    document.body.appendChild(packJs);
+    var grain = document.querySelector(".grain");
+    if (grain) grain.style.backgroundImage = "url(\"media/grain.png\")";
+  }, 600);
+});
+</script>
 </body>
 </html>

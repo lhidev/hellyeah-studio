@@ -143,8 +143,11 @@
     if (dealCount && film) {
       const i = Math.max(0, CUTS.indexOf(film.id));
       dealCount.textContent = (i + 1) + "/3";
-      $$("#dealDots i").forEach(function (dot, n) {
-        dot.classList.toggle("is-on", n === i);
+      $$("#dealDots button").forEach(function (dot, n) {
+        const on = n === i;
+        dot.classList.toggle("is-on", on);
+        if (on) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
       });
     }
     if (deck && film) deck.setAttribute("data-lead", film.id);
@@ -166,6 +169,7 @@
       shot.classList.remove("is-gone");
       if (film.poster && shot.getAttribute("src") !== film.poster) shot.src = film.poster;
     }
+    $$(".hcard-win.is-live").forEach(function (win) { win.classList.remove("is-live"); });
     hero.removeAttribute("poster");
     hero.setAttribute("width", film.w);
     hero.setAttribute("height", film.h);
@@ -205,6 +209,7 @@
     }
     if (deck) deck.classList.remove("is-dealing");
     dealing = false;
+    armPoster(nextCard());
   }
 
   function deal(dir) {
@@ -224,6 +229,39 @@
     }
     dealing = true;
     deck.classList.add("is-dealing");
+    if (!heroWide.matches) {
+      const ease = { duration: 540, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" };
+      const peek = "translateX(calc(100% - 16px)) rotate(3deg)";
+      const offLeft = "translateX(-78%) rotate(-5deg)";
+      const fromLeft = "translateX(-105%) rotate(-4deg)";
+      const slide = incoming.animate([
+        { transform: dir === -1 ? fromLeft : peek, zIndex: 6 },
+        { transform: "translateX(0) rotate(0deg)", zIndex: 6 }
+      ], ease);
+      const bury = front.animate([
+        { transform: "translateX(0) rotate(0deg)", zIndex: 4 },
+        { transform: dir === -1 ? peek : offLeft, zIndex: 3 }
+      ], ease);
+      const open = incoming.querySelector(".hcard-inner").animate([
+        { transform: "rotateY(" + (dir === -1 ? "-18deg" : "16deg") + ")" },
+        { transform: "rotateY(0deg)" }
+      ], ease);
+      function doneMobile() {
+        slide.cancel();
+        bury.cancel();
+        open.cancel();
+        restack(incoming, front, shifting, dir);
+        if (deck) deck.classList.add("is-dealing");
+        applyLead(readFilm(incoming));
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (deck) deck.classList.remove("is-dealing");
+          });
+        });
+      }
+      Promise.all([slide.finished, bury.finished, open.finished]).then(doneMobile, doneMobile);
+      return;
+    }
     const tucked = fanAt(1) + " rotate(5.5deg)";
     const buried = fanAt(2) + " rotate(10deg)";
     const sign = dir === -1 ? -1 : 1;
@@ -326,7 +364,10 @@
   function bootHero() {
     const start = function () {
       requestAnimationFrame(function () {
-        requestAnimationFrame(attachHero);
+        requestAnimationFrame(function () {
+          attachHero();
+          armPoster(nextCard());
+        });
       });
     };
     if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
@@ -343,18 +384,24 @@
     if (turn && !reduce) {
       const rect = turn.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      const start = vh * 0.92;
-      const end = vh * 0.46;
-      const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-      turn.style.setProperty("--strike", String(Math.min(1, p / 0.42)));
-      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.34) / 0.36))));
-      if (!turn.dataset.hit && p > 0.12) {
+      const travel = Math.max(1, rect.height - vh);
+      const p = Math.min(1, Math.max(0, -rect.top / travel));
+      const strike = Math.min(1, Math.max(0, (p - 0.06) / 0.22));
+      const yes = Math.min(1, Math.max(0, (p - 0.30) / 0.12));
+      turn.style.setProperty("--strike", strike.toFixed(3));
+      turn.style.setProperty("--yes", yes.toFixed(3));
+      if (strike > 0.82 && !turn.dataset.hit) {
         turn.dataset.hit = "1";
-        turn.classList.add("is-hit");
+        turn.classList.add("is-shake", "is-flash");
       }
-      if (!turn.dataset.slam && p > 0.42) {
+      if (yes > 0.2 && !turn.dataset.slam) {
         turn.dataset.slam = "1";
-        turn.classList.add("is-slam");
+        turn.classList.add("is-glitch");
+      }
+      if (strike < 0.12) {
+        turn.dataset.hit = "";
+        turn.dataset.slam = "";
+        turn.classList.remove("is-shake", "is-flash", "is-glitch");
       }
     }
     syncHero();
@@ -378,8 +425,8 @@
         hero.pause();
         return;
       }
-      const shot = leadPoster();
-      if (shot) shot.classList.add("is-gone");
+      const win = hero.closest(".hcard-win");
+      if (win) win.classList.add("is-live");
     });
   }
   let swipeLock = false;
@@ -393,14 +440,15 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); deal(-1); }
     });
   });
-  if (deck) {
+  const swipeRoot = document.querySelector(".hero") || deck;
+  if (swipeRoot) {
     let gesture = null;
-    deck.addEventListener("pointerdown", function (e) {
+    swipeRoot.addEventListener("pointerdown", function (e) {
       if (e.button && e.button !== 0) return;
-      if (e.target.closest(".sound-btn")) return;
+      if (e.target.closest("a, button, input, textarea, summary")) return;
       gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: "" };
     });
-    deck.addEventListener("pointermove", function (e) {
+    swipeRoot.addEventListener("pointermove", function (e) {
       if (!gesture || e.pointerId !== gesture.id) return;
       const dx = e.clientX - gesture.x;
       const dy = e.clientY - gesture.y;
@@ -408,7 +456,7 @@
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
         gesture.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
         if (gesture.axis === "y") { gesture = null; return; }
-        if (deck.setPointerCapture) deck.setPointerCapture(e.pointerId);
+        if (swipeRoot.setPointerCapture) swipeRoot.setPointerCapture(e.pointerId);
       }
       if (gesture && gesture.axis === "x") e.preventDefault();
     }, { passive: false });
@@ -422,9 +470,21 @@
         deal(dx < 0 ? 1 : -1);
       }
     }
-    deck.addEventListener("pointerup", endSwipe);
-    deck.addEventListener("pointercancel", function (e) {
+    swipeRoot.addEventListener("pointerup", endSwipe);
+    swipeRoot.addEventListener("pointercancel", function (e) {
       if (gesture && e.pointerId === gesture.id) gesture = null;
+    });
+  }
+  const dealDots = $("#dealDots");
+  if (dealDots) {
+    dealDots.addEventListener("click", function (e) {
+      const btn = e.target.closest("button");
+      if (!btn || dealing) return;
+      const target = Number(btn.getAttribute("data-i"));
+      const current = Math.max(0, CUTS.indexOf((lead && lead.id) || ""));
+      if (target === current || Number.isNaN(target)) return;
+      const delta = (target - current + CUTS.length) % CUTS.length;
+      deal(delta === CUTS.length - 1 ? -1 : 1);
     });
   }
   if (deck && hero) {
