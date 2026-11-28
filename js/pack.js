@@ -413,7 +413,6 @@
       section.classList.add("is-reveal");
       card.classList.add("is-showpiece");
       if (call) call.hidden = false;
-      status("Holo pull. The Takeover.");
       tone(523, 0.42, "sine", 0.05);
       tone(784, 0.5, "sine", 0.045);
       tone(1046, 0.36, "triangle", 0.03);

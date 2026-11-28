@@ -4,7 +4,7 @@ Marketing site for [hellyeah.studio](https://hellyeah.studio). One static page, 
 
 Do not attach a domain, an analytics tag, or a payment account from this repo. Those get connected later, on purpose.
 
-Hell Yeah Studio makes premium AI product video for DTC brands (beverage, fragrance and candles, streetwear, supplements, spirits), for organic social and for Meta and TikTok ads. Every frame is made in Higgsfield.
+Hell Yeah Studio makes done-for-you AI campaigns for DTC product brands. Free brand read. The Campaign is $500 founding / $1,000. Always On is $1,000/mo founding / $2,000, 3-month minimum. The Takeover is $3,500, ask for it. The first five brands lock the founding price for three months.
 
 ## Preview
 
@@ -58,21 +58,22 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 | Portfolio tile | that tile’s `<video>` or `<img>` | the temp file on that line |
 | Before / after | `#ba` in `src/page.html` | the flat still and `media/after-temp.jpg` |
 | OG image | replace the file `og-image.png` | 1200×630 |
-| Test-shot form | `js/config.js` → `formEndpoint` | a POST URL. Fields: `name`, `email`, `brand`, `product_url` |
-| The Drop, $750 | `js/config.js` → `stripe.drop` | Stripe Payment Link |
-| The Pack, $1,750 | `js/config.js` → `stripe.pack` | Stripe Payment Link |
-| The Takeover, $3,500 | `js/config.js` → `stripe.takeover` | Stripe Payment Link |
+| Brand-read form | `js/config.js` → `formEndpoint` | a POST URL. Fields: `name`, `email`, `brand`, `product_url` |
+| The Campaign, $500 founding / $1,000 | `src/prices.json` → `campaign` | Checkout stays unwired. `stripe.drop` is the unused key name |
+| Always On, $1,000/mo founding / $2,000, 3-mo min | `src/prices.json` → `always` | Checkout stays unwired. `stripe.pack` is the unused key name |
+| The Takeover, $3,500, ask for it | `src/prices.json` → `takeover` | Checkout stays unwired. `stripe.takeover` is the unused key name |
+| Founding five | first five brands | 3-month lock, for a case study, a testimonial, and read access |
 
 Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. The form endpoint is any POST url. It is not a MailerLite form.
 
-Hero films are vertical only (no 16:9 master). The deck is Hell Yeah Coffee, then One Scoop, then Last Light. Coffee is face-up and is the only hero video requested on load: a small AVIF/WebP poster is the LCP image, and the video starts after load, on idle, inside the 9:16 gate. Under 900px the 720 file plays. Do not stretch it. One Scoop and Last Light start face-down. Their posters and videos are fetched only when that card is dealt, then paused offscreen. Coffee and Last Light stay muted until the sound control on that card is used. Reduced motion swaps with no flip and loads no video. The Coffee cut is the v14.7 final, with the final voiceover. Keep the filenames. The tiny blurred desktop fill is `media/hell-yeah-coffee-ambient.jpg`; regenerate it with the ffmpeg lines in the hero comment if the poster changes. Founder photo, city, and bio are marked placeholders.
+Hero films are vertical only (no 16:9 master). The deck is Hell Yeah Coffee, then One Scoop, then Last Light. Coffee is face-up and is the only hero video requested on load: a small AVIF/WebP poster is the LCP image, and the video starts after load, on idle, inside the 9:16 gate. Under 900px the 720 file plays. Do not stretch it. One Scoop and Last Light start face-down. Their posters and videos are fetched only when that card is dealt, then paused offscreen. Coffee and Last Light stay muted until the sound control on that card is used. Reduced motion swaps with no flip and loads no video. The Coffee cut is the v14.7 final, with the final voiceover. Keep the filenames. The tiny blurred desktop fill is `media/hell-yeah-coffee-ambient.jpg`; regenerate it with the ffmpeg lines in the hero comment if the poster changes.
 
 ## Brand
 
 - Ink `#0B0B0B`, bone `#F2EDE4`, red `#FF3B1F`.
 - Gold `#C8A96A` is only on the holo card (The Takeover).
 - Wordmark: **HELL YE▲H**. The A is the notched delta from round 3, V2.
-- Favicon is the I2 solid mark. Card backs use the I2b outline. The test-shot seal is the I4a stamp. Tiny corners use I4 small.
+- Favicon is the I2 solid mark. Card backs use the I2b outline. The brand-read seal is the I4a stamp. Tiny corners use I4 small.
 - Voice: film-studio restraint, rock-band attitude. Meta-ad-safe. No f-bombs in the title, description, or headline.
 
 ## Still placeholder
