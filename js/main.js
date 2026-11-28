@@ -8,317 +8,276 @@
   const nav = $("#nav");
   const progress = $("#progress");
   const turn = $("[data-turn]");
-  const hero = $("#heroVid");
-  const deck = $("#heroDeck");
-  const nowTitle = $("#nowTitle");
-  const dealCount = $("#dealCount");
   const heroWide = window.matchMedia("(min-width: 900px)");
-  const CUTS = ["hell-yeah-coffee", "one-scoop", "last-light"];
   let ticking = false;
-  let heroSrc = "";
-  let heroToken = 0;
-  let ambientStarted = false;
-  let soundOn = false;
-  let dealing = false;
   let syncReels = function () {};
-
-  function readFilm(el) {
-    if (!el) return null;
-    return {
-      id: el.getAttribute("data-id"),
-      no: el.getAttribute("data-no"),
-      title: el.getAttribute("data-title"),
-      now: el.getAttribute("data-now"),
-      spec: el.getAttribute("data-spec") === "true",
-      sound: el.getAttribute("data-sound") === "true",
-      poster: el.getAttribute("data-poster"),
-      posterJpg: el.getAttribute("data-poster-jpg") || el.getAttribute("data-poster"),
-      desktop: el.getAttribute("data-src-desktop"),
-      mobile: el.getAttribute("data-src-mobile"),
-      w: el.getAttribute("data-w") || "1080",
-      h: el.getAttribute("data-h") || "1920",
-      label: el.getAttribute("data-label") || "",
-      dealLabel: el.getAttribute("data-deal-label") || ""
-    };
-  }
-
-  function leadCard() {
-    return deck ? deck.querySelector(".hcard.is-lead") : null;
-  }
-  function nextCard() {
-    return deck ? deck.querySelector(".hcard.is-next") : null;
-  }
-  function deepCard() {
-    return deck ? deck.querySelector(".hcard.is-deep") : null;
-  }
-  function leadSoundBtn() {
-    const card = leadCard();
-    return card ? card.querySelector(".sound-btn") : null;
-  }
-  function leadPoster() {
-    const card = leadCard();
-    return card ? card.querySelector(".hcard-poster") : null;
-  }
-
-  let lead = readFilm(leadCard());
-
-  function heroInView() {
-    if (!hero) return false;
-    const r = hero.getBoundingClientRect();
-    return r.bottom > 80 && r.top < window.innerHeight * 0.85;
-  }
+  let deckPause = function () {};
+  let deckResume = function () {};
 
   function motionOff() {
     return document.body.classList.contains("motion-off");
   }
 
-  function syncHero() {
-    if (!hero || !hero.getAttribute("src")) return;
-    if (motionOff() || !heroInView()) {
-      hero.pause();
-      return;
+  function bootDeck() {
+    const deck = $("#heroDeck");
+    const cards = $$(".dcard");
+    const blurA = $("#blurA");
+    const blurB = $("#blurB");
+    const num = $("#deckNum");
+    if (!deck || cards.length < 3 || !blurA || !blurB) return;
+    const FILMS = [
+      { still: "media/hell-yeah-coffee-poster-480.avif", blur: "media/hell-yeah-coffee-poster-480.avif", desktop: "media/hell-yeah-coffee-1080x1920.mp4", mobile: "media/hell-yeah-coffee-720x1280.mp4", title: "Hell Yeah Coffee" },
+      { still: "media/one-scoop-poster.webp", blur: "media/one-scoop-poster.webp", desktop: "media/one-scoop-1080x1920.mp4", mobile: "media/one-scoop-720x1280.mp4", title: "One Scoop" },
+      { still: "media/last-light-poster.avif", blur: "media/last-light-poster.avif", desktop: "media/last-light-1080x1920.mp4", mobile: "media/last-light-720x1280.mp4", title: "Last Light" }
+    ];
+    let index = 0;
+    let busy = false;
+    let touched = false;
+    let seen = true;
+    let stamp = 0;
+    let carried = 0;
+    let raf = 0;
+    let blurFront = blurA;
+    let dragged = false;
+    const blurLive = $("#blurLive");
+    const blurCtx = blurLive ? blurLive.getContext("2d", { alpha: false }) : null;
+    let blurTimer = 0;
+    function paintBlur() {
+      const video = cards[index] && cards[index].querySelector("video");
+      if (!blurCtx || !video || video.readyState < 2 || video.paused) return;
+      try {
+        blurCtx.drawImage(video, 0, 0, 180, 320);
+        blurLive.classList.add("is-on");
+      } catch (err) {}
     }
-    const attempt = hero.play();
-    if (attempt && attempt.catch) {
-      attempt.catch(function () {
-        if (hero.muted) return;
-        hero.muted = true;
-        soundOn = false;
-        paintSound();
-        hero.play().catch(function () {});
+    function startBlur() {
+      if (blurTimer || reduce || !blurCtx) return;
+      blurTimer = window.setInterval(paintBlur, 160);
+    }
+    function stopBlur() {
+      if (blurTimer) window.clearInterval(blurTimer);
+      blurTimer = 0;
+      if (blurLive) blurLive.classList.remove("is-on");
+    }
+    const CAP = 7000;
+
+    function relOf(n) { return (n - index + cards.length) % cards.length; }
+    function role(rel) { return rel === 0 ? "is-front" : rel === 1 ? "is-next" : "is-deep"; }
+    function place(skip) {
+      cards.forEach(function (card, n) {
+        if (card === skip) return;
+        card.classList.remove("is-front", "is-next", "is-deep", "is-out");
+        card.classList.add(role(relOf(n)));
+      });
+      if (num) num.textContent = (index + 1) + " / 3";
+      deck.setAttribute("aria-label", FILMS[index].title + ". Film " + (index + 1) + " of 3.");
+    }
+    function showBlur(i) {
+      const src = FILMS[i].blur;
+      const back = blurFront === blurA ? blurB : blurA;
+      if (reduce) {
+        blurA.src = src;
+        blurA.classList.add("is-on");
+        blurB.classList.remove("is-on");
+        blurFront = blurA;
+        return;
+      }
+      if (back.getAttribute("src") !== src) back.src = src;
+      back.classList.add("is-on");
+      blurFront.classList.remove("is-on");
+      blurFront = back;
+    }
+    function release(video) {
+      video.pause();
+      video.classList.remove("is-on");
+      if (!video.getAttribute("src")) return;
+      video.removeAttribute("src");
+      video.dataset.cut = "";
+      video.load();
+    }
+    function syncMedia(keep) {
+      cards.forEach(function (card, n) {
+        const rel = relOf(n);
+        const video = card.querySelector("video");
+        const still = card.querySelector(".dcard-still");
+        const film = FILMS[n];
+        if (still && !still.closest("picture") && !still.getAttribute("src")) still.src = film.still;
+        if (!video) return;
+        if (reduce || motionOff() || (rel === 2 && card !== keep)) {
+          release(video);
+          return;
+        }
+        const src = heroWide.matches ? film.desktop : film.mobile;
+        video.preload = rel === 0 ? "auto" : "metadata";
+        if (video.dataset.cut !== src) {
+          video.dataset.cut = src;
+          video.src = src;
+        }
+        if (rel === 0 && seen && document.visibilityState !== "hidden") {
+          const attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(function () {});
+          video.classList.add("is-on");
+        } else if (card !== keep) {
+          video.pause();
+          video.classList.remove("is-on");
+        }
       });
     }
-  }
-
-  function heroFile() {
-    const film = lead || readFilm(leadCard());
-    if (!film) return "";
-    return heroWide.matches ? film.desktop : film.mobile;
-  }
-
-  function paintSound() {
-    $$(".sound-btn").forEach(function (btn) { btn.hidden = true; });
-    const soundBtn = leadSoundBtn();
-    if (!soundBtn) return;
-    const show = !!(lead && lead.sound && !motionOff());
-    soundBtn.hidden = !show;
-    const on = soundOn && show;
-    const title = (lead && lead.title) || "this film";
-    soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    soundBtn.setAttribute("aria-label", on ? "Mute " + title : "Turn " + title + " sound on");
-    const label = soundBtn.querySelector("span");
-    if (label) label.textContent = on ? "Mute" : "Sound";
-  }
-
-  function paintDealButtons() {
-    if (!deck) return;
-    const next = nextCard();
-    const label = next ? next.getAttribute("data-deal-label") : "Deal the next card";
-    $$(".hcard-deal", deck).forEach(function (btn) {
-      const card = btn.closest(".hcard");
-      const exposed = card && card.classList.contains("is-next");
-      if (exposed) {
-        btn.tabIndex = 0;
-        btn.removeAttribute("aria-hidden");
-        btn.setAttribute("aria-label", label);
-      } else {
-        btn.tabIndex = -1;
-        btn.setAttribute("aria-hidden", "true");
+    function stopClock() {
+      if (stamp) {
+        carried += performance.now() - stamp;
+        stamp = 0;
       }
-    });
-  }
-
-  function armPoster(card) {
-    const img = card && card.querySelector(".hcard-poster");
-    const film = readFilm(card);
-    if (!img || !film || !film.poster || img.getAttribute("src")) return;
-    img.src = film.poster;
-    img.addEventListener("error", function () {
-      if (!film.posterJpg || img.getAttribute("src") === film.posterJpg) return;
-      img.src = film.posterJpg;
-    });
-  }
-
-  function paintCue(film) {
-    if (dealCount && film) {
-      const i = Math.max(0, CUTS.indexOf(film.id));
-      dealCount.textContent = (i + 1) + "/3";
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
     }
-    if (deck && film) deck.setAttribute("data-lead", film.id);
-    paintDealButtons();
-  }
-
-  function applyLead(film) {
-    if (!film || !hero) return;
-    lead = film;
-    heroToken += 1;
-    hero.pause();
-    hero.muted = true;
-    soundOn = false;
-    const card = leadCard();
-    const shot = card ? card.querySelector(".hcard-poster") : null;
-    const win = card ? card.querySelector(".hcard-win") : null;
-    if (win && hero.parentNode !== win) win.appendChild(hero);
-    if (shot) {
-      shot.classList.remove("is-gone");
-      if (film.poster && shot.getAttribute("src") !== film.poster) shot.src = film.poster;
-    }
-    hero.removeAttribute("poster");
-    hero.setAttribute("width", film.w);
-    hero.setAttribute("height", film.h);
-    hero.setAttribute("data-src-desktop", film.desktop || "");
-    hero.setAttribute("data-src-mobile", film.mobile || "");
-    hero.setAttribute("aria-label", film.label);
-    if (nowTitle && film.now) nowTitle.textContent = film.now;
-    paintSound();
-    paintCue(film);
-    heroSrc = "";
-    if (hero.getAttribute("src")) {
-      hero.removeAttribute("src");
-      hero.load();
-    }
-    if (motionOff()) return;
-    attachHero();
-  }
-
-  function fanAt(mult) {
-    const cs = deck ? getComputedStyle(deck) : null;
-    const x = cs ? parseFloat(cs.getPropertyValue("--fan-x")) || 28 : 28;
-    const y = cs ? parseFloat(cs.getPropertyValue("--fan-y")) || 20 : 20;
-    return "translate(" + (x * mult) + "px, " + (y * mult) + "px)";
-  }
-
-  function restack(next, front, deep) {
-    next.classList.add("is-lead");
-    next.classList.remove("is-under", "is-next", "is-deep");
-    front.classList.remove("is-lead", "is-next");
-    front.classList.add("is-under", "is-deep");
-    deep.classList.remove("is-deep", "is-lead");
-    deep.classList.add("is-under", "is-next");
-    if (deck) deck.classList.remove("is-dealing");
-    dealing = false;
-  }
-
-  function finishSwap(next, front, deep) {
-    restack(next, front, deep);
-    applyLead(readFilm(next));
-  }
-
-  function deal() {
-    if (dealing || !deck) return;
-    const next = nextCard();
-    const front = leadCard();
-    const deep = deepCard();
-    if (!next || !front || !deep) return;
-    armPoster(next);
-    if (reduce || motionOff()) {
-      finishSwap(next, front, deep);
-      return;
-    }
-    dealing = true;
-    deck.classList.add("is-dealing");
-    const tucked = fanAt(1) + " rotate(5.5deg)";
-    const buried = fanAt(2) + " rotate(10deg)";
-    const slide = next.animate([
-      { transform: tucked, zIndex: 2 },
-      { transform: "translate(52px, -16px) rotate(-8deg)", zIndex: 5, offset: 0.42 },
-      { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 4 }
-    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    const bury = front.animate([
-      { transform: "translate(0px, 0px) rotate(0deg)", zIndex: 3 },
-      { transform: "translate(-18px, 6px) rotate(-3deg)", zIndex: 1, offset: 0.46 },
-      { transform: buried, zIndex: 1 }
-    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    const rise = deep.animate([
-      { transform: buried, zIndex: 1 },
-      { transform: fanAt(1.4) + " rotate(8deg)", zIndex: 2, offset: 0.5 },
-      { transform: tucked, zIndex: 2 }
-    ], { duration: 880, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    const open = next.querySelector(".hcard-inner").animate([
-      { transform: "rotateY(180deg)", offset: 0 },
-      { transform: "rotateY(180deg)", offset: 0.32 },
-      { transform: "rotateY(108deg)", offset: 0.56 },
-      { transform: "rotateY(0deg)", offset: 1 }
-    ], { duration: 1100, easing: "linear", fill: "forwards" });
-    const shut = front.querySelector(".hcard-inner").animate([
-      { transform: "rotateY(0deg)", offset: 0 },
-      { transform: "rotateY(0deg)", offset: 0.36 },
-      { transform: "rotateY(78deg)", offset: 0.6 },
-      { transform: "rotateY(180deg)", offset: 1 }
-    ], { duration: 1100, easing: "linear", fill: "forwards" });
-    function done() {
-      restack(next, front, deep);
-      slide.cancel();
-      bury.cancel();
-      rise.cancel();
-      open.cancel();
-      shut.cancel();
-      applyLead(readFilm(next));
-    }
-    Promise.all([slide.finished, bury.finished, rise.finished, open.finished, shut.finished]).then(done, done);
-  }
-
-  function startAmbient() {
-    if (ambientStarted || !hero || !heroWide.matches) return;
-    const canvas = $(".hero-ambient canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
-    if (!ctx) return;
-    ambientStarted = true;
     function tick() {
-      if (!motionOff() && heroWide.matches && hero.readyState >= 2 && !hero.paused) {
-        try {
-          ctx.drawImage(hero, 0, 0, canvas.width, canvas.height);
-          canvas.classList.add("is-on");
-        } catch (err) {}
+      if (carried + (stamp ? performance.now() - stamp : 0) >= CAP) {
+        go(1, true);
+        return;
       }
-      window.setTimeout(tick, 140);
+      raf = requestAnimationFrame(tick);
     }
-    tick();
-  }
+    function startClock() {
+      stopClock();
+      carried = 0;
+      if (touched || reduce || motionOff() || !seen || document.visibilityState === "hidden") return;
+      stamp = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function go(dir, auto) {
+      if (busy) return;
+      stopClock();
+      if (!auto) touched = true;
+      const step = dir < 0 ? -1 : 1;
+      const front = cards[index];
+      if (reduce || motionOff()) {
+        index = (index + step + cards.length) % cards.length;
+        place();
+        showBlur(index);
+        syncMedia();
+        return;
+      }
+      busy = true;
+      stopBlur();
+      const sign = step;
+      front.classList.add("is-out");
+      front.style.transition = "transform 420ms cubic-bezier(0.2, 0.7, 0.25, 1), opacity 380ms linear";
+      front.style.zIndex = "6";
+      front.style.transform = "translate3d(" + (sign * 120) + "%, -6%, 0) rotate(" + (sign * 16) + "deg)";
+      front.style.opacity = "0";
+      index = (index + step + cards.length) % cards.length;
+      place(front);
+      showBlur(index);
+      syncMedia(front);
+      window.setTimeout(function () {
+        const rel = relOf(cards.indexOf(front));
+        front.style.transition = "none";
+        front.style.transform = "";
+        front.style.opacity = "";
+        front.style.zIndex = "";
+        front.classList.remove("is-front", "is-next", "is-deep", "is-out");
+        front.classList.add(role(rel));
+        requestAnimationFrame(function () { front.style.transition = ""; });
+        busy = false;
+        syncMedia();
+        if (!motionOff() && !reduce && seen) startBlur();
+        if (!touched) startClock();
+      }, 430);
+    }
+    function pause() {
+      stopClock();
+      stopBlur();
+      cards.forEach(function (card) {
+        const video = card.querySelector("video");
+        if (video) video.pause();
+      });
+    }
+    function resume() {
+      if (!seen || document.visibilityState === "hidden" || motionOff()) return;
+      syncMedia();
+      if (!reduce) startBlur();
+      if (!touched && !reduce) startClock();
+    }
+    deckPause = pause;
+    deckResume = resume;
+    place();
 
-  function attachHero() {
-    if (!hero || motionOff()) return;
-    const src = heroFile();
-    if (!src) return;
-    if (heroSrc === src && hero.getAttribute("src")) {
-      syncHero();
-      startAmbient();
+    const heroEl = document.querySelector(".hero");
+    if (heroEl && "IntersectionObserver" in window) {
+      const watch = new IntersectionObserver(function (entries) {
+        seen = entries.some(function (entry) { return entry.isIntersecting; });
+        if (seen) resume();
+        else pause();
+      }, { threshold: 0.15 });
+      watch.observe(heroEl);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") pause();
+      else resume();
+    });
+    let flick = null;
+    deck.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      flick = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: "" };
+      dragged = false;
+    });
+    deck.addEventListener("pointermove", function (e) {
+      if (!flick || e.pointerId !== flick.id) return;
+      const dx = e.clientX - flick.x;
+      const dy = e.clientY - flick.y;
+      if (!flick.axis) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        flick.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (flick.axis === "y") { dragged = true; flick = null; return; }
+      }
+      if (flick && flick.axis === "x") e.preventDefault();
+    }, { passive: false });
+    deck.addEventListener("pointerup", function (e) {
+      if (!flick || e.pointerId !== flick.id) { flick = null; return; }
+      const dx = e.clientX - flick.x;
+      const axis = flick.axis;
+      flick = null;
+      if (axis === "x" && Math.abs(dx) > 36) {
+        dragged = true;
+        go(dx < 0 ? 1 : -1, false);
+      }
+    });
+    deck.addEventListener("pointercancel", function () { flick = null; });
+    deck.addEventListener("click", function () {
+      if (dragged) { dragged = false; return; }
+      go(1, false);
+    });
+    deck.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1, false); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1, false); }
+    });
+    heroWide.addEventListener("change", function () {
+      cards.forEach(function (card) {
+        const video = card.querySelector("video");
+        if (!video) return;
+        video.pause();
+        video.removeAttribute("src");
+        video.dataset.cut = "";
+        video.classList.remove("is-on");
+      });
+      if (!motionOff() && !reduce) syncMedia();
+    });
+
+    if (reduce) {
+      showBlur(0);
       return;
     }
-    heroSrc = src;
-    const token = heroToken;
-    const shot = leadPoster();
-    if (shot) shot.classList.remove("is-gone");
-    hero.src = src;
-    function ready() {
-      hero.removeEventListener("canplay", ready);
-      if (token !== heroToken) return;
-      syncHero();
-      startAmbient();
-    }
-    hero.addEventListener("canplay", ready);
-    window.setTimeout(function () {
-      if (token !== heroToken) return;
-      syncHero();
-    }, 400);
-  }
-
-  if (hero && "IntersectionObserver" in window) {
-    const heroWatch = new IntersectionObserver(function () { syncHero(); }, { threshold: [0, 0.2, 0.5] });
-    const heroSection = document.querySelector(".hero");
-    if (heroSection) heroWatch.observe(heroSection);
-  }
-
-  function bootHero() {
     const start = function () {
-      requestAnimationFrame(function () {
-        requestAnimationFrame(attachHero);
-      });
+      showBlur(0);
+      syncMedia();
+      startBlur();
+      startClock();
     };
     if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
     else window.setTimeout(start, 1);
   }
+  function bootHero() { bootDeck(); }
 
   function onScroll() {
     const y = window.scrollY || document.documentElement.scrollTop;
@@ -329,12 +288,28 @@
     }
     if (turn && !reduce) {
       const rect = turn.getBoundingClientRect();
-      const span = turn.offsetHeight - window.innerHeight;
-      const p = span <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / span));
-      turn.style.setProperty("--strike", String(Math.min(1, p / 0.42)));
-      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.28) / 0.42))));
+      const pin = turn.querySelector(".cross-pin");
+      const vh = (pin && pin.offsetHeight) || window.innerHeight || 1;
+      const travel = Math.max(1, rect.height - vh);
+      const p = Math.min(1, Math.max(0, -rect.top / travel));
+      const strike = Math.min(1, Math.max(0, (p - 0.04) / 0.2));
+      const yes = Math.min(1, Math.max(0, (p - 0.26) / 0.12));
+      turn.style.setProperty("--strike", strike.toFixed(3));
+      turn.style.setProperty("--yes", yes.toFixed(3));
+      if (strike > 0.82 && !turn.dataset.hit) {
+        turn.dataset.hit = "1";
+        turn.classList.add("is-shake", "is-flash");
+      }
+      if (yes > 0.2 && !turn.dataset.slam) {
+        turn.dataset.slam = "1";
+        turn.classList.add("is-glitch");
+      }
+      if (strike < 0.12) {
+        turn.dataset.hit = "";
+        turn.dataset.slam = "";
+        turn.classList.remove("is-shake", "is-flash", "is-glitch");
+      }
     }
-    syncHero();
     syncReels();
   }
 
@@ -348,37 +323,6 @@
   }, { passive: true });
   onScroll();
 
-  if (hero) {
-    hero.muted = true;
-    hero.addEventListener("playing", function () {
-      if (motionOff()) {
-        hero.pause();
-        return;
-      }
-      const shot = leadPoster();
-      if (shot) shot.classList.add("is-gone");
-    });
-  }
-  $$(".hcard-deal").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      deal();
-    });
-  });
-  if (deck && hero) {
-    deck.addEventListener("click", function (e) {
-      const btn = e.target.closest(".sound-btn");
-      if (!btn) return;
-      e.stopPropagation();
-      if (!lead || !lead.sound || motionOff()) return;
-      soundOn = !soundOn;
-      hero.muted = !soundOn;
-      paintSound();
-      if (soundOn) hero.play().catch(function () {});
-    });
-  }
-  paintSound();
-  paintDealButtons();
-
   const motionBtn = $("#motionToggle");
   function setMotion(off) {
     document.body.classList.toggle("motion-off", off);
@@ -386,16 +330,9 @@
       motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
       motionBtn.textContent = off ? "Play motion" : "Pause motion";
     }
-    if (off) {
-      soundOn = false;
-      if (hero) hero.muted = true;
-    }
-    paintSound();
     $$("video").forEach(function (v) { if (off) v.pause(); });
-    if (!off) {
-      attachHero();
-      syncReels();
-    }
+    if (off) deckPause();
+    else deckResume();
   }
   if (reduce) setMotion(true);
   if (motionBtn) {
@@ -403,20 +340,104 @@
       setMotion(motionOff() ? false : true);
     });
   }
+  function visibleHeight() {
+    const vv = window.visualViewport;
+    const h = vv && vv.height ? vv.height : window.innerHeight;
+    return Math.max(1, Math.round(h || 1));
+  }
+  function sizeCrossStage() {
+    if (!turn || reduce) return;
+    const h = visibleHeight();
+    turn.style.setProperty("--cross-vh", h + "px");
+  }
+  function fitCrossLines() {
+    const lines = $$(".cross-no > span, .cross-yes:not(.cross-yes-ghost) > span");
+    const ghosts = $$(".cross-yes-ghost > span");
+    if (!lines.length) return;
+    sizeCrossStage();
+    const stack = document.querySelector(".cross-stack");
+    if (heroWide.matches) {
+      lines.concat(ghosts).forEach(function (line) { line.style.fontSize = ""; });
+      if (stack) stack.style.width = "";
+      return;
+    }
+    const yes = document.querySelector(".cross-yes:not(.cross-yes-ghost)");
+    const wrap = document.querySelector(".cross-yes-wrap");
+    const pin = turn ? turn.querySelector(".cross-pin") : null;
+    if (stack) stack.style.width = "";
+    const target = stack ? stack.clientWidth : 0;
+    if (target < 40) return;
+    const held = yes ? yes.style.transform : "";
+    if (yes) yes.style.transform = "none";
+    if (wrap) wrap.style.maxHeight = "none";
+    lines.forEach(function (line) {
+      line.style.fontSize = "100px";
+      const width = line.getBoundingClientRect().width;
+      if (width < 1) return;
+      line.style.fontSize = ((100 * target) / width) + "px";
+    });
+    const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 76;
+    const pinH = pin ? pin.clientHeight : visibleHeight();
+    const avail = Math.max(120, pinH - navH - 28);
+    const stackH = stack ? stack.getBoundingClientRect().height : 0;
+    const narrowed = stackH > avail;
+    if (narrowed) {
+      const scale = avail / stackH;
+      lines.forEach(function (line) {
+        const size = parseFloat(line.style.fontSize);
+        if (size) line.style.fontSize = (size * scale) + "px";
+      });
+    }
+    if (stack) {
+      if (narrowed) {
+        let maxW = 0;
+        lines.forEach(function (line) {
+          maxW = Math.max(maxW, line.getBoundingClientRect().width);
+        });
+        stack.style.width = Math.ceil(maxW) + "px";
+      } else {
+        stack.style.width = "";
+      }
+    }
+    lines.forEach(function (line, i) {
+      if (ghosts[i]) ghosts[i].style.fontSize = line.style.fontSize;
+    });
+    if (wrap) {
+      wrap.style.maxHeight = "";
+      wrap.style.setProperty("--yes-h", wrap.scrollHeight + "px");
+    }
+    if (yes) yes.style.transform = held;
+  }
+  let crossFitQueued = false;
+  function queueCrossFit() {
+    if (crossFitQueued) return;
+    crossFitQueued = true;
+    requestAnimationFrame(function () {
+      crossFitQueued = false;
+      fitCrossLines();
+    });
+  }
+  fitCrossLines();
+  window.addEventListener("resize", queueCrossFit);
+  window.addEventListener("orientationchange", queueCrossFit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", queueCrossFit);
+    window.visualViewport.addEventListener("scroll", queueCrossFit);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueCrossFit);
+  heroWide.addEventListener("change", queueCrossFit);
+
   if (document.readyState === "complete") bootHero();
   else window.addEventListener("load", bootHero, { once: true });
   heroWide.addEventListener("change", function () {
-    heroSrc = "";
-    if (motionOff()) {
-      if (hero) {
-        hero.removeAttribute("src");
-        hero.load();
-      }
-      const shot = leadPoster();
-      if (shot) shot.classList.remove("is-gone");
-      return;
-    }
-    attachHero();
+    $$(".dcard video").forEach(function (video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.dataset.cut = "";
+      video.classList.remove("is-on");
+      video.load();
+    });
+    if (!motionOff()) deckResume();
     syncReels();
   });
 
@@ -677,7 +698,9 @@
     if (!summary || !ans || reduce) return;
     summary.addEventListener("click", function (e) {
       e.preventDefault();
-      if (item.open) {
+      const closing = item.classList.contains("is-open");
+      if (closing) {
+        item.classList.remove("is-open");
         ans.style.height = ans.scrollHeight + "px";
         requestAnimationFrame(function () { ans.style.height = "0px"; });
         ans.addEventListener("transitionend", function done(ev) {
@@ -687,6 +710,7 @@
           ans.removeEventListener("transitionend", done);
         });
       } else {
+        item.classList.add("is-open");
         item.open = true;
         ans.style.height = "0px";
         const h = ans.scrollHeight;
@@ -699,6 +723,46 @@
       }
     });
   });
+
+  $$(".more").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const card = btn.closest(".card");
+      if (!card) return;
+      const open = card.classList.toggle("is-more");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Show less" : "What's in it";
+    });
+  });
+  const tierNav = $("#tierNav");
+  const priceDeck = $("#deck");
+  if (tierNav && priceDeck) {
+    function tierButtons() { return $$("[data-tier]", tierNav); }
+    function markTier(index) {
+      tierButtons().forEach(function (btn, n) {
+        btn.setAttribute("aria-selected", n === index ? "true" : "false");
+      });
+    }
+    tierNav.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-tier]");
+      if (!btn) return;
+      const index = parseInt(btn.getAttribute("data-tier"), 10) || 0;
+      const card = priceDeck.querySelectorAll(".card")[index];
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      markTier(index);
+    });
+    priceDeck.addEventListener("scroll", function () {
+      const cards = priceDeck.querySelectorAll(".card");
+      if (!cards.length) return;
+      const left = priceDeck.getBoundingClientRect().left;
+      let best = 0;
+      let dist = Infinity;
+      Array.prototype.forEach.call(cards, function (card, n) {
+        const d = Math.abs(card.getBoundingClientRect().left - left);
+        if (d < dist) { dist = d; best = n; }
+      });
+      markTier(best);
+    }, { passive: true });
+  }
 
   const modal = $("#modal");
   let returnFocus = null;
