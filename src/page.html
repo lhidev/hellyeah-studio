@@ -441,65 +441,41 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       </p>
     </div>
     <div class="deck" id="deck">
-      <article class="card c-common is-down" data-offer="campaign" style="--stack:0;--z:2">
+      <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <button class="card-open" type="button" data-sheet="campaign" aria-controls="offerSheet">
-                <span class="art art-hit">
-                  <span class="hero-still">
-                    <picture>
-                      <source srcset="media/pack/campaign-hero.avif" type="image/avif">
-                      <img src="media/pack/campaign-hero.webp" alt="" width="640" height="800" decoding="async" loading="lazy">
-                    </picture>
-                    <span class="rec mono">1 SPOT</span>
-                  </span>
-                  <span class="hooks">
-                    <img src="media/pack/hook-coffee.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                    <img src="media/pack/hook-scoop.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                    <img src="media/pack/hook-light.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                  </span>
-                </span>
-                <span class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</span>
-                <span class="price"><b data-price>{{CAMPAIGN_PRICE}}</b><s data-full>{{CAMPAIGN_FULL}}</s></span>
-                <span class="cadence mono" data-cadence>{{CAMPAIGN_CADENCE}}</span>
-                <span class="outcome">You pick one idea.</span>
-                <span class="rows">
-                  <span><b>1</b> hero spot</span>
-                  <span><b>3</b> hook cutdowns</span>
-                  <span><b>+</b> stills</span>
-                </span>
-              </button>
-              <a class="btn" href="#test"><span class="label">{{CAMPAIGN_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
+              <p class="pick mono">Stay on this</p>
+              <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
+              <h3 class="outcome">A campaign every month. We post it.</h3>
+              <p class="price"><b data-price>{{ALWAYS_PRICE}}</b><s data-full>{{ALWAYS_FULL}}</s></p>
+              <p class="cadence mono"><span data-cadence>{{ALWAYS_CADENCE}}</span> · 3-month min</p>
+              <ul class="rows">
+                <li><b>1</b><span>hero a month</span></li>
+                <li><b>4–6</b><span>cutdowns</span></li>
+                <li><b>12–16</b><span>posts</span></li>
+              </ul>
+              <a class="btn" href="#test"><span class="label">{{ALWAYS_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
+              <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="card c-rare is-down" data-offer="always" style="--stack:1;--z:1">
+      <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <button class="card-open" type="button" data-sheet="always" aria-controls="offerSheet">
-                <span class="art art-stream">
-                  <span class="stream">
-                    <picture>
-                      <source srcset="media/pack/always-sheet.avif" type="image/avif">
-                      <img src="media/pack/always-sheet.webp" alt="" width="360" height="1280" decoding="async" loading="lazy">
-                    </picture>
-                    <i class="stream-hot" aria-hidden="true"></i>
-                  </span>
-                </span>
-                <span class="offer-name mono" id="offer-always" tabindex="-1">Always On</span>
-                <span class="price"><b data-price>{{ALWAYS_PRICE}}</b><s data-full>{{ALWAYS_FULL}}</s></span>
-                <span class="cadence mono"><span data-cadence>{{ALWAYS_CADENCE}}</span> · 3-mo min</span>
-                <span class="outcome">A campaign every month.</span>
-                <span class="rows">
-                  <span><b>1</b> hero a month</span>
-                  <span><b>4–6</b> cutdowns</span>
-                  <span><b>12–16</b> posts</span>
-                </span>
-              </button>
-              <a class="btn" href="#test"><span class="label">{{ALWAYS_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
+              <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
+              <h3 class="outcome">One hero film. Your brand owns it.</h3>
+              <p class="price"><b data-price>{{CAMPAIGN_PRICE}}</b><s data-full>{{CAMPAIGN_FULL}}</s></p>
+              <p class="cadence mono" data-cadence>{{CAMPAIGN_CADENCE}}</p>
+              <ul class="rows">
+                <li><b>1</b><span>hero spot</span></li>
+                <li><b>3</b><span>hook cutdowns</span></li>
+                <li><b>+</b><span>stills</span></li>
+              </ul>
+              <a class="btn" href="#test"><span class="label">{{CAMPAIGN_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
+              <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
             </div>
           </div>
         </div>
@@ -513,14 +489,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <button class="sheet-x mono" type="button" data-close>Close</button>
     <div data-panel="campaign">
       <p class="mono sheet-kicker">The Campaign</p>
-      <h3 class="disp" id="sheetTitle">You pick one idea.</h3>
+      <h3 class="disp" id="sheetTitle">One hero film. Your brand owns it.</h3>
       <p>We study your site and pitch 3 ideas. You pick 1.</p>
       <p>One hero spot, 3 hook cutdowns, and stills.</p>
       <p>Credits toward month one of Always On if you upgrade within 30 days.</p>
     </div>
     <div data-panel="always" hidden>
       <p class="mono sheet-kicker">Always On</p>
-      <h3 class="disp">A campaign every month.</h3>
+      <h3 class="disp">A campaign every month. We post it.</h3>
       <p>Each month: 1 hero, 4–6 cutdowns, 8 stills, and 12–16 posts. Three-month minimum.</p>
       <p>We post and schedule on 2 organic channels, plus an optional weekly email.</p>
       <p>Monthly performance report. No paid ad management.</p>

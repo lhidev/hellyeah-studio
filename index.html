@@ -676,10 +676,10 @@ html.reduce .blur-live { transition: none; }
   .dcard-chip { font-size: 10px; letter-spacing: 0.12em; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=c5e53a2e6e80" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=4c5bc3d08fd2" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=c5e53a2e6e80">
-<link rel="stylesheet" href="css/pack.css?v=c5e53a2e6e80">
+<link rel="stylesheet" href="css/site.css?v=4c5bc3d08fd2">
+<link rel="stylesheet" href="css/pack.css?v=4c5bc3d08fd2">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -985,7 +985,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="c5e53a2e6e80" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="4c5bc3d08fd2" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1021,15 +1021,15 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
-            <source srcset="media/pack/pack.avif?v=c5e53a2e6e80" type="image/avif">
-            <img src="media/pack/pack.webp?v=c5e53a2e6e80" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            <source srcset="media/pack/pack.avif?v=4c5bc3d08fd2" type="image/avif">
+            <img src="media/pack/pack.webp?v=4c5bc3d08fd2" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
         </div>
         <div class="foil-left">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=c5e53a2e6e80" type="image/avif">
-              <img src="media/pack/pack.webp?v=c5e53a2e6e80" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=4c5bc3d08fd2" type="image/avif">
+              <img src="media/pack/pack.webp?v=4c5bc3d08fd2" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1037,8 +1037,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="foil-right">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=c5e53a2e6e80" type="image/avif">
-              <img src="media/pack/pack.webp?v=c5e53a2e6e80" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=4c5bc3d08fd2" type="image/avif">
+              <img src="media/pack/pack.webp?v=4c5bc3d08fd2" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1082,65 +1082,41 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       </p>
     </div>
     <div class="deck" id="deck">
-      <article class="card c-common is-down" data-offer="campaign" style="--stack:0;--z:2">
+      <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <button class="card-open" type="button" data-sheet="campaign" aria-controls="offerSheet">
-                <span class="art art-hit">
-                  <span class="hero-still">
-                    <picture>
-                      <source srcset="media/pack/campaign-hero.avif" type="image/avif">
-                      <img src="media/pack/campaign-hero.webp" alt="" width="640" height="800" decoding="async" loading="lazy">
-                    </picture>
-                    <span class="rec mono">1 SPOT</span>
-                  </span>
-                  <span class="hooks">
-                    <img src="media/pack/hook-coffee.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                    <img src="media/pack/hook-scoop.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                    <img src="media/pack/hook-light.webp" alt="" width="96" height="144" decoding="async" loading="lazy">
-                  </span>
-                </span>
-                <span class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</span>
-                <span class="price"><b data-price>$500</b><s data-full>$1,000</s></span>
-                <span class="cadence mono" data-cadence>One-time</span>
-                <span class="outcome">You pick one idea.</span>
-                <span class="rows">
-                  <span><b>1</b> hero spot</span>
-                  <span><b>3</b> hook cutdowns</span>
-                  <span><b>+</b> stills</span>
-                </span>
-              </button>
-              <a class="btn" href="#test"><span class="label">Start The Campaign</span> <span class="ar" aria-hidden="true">→</span></a>
+              <p class="pick mono">Stay on this</p>
+              <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
+              <h3 class="outcome">A campaign every month. We post it.</h3>
+              <p class="price"><b data-price>$1,000</b><s data-full>$2,000</s></p>
+              <p class="cadence mono"><span data-cadence>/mo</span> · 3-month min</p>
+              <ul class="rows">
+                <li><b>1</b><span>hero a month</span></li>
+                <li><b>4–6</b><span>cutdowns</span></li>
+                <li><b>12–16</b><span>posts</span></li>
+              </ul>
+              <a class="btn" href="#test"><span class="label">Start Always On</span> <span class="ar" aria-hidden="true">→</span></a>
+              <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
             </div>
           </div>
         </div>
       </article>
-      <article class="card c-rare is-down" data-offer="always" style="--stack:1;--z:1">
+      <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <button class="card-open" type="button" data-sheet="always" aria-controls="offerSheet">
-                <span class="art art-stream">
-                  <span class="stream">
-                    <picture>
-                      <source srcset="media/pack/always-sheet.avif" type="image/avif">
-                      <img src="media/pack/always-sheet.webp" alt="" width="360" height="1280" decoding="async" loading="lazy">
-                    </picture>
-                    <i class="stream-hot" aria-hidden="true"></i>
-                  </span>
-                </span>
-                <span class="offer-name mono" id="offer-always" tabindex="-1">Always On</span>
-                <span class="price"><b data-price>$1,000</b><s data-full>$2,000</s></span>
-                <span class="cadence mono"><span data-cadence>/mo</span> · 3-mo min</span>
-                <span class="outcome">A campaign every month.</span>
-                <span class="rows">
-                  <span><b>1</b> hero a month</span>
-                  <span><b>4–6</b> cutdowns</span>
-                  <span><b>12–16</b> posts</span>
-                </span>
-              </button>
-              <a class="btn" href="#test"><span class="label">Start Always On</span> <span class="ar" aria-hidden="true">→</span></a>
+              <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
+              <h3 class="outcome">One hero film. Your brand owns it.</h3>
+              <p class="price"><b data-price>$500</b><s data-full>$1,000</s></p>
+              <p class="cadence mono" data-cadence>One-time</p>
+              <ul class="rows">
+                <li><b>1</b><span>hero spot</span></li>
+                <li><b>3</b><span>hook cutdowns</span></li>
+                <li><b>+</b><span>stills</span></li>
+              </ul>
+              <a class="btn" href="#test"><span class="label">Start The Campaign</span> <span class="ar" aria-hidden="true">→</span></a>
+              <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
             </div>
           </div>
         </div>
@@ -1154,14 +1130,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <button class="sheet-x mono" type="button" data-close>Close</button>
     <div data-panel="campaign">
       <p class="mono sheet-kicker">The Campaign</p>
-      <h3 class="disp" id="sheetTitle">You pick one idea.</h3>
+      <h3 class="disp" id="sheetTitle">One hero film. Your brand owns it.</h3>
       <p>We study your site and pitch 3 ideas. You pick 1.</p>
       <p>One hero spot, 3 hook cutdowns, and stills.</p>
       <p>Credits toward month one of Always On if you upgrade within 30 days.</p>
     </div>
     <div data-panel="always" hidden>
       <p class="mono sheet-kicker">Always On</p>
-      <h3 class="disp">A campaign every month.</h3>
+      <h3 class="disp">A campaign every month. We post it.</h3>
       <p>Each month: 1 hero, 4–6 cutdowns, 8 stills, and 12–16 posts. Three-month minimum.</p>
       <p>We post and schedule on 2 organic channels, plus an optional weekly email.</p>
       <p>Monthly performance report. No paid ad management.</p>
@@ -1289,17 +1265,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=c5e53a2e6e80" defer></script>
-<script src="js/main.js?v=c5e53a2e6e80" defer></script>
+<script src="js/config.js?v=4c5bc3d08fd2" defer></script>
+<script src="js/main.js?v=4c5bc3d08fd2" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=c5e53a2e6e80";
+    packCss.href = "css/pack.css?v=4c5bc3d08fd2";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=c5e53a2e6e80";
+    packJs.src = "js/pack.js?v=4c5bc3d08fd2";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");
