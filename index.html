@@ -682,8 +682,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <a class="logo" href="#top" aria-label="Hell Yeah Studio, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 142"><path fill="currentColor" d="M8.0 142.4V4.80H44.6V57.0H58.0V4.80H94.60V142.4H58.0V88.4H44.6V142.4Z M108.60 142.4V4.80H187.60V36.40H145.20V56.8H180.40V88.4H145.20V110.80H188.60V142.4Z M199.0 142.4V4.80H235.6V110.80H275.4V142.4Z M282.2 142.4V4.80H318.8V110.80H358.6V142.4Z M414.8 142.4V90.0L382.2 4.80H420.0L432.8 50.8H434.0L447.8 4.80H483.4L451.4 90.0V142.4Z M484.8 142.4V4.80H563.8V36.40H521.4V56.8H556.6V88.4H521.4V110.80H564.8V142.4Z M682.0 142.4V4.80H718.6V57.0H732.0V4.80H768.6V142.4H732.0V88.4H718.6V142.4Z"/><path fill="var(--red,#FF3B1F)" class="dl" fill-rule="evenodd" d="M570.00 142.40 L608.91 142.40 L624.80 100.40 L640.69 142.40 L679.60 142.40 L624.80 0.00 Z"/></svg></a>
   <nav class="nav-desk" aria-label="Main">
     <ul class="mono">
-      <li><a href="#work">Work</a></li>
       <li><a href="#founder">Studio</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#process">How it works</a></li>
       <li><a href="#cards">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -697,12 +697,12 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
-    <a href="#work"><span>01</span> Work</a>
-    <a href="#founder"><span>02</span> Studio</a>
-    <a href="#process"><span>03</span> How it works</a>
-    <a href="#cards"><span>04</span> Pricing</a>
-    <a href="#faq"><span>05</span> FAQ</a>
-    <a href="#test"><span>06</span> Free brand read</a>
+    <a href="#founder"><span>03</span> Studio</a>
+    <a href="#work"><span>04</span> Work</a>
+    <a href="#process"><span>06</span> How it works</a>
+    <a href="#cards"><span>07</span> Pricing</a>
+    <a href="#test"><span>08</span> Free brand read</a>
+    <a href="#faq"><span>09</span> FAQ</a>
   </nav>
 </div>
 
@@ -845,6 +845,26 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
   <div class="grid wrap">
     <!--
+      Devil Horns. Energy drink spot. Studio spec, not a client job.
+      Vertical 9:16, silent. Poster first. The reel script loads the
+      720 file under 900px and the 1080 file above it, plays while the
+      tile is on screen, and pauses when it leaves.
+        assets/work/devil-horns/devil-horns-1080.mp4
+        assets/work/devil-horns/devil-horns-720.mp4
+        assets/work/devil-horns/devil-horns-poster.webp
+        assets/work/devil-horns/devil-horns-poster.jpg
+    -->
+    <a class="tile reel reveal" id="devil-horns" href="#test" data-cur="PLAY" aria-label="Devil Horns, energy drink spot. Silent studio spec, not a client job. A black can with green liquid horns.">
+      <span class="num mono">01</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/devil-horns/devil-horns-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/devil-horns/devil-horns-poster.jpg" width="720" height="1280" alt="Devil Horns energy drink, a studio spec: a black can with green liquid horns on a dark ground." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/devil-horns/devil-horns-poster.webp" width="720" height="1280" data-src-desktop="assets/work/devil-horns/devil-horns-1080.mp4" data-src-mobile="assets/work/devil-horns/devil-horns-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Devil Horns</b><small class="mono">Energy drink · silent spot</small></div><span class="play" aria-hidden="true">▶</span></div>
+    </a>
+    <!--
       Reel 002. Hell Yeah Hot Sauce. Studio spec, not a client job.
       Vertical 9:16, 24fps, 7.3s, no audio. Poster first.
       JS loads a source only when the tile is near the viewport, plays while
@@ -856,7 +876,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         media/hot-sauce-poster.avif     poster, 1080×1920
     -->
     <a class="tile reel reveal" id="hot-sauce" href="#test" data-cur="PLAY" aria-label="Reel 002, Hell Yeah Hot Sauce. Studio spec product film, not a client job. A glass bottle in a black void, a red sauce ribbon spiraling with garlic, red chilies, and red onion, then a glowing packshot. No dialogue.">
-      <span class="num mono">01</span>
+      <span class="num mono">02</span>
       <span class="chip">Spec</span>
       <picture class="poster">
         <source srcset="media/hot-sauce-poster.avif" type="image/avif" width="1080" height="1920">
@@ -868,7 +888,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     </a>
     <!-- SWAP tile 02: still src, or replace the img with a video using the tile 01 pattern. -->
     <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
-      <span class="num mono">02</span>
+      <span class="num mono">03</span>
       <span class="chip">Temp still</span>
       <picture>
         <source srcset="media/slot-hand.avif" type="image/avif" width="900" height="1594">
@@ -878,17 +898,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <div class="cap"><div><b>The Grab</b><small class="mono">Studio spec · still · shot 02</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: beverage">
-      <span class="num mono">03</span><span class="chip">Slot open</span>
+      <span class="num mono">04</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Beverage</span>
       <div class="cap"><div><b>Can vs. Wave</b><small class="mono">Beverage commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: fragrance and candles">
-      <span class="num mono">04</span><span class="chip">Slot open</span>
+      <span class="num mono">05</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Fragrance</span>
       <div class="cap"><div><b>Lunar Burn</b><small class="mono">Candle commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: spirits">
-      <span class="num mono">05</span><span class="chip">Slot open</span>
+      <span class="num mono">06</span><span class="chip">Slot open</span>
       <span class="ghostcat" aria-hidden="true">Spirits</span>
       <div class="cap"><div><b>Last Call</b><small class="mono">Spirits commercial · open</small></div></div>
     </a>
