@@ -340,7 +340,11 @@
     const vidA = $("#storyA");
     const vidB = $("#storyB");
     if (!root || !poster || !vidA || !vidB || bars.length < 3) return;
-    const posters = [
+    const posters = heroWide.matches ? [
+      "media/hell-yeah-coffee-poster.avif",
+      "media/one-scoop-poster.webp",
+      "media/last-light-poster.webp"
+    ] : [
       "media/hell-yeah-coffee-poster-480.avif",
       "media/one-scoop-poster.webp",
       "media/last-light-poster.webp"
@@ -383,6 +387,7 @@
     }
     function paintChrome() {
       const film = films[index];
+      root.dataset.film = film.id;
       if (recEl) recEl.textContent = "Rec " + film.no;
       if (nameEl) nameEl.textContent = film.title;
       if (specEl) specEl.hidden = !film.spec;
@@ -426,7 +431,7 @@
       video.load();
     }
     function assign(video, i, mode) {
-      const src = films[i].mobile;
+      const src = heroWide.matches ? films[i].desktop : films[i].mobile;
       video.poster = films[i].still;
       if (video.dataset.cut === String(i) && video.getAttribute("src") === src) {
         video.preload = mode;
@@ -549,6 +554,11 @@
         go(dx < 0 ? 1 : -1);
       }
     });
+    root.tabIndex = 0;
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
     root.addEventListener("pointercancel", function () { flick = null; });
 
     function onEnded(e) {
@@ -576,20 +586,7 @@
 
   }
   function bootHero() {
-    if (!heroWide.matches) {
-      bootStory();
-      return;
-    }
-    const start = function () {
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          attachHero();
-          armPoster(nextCard());
-        });
-      });
-    };
-    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
-    else window.setTimeout(start, 1);
+    bootStory();
   }
 
   function onScroll() {
@@ -648,53 +645,6 @@
       if (win) win.classList.add("is-live");
     });
   }
-  let swipeLock = false;
-  $$(".hcard-deal").forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
-      if (swipeLock) { swipeLock = false; e.preventDefault(); return; }
-      deal(1);
-    });
-    btn.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); deal(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); deal(-1); }
-    });
-  });
-  const swipeRoot = document.querySelector(".hero") || deck;
-  if (swipeRoot) {
-    let gesture = null;
-    swipeRoot.addEventListener("pointerdown", function (e) {
-      if (!heroWide.matches) return;
-      if (e.button && e.button !== 0) return;
-      if (e.target.closest("a, button, input, textarea, summary")) return;
-      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: "" };
-    });
-    swipeRoot.addEventListener("pointermove", function (e) {
-      if (!gesture || e.pointerId !== gesture.id) return;
-      const dx = e.clientX - gesture.x;
-      const dy = e.clientY - gesture.y;
-      if (!gesture.axis) {
-        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        gesture.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-        if (gesture.axis === "y") { gesture = null; return; }
-        if (swipeRoot.setPointerCapture) swipeRoot.setPointerCapture(e.pointerId);
-      }
-      if (gesture && gesture.axis === "x") e.preventDefault();
-    }, { passive: false });
-    function endSwipe(e) {
-      if (!gesture || e.pointerId !== gesture.id) return;
-      const dx = e.clientX - gesture.x;
-      const axis = gesture.axis;
-      gesture = null;
-      if (axis === "x" && Math.abs(dx) > 36) {
-        swipeLock = true;
-        deal(dx < 0 ? 1 : -1);
-      }
-    }
-    swipeRoot.addEventListener("pointerup", endSwipe);
-    swipeRoot.addEventListener("pointercancel", function (e) {
-      if (gesture && e.pointerId === gesture.id) gesture = null;
-    });
-  }
   const dealDots = $("#dealDots");
   if (dealDots) {
     dealDots.addEventListener("click", function (e) {
@@ -736,11 +686,7 @@
     paintSound();
     $$("video").forEach(function (v) { if (off) v.pause(); });
     if (off) storyPause();
-    else if (!heroWide.matches) storyResume();
-    else {
-      attachHero();
-      syncReels();
-    }
+    else storyResume();
   }
   if (reduce) setMotion(true);
   if (motionBtn) {
@@ -848,7 +794,6 @@
       if (shot) shot.classList.remove("is-gone");
       return;
     }
-    attachHero();
     syncReels();
   });
 

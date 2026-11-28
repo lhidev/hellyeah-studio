@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Product Video &amp; Ads for DTC Brands | Hell Yeah Studio</title>
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-480.avif" media="(max-width: 899px)">
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster-720.avif" imagesrcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" imagesizes="360px" media="(min-width: 900px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="media/hell-yeah-coffee-poster.avif" media="(min-width: 900px)">
 <meta name="description" content="Hell Yeah Studio. AI product video and video ads for DTC and ecommerce brands. No-shoot commercials for Meta, TikTok, and Reels. Free 5-second test shot.">
 <link rel="canonical" href="https://hellyeah.studio/">
 <meta name="theme-color" content="#0B0B0B">
@@ -368,217 +368,12 @@ body.menu-open .nav { z-index: 80; background: transparent; backdrop-filter: non
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "copy deck" "copy cue";
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
-  column-gap: clamp(28px, 4vw, 72px);
-  row-gap: 0;
   width: min(1440px, 100%);
   margin-inline: auto;
 }
 .hero-copy { grid-area: copy; }
-.hero-deck { grid-area: deck; }
-.deal-cue { grid-area: cue; }
-.hero-deck {
-  --fan-x: 28px;
-  --fan-y: 20px;
-  --film-h: min(62svh, calc(100svh - var(--nav-h) - 230px));
-  justify-self: end;
-  width: fit-content;
-  max-width: 100%;
-}
-.hero-fan {
-  position: relative;
-  width: fit-content;
-  margin: 0 calc(var(--fan-x) * 2) calc(var(--fan-y) * 2) 0;
-}
-.hcard {
-  perspective: 1400px;
-  transform-origin: 42% 70%;
-}
-.hcard.is-lead { position: relative; z-index: 3; }
-.hcard.is-under {
-  position: absolute;
-  inset: 0;
-}
-.hcard.is-under.is-next {
-  z-index: 2;
-  transform: translate(var(--fan-x), var(--fan-y)) rotate(5.5deg);
-}
-.hcard.is-under.is-deep {
-  z-index: 1;
-  transform: translate(calc(var(--fan-x) * 2), calc(var(--fan-y) * 2)) rotate(10deg);
-}
-.js:not(.reduce) .hcard.is-under { transition: transform 0.45s var(--ease); }
-.hero-deck.is-dealing .hcard { transition: none; }
-.hcard-inner {
-  position: relative;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-.hcard.is-under .hcard-inner { transform: rotateY(180deg); pointer-events: none; }
-.hcard-inner { position: relative; z-index: 1; }
-.hcard-face,
-.hcard-back {
-  border-radius: 16px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.hcard-face {
-  padding: 8px;
-  background: repeating-linear-gradient(-45deg, #e7e2d8 0 8px, #141414 8px 16px);
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.42);
-}
-.hcard[data-id="last-light"] .hcard-face {
-  background: repeating-linear-gradient(-45deg, var(--red) 0 8px, #141414 8px 16px);
-}
-.hcard[data-id="hell-yeah-coffee"] .hcard-face {
-  background: repeating-linear-gradient(-45deg, #2ec4b6 0 8px, #141414 8px 16px);
-}
-.hcard-back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg) translateZ(1px);
-  overflow: hidden;
-  background: #0b0b0b;
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.42);
-}
-.hcard-back::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 46%, transparent 60%);
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-.hback { display: block; width: 100%; height: 100%; }
-.hback-pip {
-  position: absolute;
-  z-index: 1;
-  top: 22px;
-  left: 22px;
-  color: var(--bone);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-}
-.hback-pip-br {
-  top: auto;
-  left: auto;
-  right: 22px;
-  bottom: 22px;
-  transform: rotate(180deg);
-}
-.hcard-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px 8px 7px;
-  border-radius: 9px;
-  background: #0c0c0c;
-  box-shadow: inset 0 0 0 1px rgba(242, 237, 228, 0.14);
-}
-.hcard-top,
-.hcard-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 22px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-}
-.hcard-plaque {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1.5px solid currentColor;
-  padding: 3px 7px 4px;
-  letter-spacing: 0.16em;
-  line-height: 1;
-}
-.hcard-plaque i { width: 6px; height: 6px; background: var(--red); flex: none; }
-.hcard[data-id="last-light"] .hcard-plaque { color: var(--red); }
-.hcard[data-id="hell-yeah-coffee"] .hcard-plaque { color: #2ec4b6; }
-.hcard[data-id="hell-yeah-coffee"] .hcard-plaque i { background: #2ec4b6; }
-.hero-deck[data-lead="hell-yeah-coffee"] .now-playing i { background: #2ec4b6; }
-.hcard-name { min-width: 0; }
-.hcard-foot { color: rgba(242, 237, 228, 0.72); }
-.hcard-win {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #000;
-  height: var(--film-h);
-  width: calc(var(--film-h) * 9 / 16);
-  aspect-ratio: 9 / 16;
-}
-.hcard-win picture,
-.hcard-win img,
-.hcard-win video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.hcard-win picture,
-.hcard-win > img { z-index: 1; }
-.hcard-win video { z-index: 0; background: transparent; }
-.hcard-win.is-live video { z-index: 2; }
-.hcard-win picture { display: block; }
-.hcard-poster { transition: opacity 0.45s var(--ease); }
-.hcard-poster.is-gone { opacity: 0; }
-.hcard-poster:not([src]) { visibility: hidden; }
-.hcard-spec {
-  position: absolute;
-  z-index: 2;
-  top: 8px;
-  right: 8px;
-}
-.hcard-deal {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: 16px;
-  cursor: pointer;
-}
-.hcard.is-lead .hcard-deal { display: none; }
-.hcard:not(.is-lead) .sound-btn { display: none; }
-.hero-deck.is-dealing .hcard-deal { pointer-events: none; }
-.deal-cue {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  color: var(--mute);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-.deal-cue #dealCount { color: var(--bone); }
-.deal-dots { display: inline-flex; gap: 5px; align-items: center; }
-.deal-dots button {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border-radius: 50%;
-  background: rgba(242, 237, 228, 0.28);
-}
-.deal-dots button.is-on { background: var(--bone); }
-@media (hover: hover) {
-  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:hover,
-  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-next:focus-within {
-    transform: translate(calc(var(--fan-x) + 10px), calc(var(--fan-y) - 12px)) rotate(2deg);
-  }
-  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-deep:hover,
-  .js:not(.reduce) .hero-deck:not(.is-dealing) .hcard.is-deep:focus-within {
-    transform: translate(calc(var(--fan-x) * 2 + 8px), calc(var(--fan-y) * 2 - 6px)) rotate(7deg);
-  }
-}
-html.reduce .hcard,
-html.reduce .hcard-inner,
-body.motion-off .hcard,
-body.motion-off .hcard-inner { transition: none !important; }
 .hero-copy {
   container-type: inline-size;
   display: flex;
@@ -818,13 +613,106 @@ body.motion-off .hcard-inner { transition: none !important; }
   .hero .ctas .btn { width: 100%; justify-content: space-between; min-height: 42px; padding: 8px 14px; letter-spacing: 0.08em; }
 }
 @media (min-width: 900px) {
-  .hero-ambient::before { background-image: url("media/hell-yeah-coffee-ambient.jpg"); }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(260px, 9fr);
+    align-items: stretch;
+    column-gap: clamp(32px, 4vw, 72px);
+  }
+  .hero-ambient, .hero-scrim, .now-playing { display: none; }
+  .hero-in {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+  .hero-copy { max-width: 640px; padding-right: clamp(8px, 2vw, 24px); }
+  .hero h1 { font-size: min(92px, 11.4cqi); }
+  .hero-story {
+    display: flex;
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    container-type: size;
+  }
+  .story-frame {
+    position: relative;
+    box-sizing: content-box;
+    height: min(calc(100cqh - 20px), calc((100cqw - 20px) * 16 / 9));
+    width: auto;
+    aspect-ratio: 9 / 16;
+    border: 7px solid #141414;
+    border-image: repeating-linear-gradient(-45deg, #2ec4b6 0 8px, #141414 8px 16px) 1;
+    overflow: hidden;
+  }
+  .hero-story[data-film="one-scoop"] .story-frame {
+    border-image: repeating-linear-gradient(-45deg, #e7e2d8 0 8px, #141414 8px 16px) 1;
+  }
+  .hero-story[data-film="last-light"] .story-frame {
+    border-image: repeating-linear-gradient(-45deg, var(--red) 0 8px, #141414 8px 16px) 1;
+  }
+  .story-poster, .story-vid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateZ(0);
+  }
+  .story-poster { z-index: 1; transition: opacity 0.6s linear; }
+  .story-poster.is-gone { opacity: 0; }
+  .story-vid { z-index: 2; opacity: 0; transition: opacity 0.6s linear; background: #000; }
+  .story-vid.is-show { opacity: 1; }
+  .story-bars {
+    position: absolute;
+    z-index: 5;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .story-bar { height: 3px; background: rgba(242, 237, 228, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); overflow: hidden; }
+  .story-bar i { display: block; height: 100%; background: var(--bone); transform: scaleX(0); transform-origin: left center; }
+  .story-bar.is-done i { transform: scaleX(1); }
+  .story-bar.is-on i { background: #ff3b1f; }
+  .story-now {
+    position: absolute;
+    z-index: 5;
+    top: 20px;
+    left: 10px;
+    display: flex;
+    gap: 10px;
+    color: var(--bone);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    pointer-events: none;
+  }
+  .story-spec { position: absolute; z-index: 5; top: 46px; right: 10px; }
+  .story-spec[hidden] { display: none !important; }
+  .story-zone { position: absolute; top: 0; bottom: 0; z-index: 4; }
+  .story-prev, .story-next { width: 50%; }
+  .story-prev { left: 0; }
+  .story-next { right: 0; }
+  .hero-story:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=fa54b2f2eb83" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=4929ca901b7b" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=fa54b2f2eb83">
-<link rel="stylesheet" href="css/pack.css?v=fa54b2f2eb83">
+<link rel="stylesheet" href="css/site.css?v=4929ca901b7b">
+<link rel="stylesheet" href="css/pack.css?v=4929ca901b7b">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -898,24 +786,25 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf scale=480:-2 -c:v libaom-av1 -still-picture 1 -crf 36 -b:v 0 -cpu-used 4 -pix_fmt yuv420p media/hell-yeah-coffee-poster-480.avif
       ffmpeg -y -i media/hell-yeah-coffee-poster.jpg -vf "scale=96:-2,boxblur=8:2" -update 1 -frames:v 1 media/hell-yeah-coffee-ambient.jpg
   -->
-  <div class="hero-story">
+  <div class="hero-story" data-film="hell-yeah-coffee">
     <div class="story-frame">
       <picture>
+        <source media="(min-width: 900px)" type="image/avif" srcset="media/hell-yeah-coffee-poster.avif">
         <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif">
-        <img class="story-poster" id="storyPoster" alt="" width="480" height="854" fetchpriority="high" decoding="sync">
+        <img class="story-poster" id="storyPoster" alt="" width="1080" height="1920" fetchpriority="high" decoding="sync">
       </picture>
       <video class="story-vid" id="storyA" muted playsinline preload="none" width="720" height="1280"></video>
       <video class="story-vid" id="storyB" muted playsinline preload="none" width="720" height="1280"></video>
       <span class="chip story-spec" id="storySpec" hidden>Spec</span>
+      <div class="story-bars" aria-hidden="true">
+        <span class="story-bar is-on"><i></i></span>
+        <span class="story-bar"><i></i></span>
+        <span class="story-bar"><i></i></span>
+      </div>
+      <p class="story-now mono" aria-live="polite"><span id="storyRec">Rec 001</span><span id="storyName">Hell Yeah Coffee</span></p>
+      <button class="story-zone story-prev" type="button" aria-label="Previous film"></button>
+      <button class="story-zone story-next" type="button" aria-label="Next film"></button>
     </div>
-    <div class="story-bars" aria-hidden="true">
-      <span class="story-bar is-on"><i></i></span>
-      <span class="story-bar"><i></i></span>
-      <span class="story-bar"><i></i></span>
-    </div>
-    <p class="story-now mono" aria-live="polite"><span id="storyRec">Rec 001</span><span id="storyName">Hell Yeah Coffee</span></p>
-    <button class="story-zone story-prev" type="button" aria-label="Previous film"></button>
-    <button class="story-zone story-next" type="button" aria-label="Next film"></button>
   </div>
   <div class="hero-in">
     <div class="hero-copy">
@@ -935,171 +824,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <button class="motion-btn mono" type="button" id="motionToggle" aria-pressed="false">Pause motion</button>
       </div>
     </div>
-    <div class="hero-deck" id="heroDeck" data-lead="hell-yeah-coffee">
-      <div class="hero-fan">
-        <article class="hcard is-lead" id="cardCoffee"
-          data-id="hell-yeah-coffee"
-          data-no="001"
-          data-title="Hell Yeah Coffee"
-          data-now="Hell Yeah Coffee"
-          data-spec="false"
-          data-sound="true"
-          data-poster="media/hell-yeah-coffee-poster.jpg"
-          data-poster-jpg="media/hell-yeah-coffee-poster.jpg"
-          data-src-desktop="media/hell-yeah-coffee-1080x1920.mp4"
-          data-src-mobile="media/hell-yeah-coffee-720x1280.mp4"
-          data-w="1080"
-          data-h="1920"
-          data-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."
-          data-deal-label="Deal Hell Yeah Coffee, rec 001">
-          <div class="hcard-inner">
-            <div class="hcard-face">
-              <div class="hcard-sheet">
-                <div class="hcard-top mono">
-                  <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 001</span>
-                  <span class="hcard-name">Coffee</span>
-                  <button class="sound-btn mono" type="button" aria-pressed="false" aria-label="Turn Hell Yeah Coffee sound on"><i aria-hidden="true"></i><span>Sound</span></button>
-                </div>
-                <div class="hcard-win">
-                  <picture>
-                    <source media="(max-width: 899px)" type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif" sizes="100vw">
-                    <source media="(max-width: 899px)" type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp" sizes="100vw">
-                    <source type="image/avif" srcset="media/hell-yeah-coffee-poster-480.avif 480w, media/hell-yeah-coffee-poster-720.avif 720w, media/hell-yeah-coffee-poster.avif 1080w" sizes="360px">
-                    <source type="image/webp" srcset="media/hell-yeah-coffee-poster-480.webp 480w, media/hell-yeah-coffee-poster-720.webp 720w, media/hell-yeah-coffee-poster.webp 1080w" sizes="360px">
-                    <img class="hcard-poster" id="heroPoster" src="media/hell-yeah-coffee-poster.jpg" width="1080" height="1920" alt="" fetchpriority="high" decoding="sync">
-                  </picture>
-                  <video id="heroVid" muted loop playsinline preload="none" fetchpriority="low" width="1080" height="1920" aria-label="Hell Yeah Coffee. But Wait, There's More: a soaked man in a wrecked kitchen, a pitchman in a teal suit with the black mug, a house with a hole in the roof, then the bag and the 1-800 end card. With sound."></video>
-                </div>
-                <div class="hcard-foot mono" aria-hidden="true"><span>HY-001</span><span class="hcard-flip">001</span></div>
-              </div>
-            </div>
-            <div class="hcard-back" aria-hidden="true">
-              <svg class="hback" viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <pattern id="hyTapeA" width="96" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                    <rect width="96" height="18" fill="#0b0b0b"/>
-                    <rect width="96" height="9" fill="#ff3b1f"/>
-                    <text x="5" y="7.2" fill="#0b0b0b" font-family="Archivo, Impact, sans-serif" font-size="7" font-weight="700">HELL YEAH</text>
-                  </pattern>
-                </defs>
-                <rect width="240" height="420" fill="url(#hyTapeA)"/>
-                <rect x="16" y="16" width="208" height="388" rx="8" fill="#0c0c0c"/>
-                <path fill="#ff3b1f" opacity="0.35" d="M120 62 L210 286 L148 286 L120 150 L92 286 L30 286 Z"/>
-                <path fill="#ff3b1f" d="M120 78 L198 268 L160 268 L120 162 L80 268 L42 268 Z"/>
-                <text x="120" y="312" text-anchor="middle" fill="#f2ede4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">STUDIO · SERIES 01</text>
-                <text x="120" y="328" text-anchor="middle" fill="#ff3b1f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2">HELLYEAH.STUDIO</text>
-              </svg>
-              <span class="hback-pip mono">HY</span>
-              <span class="hback-pip hback-pip-br mono">HY</span>
-            </div>
-          </div>
-          <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal Hell Yeah Coffee, rec 001"></button>
-        </article>
-        <article class="hcard is-under is-next" id="cardScoop"
-          data-id="one-scoop"
-          data-no="002"
-          data-title="One Scoop"
-          data-now="One Scoop · Chocolate Fury"
-          data-spec="false"
-          data-sound="false"
-          data-poster="media/one-scoop-poster.webp"
-          data-poster-jpg="media/one-scoop-poster.jpg"
-          data-src-desktop="media/one-scoop-1080x1920.mp4"
-          data-src-mobile="media/one-scoop-720x1280.mp4"
-          data-w="1080"
-          data-h="1918"
-          data-label="One Scoop. A product film for Hell Yeah Protein, Chocolate Fury: a dark gym, a black tub and shaker, a scoop caught in the air. No dialogue."
-          data-deal-label="Deal One Scoop, rec 002">
-          <div class="hcard-inner">
-            <div class="hcard-face">
-              <div class="hcard-sheet">
-                <div class="hcard-top mono">
-                  <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 002</span>
-                  <span class="hcard-name">One Scoop</span>
-                </div>
-                <div class="hcard-win">
-                  <img class="hcard-poster" alt="" width="1080" height="1918" decoding="async">
-                </div>
-                <div class="hcard-foot mono" aria-hidden="true"><span>HY-002</span><span class="hcard-flip">002</span></div>
-              </div>
-            </div>
-            <div class="hcard-back" aria-hidden="true">
-              <svg class="hback" viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <pattern id="hyTapeB" width="96" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                    <rect width="96" height="18" fill="#0b0b0b"/>
-                    <rect width="96" height="9" fill="#ff3b1f"/>
-                    <text x="5" y="7.2" fill="#0b0b0b" font-family="Archivo, Impact, sans-serif" font-size="7" font-weight="700">HELL YEAH</text>
-                  </pattern>
-                </defs>
-                <rect width="240" height="420" fill="url(#hyTapeB)"/>
-                <rect x="16" y="16" width="208" height="388" rx="8" fill="#0c0c0c"/>
-                <path fill="#ff3b1f" opacity="0.35" d="M120 62 L210 286 L148 286 L120 150 L92 286 L30 286 Z"/>
-                <path fill="#ff3b1f" d="M120 78 L198 268 L160 268 L120 162 L80 268 L42 268 Z"/>
-                <text x="120" y="312" text-anchor="middle" fill="#f2ede4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">STUDIO · SERIES 01</text>
-                <text x="120" y="328" text-anchor="middle" fill="#ff3b1f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2">HELLYEAH.STUDIO</text>
-              </svg>
-              <span class="hback-pip mono">HY</span>
-              <span class="hback-pip hback-pip-br mono">HY</span>
-            </div>
-          </div>
-          <button class="hcard-deal" type="button" data-cur="DEAL" aria-describedby="dealHint" aria-label="Deal One Scoop, rec 002"></button>
-        </article>
-        <article class="hcard is-under is-deep" id="cardLight"
-          data-id="last-light"
-          data-no="003"
-          data-title="Last Light"
-          data-now="Last Light · Hot Sauce"
-          data-spec="true"
-          data-sound="true"
-          data-poster="media/last-light-poster.webp"
-          data-poster-jpg="media/last-light-poster.jpg"
-          data-src-desktop="media/last-light-1080x1920.mp4"
-          data-src-mobile="media/last-light-720x1280.mp4"
-          data-w="1080"
-          data-h="1920"
-          data-label="Last Light. A studio spec for Hell Yeah Hot Sauce, not a client job: a dying red sun, Earth from orbit, astronauts opening a case on the glowing bottle, then the packshot. With sound."
-          data-deal-label="Deal Last Light, rec 003, a studio spec">
-          <div class="hcard-inner">
-            <div class="hcard-face">
-              <div class="hcard-sheet">
-                <div class="hcard-top mono">
-                  <span class="hcard-plaque"><i aria-hidden="true"></i>Rec 003</span>
-                  <span class="hcard-name">Last Light</span>
-                  <button class="sound-btn mono" type="button" hidden aria-pressed="false" aria-label="Turn Last Light sound on"><i aria-hidden="true"></i><span>Sound</span></button>
-                </div>
-                <div class="hcard-win">
-                  <img class="hcard-poster" id="lightPoster" alt="" width="1080" height="1920" decoding="async">
-                  <span class="chip hcard-spec">Spec</span>
-                </div>
-                <div class="hcard-foot mono" aria-hidden="true"><span>HY-003</span><span class="hcard-flip">003</span></div>
-              </div>
-            </div>
-            <div class="hcard-back" aria-hidden="true">
-              <svg class="hback" viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <pattern id="hyTapeC" width="96" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                    <rect width="96" height="18" fill="#0b0b0b"/>
-                    <rect width="96" height="9" fill="#ff3b1f"/>
-                    <text x="5" y="7.2" fill="#0b0b0b" font-family="Archivo, Impact, sans-serif" font-size="7" font-weight="700">HELL YEAH</text>
-                  </pattern>
-                </defs>
-                <rect width="240" height="420" fill="url(#hyTapeC)"/>
-                <rect x="16" y="16" width="208" height="388" rx="8" fill="#0c0c0c"/>
-                <path fill="#ff3b1f" opacity="0.35" d="M120 62 L210 286 L148 286 L120 150 L92 286 L30 286 Z"/>
-                <path fill="#ff3b1f" d="M120 78 L198 268 L160 268 L120 162 L80 268 L42 268 Z"/>
-                <text x="120" y="312" text-anchor="middle" fill="#f2ede4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">STUDIO · SERIES 01</text>
-                <text x="120" y="328" text-anchor="middle" fill="#ff3b1f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="1.2">HELLYEAH.STUDIO</text>
-              </svg>
-              <span class="hback-pip mono">HY</span>
-              <span class="hback-pip hback-pip-br mono">HY</span>
-            </div>
-          </div>
-          <button class="hcard-deal" type="button" data-cur="DEAL" tabindex="-1" aria-hidden="true" aria-label="Deal One Scoop, rec 002"></button>
-        </article>
-      </div>
+    <div id="heroDeck" hidden>
+      <article class="hcard" data-id="hell-yeah-coffee" data-no="001" data-title="Hell Yeah Coffee" data-now="Hell Yeah Coffee" data-spec="false" data-sound="true" data-poster="media/hell-yeah-coffee-poster.jpg" data-poster-jpg="media/hell-yeah-coffee-poster.jpg" data-src-desktop="media/hell-yeah-coffee-1080x1920.mp4" data-src-mobile="media/hell-yeah-coffee-720x1280.mp4" data-w="1080" data-h="1920" data-label="Hell Yeah Coffee. But Wait, There's More."></article>
+      <article class="hcard" data-id="one-scoop" data-no="002" data-title="One Scoop" data-now="One Scoop · Chocolate Fury" data-spec="false" data-sound="false" data-poster="media/one-scoop-poster.webp" data-poster-jpg="media/one-scoop-poster.jpg" data-src-desktop="media/one-scoop-1080x1920.mp4" data-src-mobile="media/one-scoop-720x1280.mp4" data-w="1080" data-h="1918" data-label="One Scoop. Chocolate Fury."></article>
+      <article class="hcard" data-id="last-light" data-no="003" data-title="Last Light" data-now="Last Light · Hot Sauce" data-spec="true" data-sound="true" data-poster="media/last-light-poster.webp" data-poster-jpg="media/last-light-poster.jpg" data-src-desktop="media/last-light-1080x1920.mp4" data-src-mobile="media/last-light-720x1280.mp4" data-w="1080" data-h="1920" data-label="Last Light. A studio spec."></article>
     </div>
-    <p class="deal-cue mono" id="dealCue"><span id="dealCount">1/3</span><span class="deal-dots" id="dealDots"><button type="button" class="is-on" data-i="0" aria-current="true" aria-label="Show Hell Yeah Coffee"></button><button type="button" data-i="1" aria-label="Show One Scoop"></button><button type="button" data-i="2" aria-label="Show Last Light"></button></span><span id="dealHint">Swipe</span></p>
   </div>
 </section>
 
@@ -1295,7 +1024,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="fa54b2f2eb83" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="4929ca901b7b" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1626,17 +1355,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=fa54b2f2eb83" defer></script>
-<script src="js/main.js?v=fa54b2f2eb83" defer></script>
+<script src="js/config.js?v=4929ca901b7b" defer></script>
+<script src="js/main.js?v=4929ca901b7b" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=fa54b2f2eb83";
+    packCss.href = "css/pack.css?v=4929ca901b7b";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=fa54b2f2eb83";
+    packJs.src = "js/pack.js?v=4929ca901b7b";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");
