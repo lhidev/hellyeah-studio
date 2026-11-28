@@ -542,14 +542,16 @@
     const ghosts = $$(".cross-yes-ghost > span");
     if (!lines.length) return;
     sizeCrossStage();
+    const stack = document.querySelector(".cross-stack");
     if (heroWide.matches) {
       lines.concat(ghosts).forEach(function (line) { line.style.fontSize = ""; });
+      if (stack) stack.style.width = "";
       return;
     }
-    const stack = document.querySelector(".cross-stack");
     const yes = document.querySelector(".cross-yes:not(.cross-yes-ghost)");
     const wrap = document.querySelector(".cross-yes-wrap");
     const pin = turn ? turn.querySelector(".cross-pin") : null;
+    if (stack) stack.style.width = "";
     const target = stack ? stack.clientWidth : 0;
     if (target < 40) return;
     const held = yes ? yes.style.transform : "";
@@ -565,12 +567,24 @@
     const pinH = pin ? pin.clientHeight : visibleHeight();
     const avail = Math.max(120, pinH - navH - 28);
     const stackH = stack ? stack.getBoundingClientRect().height : 0;
-    if (stackH > avail) {
+    const narrowed = stackH > avail;
+    if (narrowed) {
       const scale = avail / stackH;
       lines.forEach(function (line) {
         const size = parseFloat(line.style.fontSize);
         if (size) line.style.fontSize = (size * scale) + "px";
       });
+    }
+    if (stack) {
+      if (narrowed) {
+        let maxW = 0;
+        lines.forEach(function (line) {
+          maxW = Math.max(maxW, line.getBoundingClientRect().width);
+        });
+        stack.style.width = Math.ceil(maxW) + "px";
+      } else {
+        stack.style.width = "";
+      }
     }
     lines.forEach(function (line, i) {
       if (ghosts[i]) ghosts[i].style.fontSize = line.style.fontSize;
