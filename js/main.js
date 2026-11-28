@@ -39,6 +39,26 @@
     let raf = 0;
     let blurFront = blurA;
     let dragged = false;
+    const blurLive = $("#blurLive");
+    const blurCtx = blurLive ? blurLive.getContext("2d", { alpha: false }) : null;
+    let blurTimer = 0;
+    function paintBlur() {
+      const video = cards[index] && cards[index].querySelector("video");
+      if (!blurCtx || !video || video.readyState < 2 || video.paused) return;
+      try {
+        blurCtx.drawImage(video, 0, 0, 180, 320);
+        blurLive.classList.add("is-on");
+      } catch (err) {}
+    }
+    function startBlur() {
+      if (blurTimer || reduce || !blurCtx) return;
+      blurTimer = window.setInterval(paintBlur, 160);
+    }
+    function stopBlur() {
+      if (blurTimer) window.clearInterval(blurTimer);
+      blurTimer = 0;
+      if (blurLive) blurLive.classList.remove("is-on");
+    }
     const CAP = 7000;
 
     function relOf(n) { return (n - index + cards.length) % cards.length; }
@@ -81,7 +101,7 @@
         const video = card.querySelector("video");
         const still = card.querySelector(".dcard-still");
         const film = FILMS[n];
-        if (still && !still.closest("picture") && !still.getAttribute("src") && rel < 2) still.src = film.still;
+        if (still && !still.closest("picture") && !still.getAttribute("src")) still.src = film.still;
         if (!video) return;
         if (reduce || motionOff() || (rel === 2 && card !== keep)) {
           release(video);
@@ -139,6 +159,7 @@
         return;
       }
       busy = true;
+      stopBlur();
       const sign = step;
       front.classList.add("is-out");
       front.style.transition = "transform 420ms cubic-bezier(0.2, 0.7, 0.25, 1), opacity 380ms linear";
@@ -160,11 +181,13 @@
         requestAnimationFrame(function () { front.style.transition = ""; });
         busy = false;
         syncMedia();
+        if (!motionOff() && !reduce && seen) startBlur();
         if (!touched) startClock();
       }, 430);
     }
     function pause() {
       stopClock();
+      stopBlur();
       cards.forEach(function (card) {
         const video = card.querySelector("video");
         if (video) video.pause();
@@ -173,6 +196,7 @@
     function resume() {
       if (!seen || document.visibilityState === "hidden" || motionOff()) return;
       syncMedia();
+      if (!reduce) startBlur();
       if (!touched && !reduce) startClock();
     }
     deckPause = pause;
@@ -247,6 +271,7 @@
     const start = function () {
       showBlur(0);
       syncMedia();
+      startBlur();
       startClock();
     };
     if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
