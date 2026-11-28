@@ -1532,6 +1532,53 @@ body.sub .banner {
 body.sub footer { margin-top: auto; padding-top: 48px; color: var(--mute); font-size: 12px; letter-spacing: 0.08em; }
 body.sub footer a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 59, 31, 0.85); }
 
+/* ---------- OFFERS ---------- */
+.founding-badge {
+  display: inline-flex;
+  margin: 14px auto 0;
+  padding: 5px 12px 6px;
+  border: 1px solid var(--red);
+  border-radius: 999px;
+  color: var(--red);
+  letter-spacing: 0.14em;
+  font-size: 11px;
+}
+.deal-title {
+  margin: 12px 0 8px;
+  font-size: clamp(64px, 14vw, 128px);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+.deal-sub {
+  max-width: 28rem;
+  margin: 0 auto;
+  color: var(--bone);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.35;
+}
+.unsure {
+  display: none;
+  margin: 18px auto 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 14px;
+}
+html.pack-static .unsure { display: block; }
+.unsure a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; }
+.takeover-ask {
+  max-width: 40rem;
+  margin: 22px auto 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.takeover-ask a {
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

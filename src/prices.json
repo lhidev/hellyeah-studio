@@ -1,22 +1,26 @@
 {
-  "_comment": "Single source for offer prices. Edit this file, then run python3 src/build.py. Checkout URLs stay in js/config.js.",
-  "drop": {
-    "name": "The Drop",
-    "amount": 750,
-    "display": "$750",
+  "_comment": "Single source for offer prices. Edit this file, then run python3 src/build.py. Checkout stays unwired. CTAs point at the brand-read form.",
+  "campaign": {
+    "name": "The Campaign",
+    "amount": 500,
+    "full": 1000,
+    "display": "$500",
+    "fullDisplay": "$1,000",
     "cadence": "One-time",
-    "spoken": "seven hundred fifty dollars, one time",
-    "buy": "The Drop · $750",
-    "cta": "Buy The Drop"
+    "spoken": "five hundred dollars founding, one thousand full price, one time",
+    "buy": "The Campaign · $500 founding",
+    "cta": "Start The Campaign"
   },
-  "pack": {
-    "name": "The Pack",
-    "amount": 1750,
-    "display": "$1,750",
-    "cadence": "One-time",
-    "spoken": "seventeen hundred fifty dollars, one time",
-    "buy": "The Pack · $1,750",
-    "cta": "Buy The Pack"
+  "always": {
+    "name": "Always On",
+    "amount": 1000,
+    "full": 2000,
+    "display": "$1,000",
+    "fullDisplay": "$2,000",
+    "cadence": "/mo",
+    "spoken": "one thousand dollars a month founding, two thousand full price, three month minimum",
+    "buy": "Always On · $1,000 a month founding",
+    "cta": "Start Always On"
   },
   "takeover": {
     "name": "The Takeover",
@@ -25,6 +29,6 @@
     "cadence": "One-time",
     "spoken": "thirty-five hundred dollars, one time, a two to three week sprint",
     "buy": "The Takeover · $3,500",
-    "cta": "Book The Takeover"
+    "cta": "Ask for The Takeover"
   }
 }

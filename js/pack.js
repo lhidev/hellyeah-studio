@@ -1,8 +1,8 @@
 /* PACK_REV rip-foil silver edge
    Hell Yeah foil pack.
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
-   Common → Rare → Holo. Skip, reduced motion, and a finished pack
-   all land on the static three-up. Session key: hy-pack.
+   The Campaign, then Always On. Skip, reduced motion, and a finished
+   pack land on the static two-up. Session key: hy-pack.
    Art files: media/pack/{pack,back,holo,can}.{avif,webp} */
 (function () {
   "use strict";
@@ -23,14 +23,28 @@
   var statusEl = document.getElementById("packStatus");
   var plain = document.getElementById("packPlain");
   var call = document.getElementById("holoCall");
-  var cards = ["drop", "pack", "takeover"].map(function (key) {
-    return section.querySelector('.card[data-offer="' + key + '"]');
-  }).filter(Boolean);
+  var cards = Array.prototype.slice.call(section.querySelectorAll(".card"));
   var reduce = document.documentElement.classList.contains("reduce");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   var tear = section.classList.contains("is-open") ? 1 : 0;
   var opened = section.classList.contains("is-open");
+  var dealt = false;
+  var dealToken = 0;
+  var openToken = 0;
+  var facesReady = preloadOfferArt();
+  function preloadOfferArt() {
+    var imgs = [].slice.call(section.querySelectorAll(".card img"));
+    return Promise.all(imgs.map(function (img) {
+      img.loading = "eager";
+      if (typeof img.decode === "function") return img.decode().catch(function () {});
+      if (img.complete) return Promise.resolve();
+      return new Promise(function (resolve) {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    }));
+  }
   var pulled = deck ? deck.querySelectorAll(".card").length : 0;
   var busy = false;
   var wired = false;
@@ -77,6 +91,8 @@
         var label = card.querySelector(".label");
         var btn = card.querySelector("[data-buy]");
         if (price) price.textContent = offer.display;
+        var full = card.querySelector("[data-full]");
+        if (full && offer.fullDisplay) full.textContent = offer.fullDisplay;
         if (cadence) cadence.textContent = offer.cadence;
         if (label) label.textContent = offer.cta;
         if (btn) btn.setAttribute("data-buy", offer.buy);
@@ -217,9 +233,38 @@
       { transform: pose, opacity: 0 }
     ], { duration: 880, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" });
   }
+  function restoreFoil() {
+    if (!visual) return;
+    var nodes = [visual].concat([].slice.call(visual.querySelectorAll("*")));
+    nodes.forEach(function (el) {
+      if (!el.getAnimations) return;
+      el.getAnimations().forEach(function (anim) { anim.cancel(); });
+    });
+    [".foil-body", ".foil-left", ".foil-right"].forEach(function (sel) {
+      var el = visual.querySelector(sel);
+      if (!el) return;
+      el.style.transform = "";
+      el.style.opacity = "";
+    });
+    visual.style.opacity = "";
+    visual.style.transform = "";
+    visual.style.maxHeight = "";
+    visual.style.removeProperty("--tear");
+    visual.style.removeProperty("--jog");
+    visual.style.removeProperty("--tilt-x");
+    visual.style.removeProperty("--tilt-y");
+    visual.classList.remove("is-torn", "is-split", "is-dragging", "is-hot");
+  }
   function openPack() {
     if (opened) return;
     opened = true;
+    var token = ++openToken;
+    facesReady.then(function () {
+      if (token !== openToken || !opened) return;
+      revealPack();
+    });
+  }
+  function revealPack() {
     tear = 1;
     if (visual) visual.style.setProperty("--tear", "1");
     flyHalf(visual && visual.querySelector(".foil-left"), "-72%", "4%", -18);
@@ -227,17 +272,58 @@
     flyHalf(visual && visual.querySelector(".foil-body"), "0%", "62%", 7);
     section.classList.add("is-open");
     later(function () {
+      if (!opened) return;
       if (visual) visual.classList.add("is-split");
     }, 920);
-    if (pullBtn) pullBtn.hidden = false;
     if (tearEl) tearEl.tabIndex = -1;
-    save("pull:" + pulled);
-    status("Pack’s open. Common card on top.");
+    dealBoth(true);
     updatePullLabel();
     noise(0.16, 880, 0.45, 0.16);
     tone(78, 0.22, "sine", 0.1);
     var active = document.activeElement;
     if (pullBtn && (active === tearEl || active === ripBtn)) pullBtn.focus();
+  }
+  function dealBoth(animate) {
+    if (dealt) return;
+    dealt = true;
+    var token = ++dealToken;
+    var origin = visual ? visual.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+    var ox = origin.left + origin.width / 2;
+    var oy = origin.top + origin.height * 0.42;
+    section.classList.add("is-dealing");
+    cards.forEach(function (card) {
+      if (deck) deck.appendChild(card);
+      card.classList.remove("is-down", "is-turning", "is-showpiece");
+      card.classList.add("is-out");
+      card.style.transform = "";
+    });
+    showOffers();
+    if (pullBtn) pullBtn.hidden = true;
+    save("static");
+    status("Both offers. The Campaign and Always On.");
+    function finish() {
+      if (token !== dealToken) return;
+      section.classList.remove("is-dealing", "is-open");
+      document.documentElement.classList.remove("pack-live");
+      document.documentElement.classList.add("pack-static");
+      if (rerip && !reduce) rerip.hidden = false;
+    }
+    if (!animate || reduce) {
+      finish();
+      return;
+    }
+    cards.forEach(function (card, i) {
+      var to = card.getBoundingClientRect();
+      var dx = ox - (to.left + to.width / 2);
+      var dy = oy - (to.top + to.height / 2);
+      var rot = i === 0 ? -8 : 8;
+      if (!card.animate) return;
+      card.animate([
+        { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) rotate(" + rot + "deg) scale(0.55)", opacity: 0 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 500, delay: i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+    });
+    later(finish, 700);
   }
   function updatePullLabel() {
     if (!pullBtn) return;
@@ -250,9 +336,9 @@
     pullBtn.hidden = false;
     var text = "Pull the next card";
     var offer = card.getAttribute("data-offer");
-    if (offer === "drop") text = "Pull The Drop";
-    else if (offer === "pack") text = "Pull The Pack";
-    else text = "Pull The Takeover";
+    if (offer === "campaign") text = "Pull The Campaign";
+    else if (offer === "always") text = "Pull Always On";
+    else text = "Pull the next card";
     if (label) label.textContent = text;
   }
   function topCard() {
@@ -283,7 +369,7 @@
       busy = false;
       if (pulled >= cards.length) {
         save("static");
-        status("All three plans. The Takeover is the holo.");
+        status("Both offers. The Campaign and Always On.");
         section.classList.add("is-clear");
         if (pullBtn) pullBtn.hidden = true;
         later(function () {
@@ -297,17 +383,17 @@
       }
       save("pull:" + pulled);
       updatePullLabel();
-      if (card.getAttribute("data-offer") === "drop") status("The Drop is out. Rare is next.");
-      else status("The Pack is out. Last card is the holo.");
+      if (card.getAttribute("data-offer") === "campaign") status("The Campaign is out. Always On is next.");
+      else status("Always On is out.");
       if (refocus && pullBtn && !pullBtn.hidden) pullBtn.focus();
     }
     if (card.animate && !reduce) {
       var motion = card.animate([
         { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")" },
         { transform: "translate(0,0) scale(1)" }
-      ], { duration: 680, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+      ], { duration: 520, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
       motion.onfinish = function () { motion.cancel(); done(); };
-      later(done, 760);
+      later(done, 560);
     } else {
       done();
     }
@@ -322,7 +408,7 @@
     card.classList.add("is-turning");
     noise(0.05, 2500, 1.1, 0.1);
     var holo = card.classList.contains("c-holo");
-    var wait = 560;
+    var wait = 420;
     if (holo) {
       section.classList.add("is-reveal");
       card.classList.add("is-showpiece");
@@ -339,29 +425,23 @@
   function goStatic(moveFocus) {
     clearTimers();
     drag = null;
-    save("static");
-    cards.forEach(function (card) {
-      if (deck) deck.appendChild(card);
-      card.classList.remove("is-down", "is-turning", "is-showpiece");
-      card.classList.add("is-out");
-      card.style.transform = "";
-    });
-    showOffers();
-    section.classList.remove("is-open", "is-reveal", "is-flicking", "is-clear");
+    dealBoth(false);
     if (call) call.hidden = true;
-    if (pullBtn) pullBtn.hidden = true;
-    if (rerip && !reduce) rerip.hidden = false;
-    document.documentElement.classList.remove("pack-live");
-    document.documentElement.classList.add("pack-static");
-    status("All three plans.");
     if (moveFocus && cards[0]) {
-      var heading = cards[0].querySelector("h3");
+      var heading = cards[0].querySelector(".offer-name");
       if (heading) heading.focus();
     }
   }
   function resetPlay() {
     clearTimers();
+    openToken += 1;
     opened = false;
+    dealt = false;
+    dealToken += 1;
+    cards.forEach(function (card) {
+      if (card.getAnimations) card.getAnimations().forEach(function (anim) { anim.cancel(); });
+    });
+    section.classList.remove("is-dealing");
     pulled = 0;
     tear = 0;
     cards.forEach(function (card, index) {
@@ -376,20 +456,14 @@
     section.classList.remove("is-open", "is-reveal", "is-flicking", "is-clear");
     document.documentElement.classList.remove("pack-static");
     document.documentElement.classList.add("pack-live");
-    if (visual) {
-      visual.style.opacity = "";
-      visual.style.transform = "";
-      visual.style.removeProperty("--tear");
-      visual.style.removeProperty("--jog");
-      visual.classList.remove("is-torn", "is-split");
-    }
+    restoreFoil();
     setTear(0);
     if (tearEl) tearEl.tabIndex = 0;
     if (pullBtn) pullBtn.hidden = true;
     if (rerip) rerip.hidden = true;
     if (call) call.hidden = true;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    status("Sealed foil. Three cards inside.");
+    status("Sealed foil. Two cards inside.");
     updatePullLabel();
     boot();
     if (tearEl) tearEl.focus();
@@ -398,7 +472,7 @@
   function onPointerDown(event) {
     if (event.button != null && event.button !== 0) return;
     if (event.target.closest("button, a")) return;
-    if (opened && busy) return;
+    if (opened || dealt) return;
     if (event.pointerType === "touch") event.preventDefault();
     arm();
     if (soundOn) ensureAudio();
@@ -408,7 +482,7 @@
       y: event.clientY,
       lastY: event.clientY,
       tear: tear,
-      pull: opened,
+      pull: false,
       card: opened ? topCard() : null,
       lift: 0
     };
@@ -592,6 +666,26 @@
       }
     });
   }
+  var sheet = document.getElementById("offerSheet");
+  if (sheet) {
+    section.addEventListener("click", function (event) {
+      var opener = event.target.closest("[data-sheet]");
+      if (!opener || !section.contains(opener)) return;
+      var id = opener.getAttribute("data-sheet");
+      sheet.querySelectorAll("[data-panel]").forEach(function (panel) {
+        var on = panel.getAttribute("data-panel") === id;
+        panel.hidden = !on;
+        var title = panel.querySelector("h3");
+        if (on && title) title.id = "sheetTitle";
+        else if (title && title.id === "sheetTitle") title.removeAttribute("id");
+      });
+      if (sheet.showModal) sheet.showModal();
+    });
+    sheet.addEventListener("click", function (event) {
+      if (event.target.closest("[data-close]") || event.target === sheet) sheet.close();
+    });
+  }
+
   if (skip) {
     skip.addEventListener("click", function (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
@@ -601,6 +695,29 @@
   }
   if (rerip) {
     rerip.addEventListener("click", resetPlay);
+  }
+
+  if (!reduce && deck) {
+    deck.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      var card = event.target.closest(".card");
+      if (!card || !deck.contains(card)) return;
+      var box = card.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      var px = (event.clientX - box.left) / box.width - 0.5;
+      var py = (event.clientY - box.top) / box.height - 0.5;
+      card.classList.add("is-tilting");
+      card.style.setProperty("--ry", (Math.max(-5, Math.min(5, px * 10))).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (Math.max(-5, Math.min(5, -py * 8))).toFixed(2) + "deg");
+    });
+    function restTilt() {
+      cards.forEach(function (card) {
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    }
+    deck.addEventListener("pointerleave", restTilt);
   }
 
   if (reduce) {
