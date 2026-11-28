@@ -29,6 +29,20 @@
 
   var tear = section.classList.contains("is-open") ? 1 : 0;
   var opened = section.classList.contains("is-open");
+  var openToken = 0;
+  var facesReady = preloadOfferArt();
+  function preloadOfferArt() {
+    var imgs = [].slice.call(section.querySelectorAll(".card .thumb img"));
+    return Promise.all(imgs.map(function (img) {
+      img.loading = "eager";
+      if (typeof img.decode === "function") return img.decode().catch(function () {});
+      if (img.complete) return Promise.resolve();
+      return new Promise(function (resolve) {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    }));
+  }
   var pulled = deck ? deck.querySelectorAll(".card").length : 0;
   var busy = false;
   var wired = false;
@@ -217,9 +231,38 @@
       { transform: pose, opacity: 0 }
     ], { duration: 880, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" });
   }
+  function restoreFoil() {
+    if (!visual) return;
+    var nodes = [visual].concat([].slice.call(visual.querySelectorAll("*")));
+    nodes.forEach(function (el) {
+      if (!el.getAnimations) return;
+      el.getAnimations().forEach(function (anim) { anim.cancel(); });
+    });
+    [".foil-body", ".foil-left", ".foil-right"].forEach(function (sel) {
+      var el = visual.querySelector(sel);
+      if (!el) return;
+      el.style.transform = "";
+      el.style.opacity = "";
+    });
+    visual.style.opacity = "";
+    visual.style.transform = "";
+    visual.style.maxHeight = "";
+    visual.style.removeProperty("--tear");
+    visual.style.removeProperty("--jog");
+    visual.style.removeProperty("--tilt-x");
+    visual.style.removeProperty("--tilt-y");
+    visual.classList.remove("is-torn", "is-split", "is-dragging", "is-hot");
+  }
   function openPack() {
     if (opened) return;
     opened = true;
+    var token = ++openToken;
+    facesReady.then(function () {
+      if (token !== openToken || !opened) return;
+      revealPack();
+    });
+  }
+  function revealPack() {
     tear = 1;
     if (visual) visual.style.setProperty("--tear", "1");
     flyHalf(visual && visual.querySelector(".foil-left"), "-72%", "4%", -18);
@@ -227,6 +270,7 @@
     flyHalf(visual && visual.querySelector(".foil-body"), "0%", "62%", 7);
     section.classList.add("is-open");
     later(function () {
+      if (!opened) return;
       if (visual) visual.classList.add("is-split");
     }, 920);
     if (pullBtn) pullBtn.hidden = false;
@@ -361,6 +405,7 @@
   }
   function resetPlay() {
     clearTimers();
+    openToken += 1;
     opened = false;
     pulled = 0;
     tear = 0;
@@ -376,13 +421,7 @@
     section.classList.remove("is-open", "is-reveal", "is-flicking", "is-clear");
     document.documentElement.classList.remove("pack-static");
     document.documentElement.classList.add("pack-live");
-    if (visual) {
-      visual.style.opacity = "";
-      visual.style.transform = "";
-      visual.style.removeProperty("--tear");
-      visual.style.removeProperty("--jog");
-      visual.classList.remove("is-torn", "is-split");
-    }
+    restoreFoil();
     setTear(0);
     if (tearEl) tearEl.tabIndex = 0;
     if (pullBtn) pullBtn.hidden = true;

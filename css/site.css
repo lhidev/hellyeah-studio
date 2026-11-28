@@ -1533,37 +1533,28 @@ body.sub footer { margin-top: auto; padding-top: 48px; color: var(--mute); font-
 body.sub footer a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 59, 31, 0.85); }
 
 /* ---------- OFFERS ---------- */
-.founding {
-  max-width: 38rem;
-  margin: 8px auto 28px;
-  padding: 0;
-  text-align: left;
-}
-.pull-head .founding,
-.pull-head .founding p,
-.pull-head .founding .founding-line { text-align: left; }
-.founding-kicker {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--red);
-  letter-spacing: 0.16em;
-}
-.founding-line {
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-.founding p:last-child { margin-top: 10px; color: var(--bone); }
-.takeover-ask {
-  max-width: 40rem;
-  margin: 28px auto 0;
+.founding-note {
+  max-width: 36rem;
+  margin: 14px auto 0;
+  color: rgba(242, 237, 228, 0.72);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
   text-align: center;
 }
-.takeover-kicker { color: var(--red); letter-spacing: 0.16em; }
-.takeover-line { font-size: clamp(32px, 5vw, 56px); line-height: 0.9; text-transform: uppercase; margin: 6px 0 10px; }
-.takeover-ask p:nth-of-type(3) { margin: 0 auto 16px; max-width: 34rem; }
-.takeover-ask .btn { display: inline-flex; }
+.takeover-ask {
+  max-width: 40rem;
+  margin: 22px auto 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.takeover-ask a {
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {

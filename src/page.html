@@ -338,13 +338,9 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </script>
   <div class="pull-head wrap">
     <p class="eyebrow mono reveal"><span class="idx">07</span> Pricing</p>
-    <aside class="founding reveal">
-      <p class="mono founding-kicker">Founding five</p>
-      <p class="founding-line disp">The first five brands lock the founding price for three months.</p>
-      <p>In return: a case study, a testimonial, and read access to Shopify and the ad results. Not a countdown. A deal.</p>
-    </aside>
     <h2 class="big disp reveal" id="h-cards">Pull your <span class="it red">card.</span></h2>
-    <p class="prose reveal">Two ways in. The founding price is on the card, full price struck through. No discovery call. Rip the foil, or skip straight to both.</p>
+    <p class="prose reveal">Rip the foil, or skip straight to both.</p>
+    <p class="founding-note mono reveal">Founding price for the first 5 brands · 3-month lock · in exchange for a case study</p>
   </div>
   <div class="pack-plain" id="packPlain" hidden>
     <h3>The two offers</h3>
@@ -403,10 +399,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <span class="tear-line" aria-hidden="true"></span>
         <span class="tear-thumb" aria-hidden="true"></span>
       </div>
-      <div class="holo-call" id="holoCall" hidden aria-hidden="true">
-        <span class="mono">Ultra rare</span>
-        <strong class="disp">Holo <span class="it">pull</span></strong>
-      </div>
       <div class="burst" aria-hidden="true">
         <i style="--dx:-80px;--dy:-120px"></i>
         <i style="--dx:86px;--dy:-100px"></i>
@@ -422,10 +414,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <i style="--dx:152px;--dy:-70px"></i>
       </div>
     </div>
-    <div class="tier-nav mono" id="tierNav" role="tablist" aria-label="Plans">
-      <button type="button" role="tab" id="tierCampaign" aria-selected="true" data-tier="0">Campaign</button>
-      <button type="button" role="tab" id="tierAlways" aria-selected="false" data-tier="1">Always On</button>
-    </div>
     <p class="pack-hint mono" id="packHint">Grab the notch. Rip down the middle. Tap the pack, or press Enter.</p>
     <button class="btn sm" type="button" id="packRip">Rip the pack <span class="ar" aria-hidden="true">→</span></button>
     <button class="btn" type="button" id="pullNext" hidden><span class="label">Pull the next card</span> <span class="ar" aria-hidden="true">→</span></button>
@@ -434,73 +422,48 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <div class="top mono"><span class="plaque">Founding</span><span>01/02</span></div>
-              <div class="win">
-                <picture>
-                  <source srcset="media/pack/can.avif" type="image/avif">
-                  <img src="media/pack/can.webp" alt="" width="560" height="1151" decoding="async" loading="lazy" draggable="false">
-                </picture>
-                <span class="ser mono">HY-001</span>
+              <div class="top mono"><span class="name">The Campaign</span><span class="plaque">Founding</span></div>
+              <div class="thumb" aria-hidden="true">
+                <img src="media/pack/can.webp" alt="" width="560" height="1151" decoding="async" loading="lazy" draggable="false">
               </div>
-              <h3 class="disp" id="offer-campaign" tabindex="-1">The <span class="it">Campaign</span></h3>
-              <p class="tag it">One idea. Built to sell.</p>
+              <h3 class="disp" id="offer-campaign" tabindex="-1">One hero spot, 3 hook cutdowns, and stills.</h3>
+              <div class="price"><span class="now"><b data-price>{{CAMPAIGN_PRICE}}</b><s data-full>{{CAMPAIGN_FULL}}</s></span><small class="mono" data-cadence>{{CAMPAIGN_CADENCE}}</small></div>
               <ul>
                 <li>We study your site and pitch 3 ideas. You pick 1.</li>
-                <li>1 hero spot, 3 hook cutdowns, and stills</li>
-                <li>Credits toward month one of Always On if you upgrade within 30 days</li>
+                <li>1 hero spot, 3 hook cutdowns, and stills.</li>
+                <li>Credits toward month one of Always On if you upgrade within 30 days.</li>
               </ul>
-              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
-              <div class="price"><span class="now"><b data-price>{{CAMPAIGN_PRICE}}</b><s data-full>{{CAMPAIGN_FULL}}</s></span><small class="mono" data-cadence>{{CAMPAIGN_CADENCE}}</small></div>
+              <p class="best"><b>Best for:</b> one idea you pick, built once.</p>
               <a class="btn" href="#test"><span class="label">{{CAMPAIGN_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="back" aria-hidden="true"></div>
         </div>
       </article>
       <article class="card c-rare is-down" data-offer="always" style="--stack:1;--z:1">
         <div class="inner">
           <div class="face">
             <div class="sheet">
-              <div class="top mono"><span class="plaque">Monthly</span><span>02/02</span></div>
-              <div class="win win-tri">
-                <picture>
-                  <source srcset="media/pack/can.avif" type="image/avif">
-                  <img src="media/pack/can.webp" alt="" width="560" height="1151" decoding="async" loading="lazy" draggable="false">
-                </picture>
-                <picture>
-                  <source srcset="media/pack/can.avif" type="image/avif">
-                  <img src="media/pack/can.webp" alt="" width="560" height="1151" decoding="async" loading="lazy" draggable="false">
-                </picture>
-                <picture>
-                  <source srcset="media/pack/can.avif" type="image/avif">
-                  <img src="media/pack/can.webp" alt="" width="560" height="1151" decoding="async" loading="lazy" draggable="false">
-                </picture>
-                <span class="ser mono">HY-002</span>
+              <div class="top mono"><span class="name">Always On</span><span class="plaque">Founding</span></div>
+              <div class="thumb" aria-hidden="true">
+                <img src="media/pack/can.webp" alt="" width="560" height="1151" decoding="async" loading="lazy" draggable="false">
               </div>
-              <h3 class="disp" id="offer-always" tabindex="-1">Always <span class="it">On</span></h3>
-              <p class="tag it">Every month. No leash.</p>
+              <h3 class="disp" id="offer-always" tabindex="-1">1 hero, 4–6 cutdowns, 8 stills, 12–16 posts.</h3>
+              <div class="price"><span class="now"><b data-price>{{ALWAYS_PRICE}}</b><s data-full>{{ALWAYS_FULL}}</s></span><small class="mono">/mo · 3-month min</small></div>
               <ul>
-                <li>3-month minimum. Each month: 1 hero, 4–6 cutdowns, 8 stills, 12–16 posts</li>
-                <li>We post and schedule on 2 organic channels, plus an optional weekly email</li>
-                <li>Monthly performance report. No paid ad management</li>
+                <li>3-month minimum. Each month: 1 hero, 4–6 cutdowns, 8 stills, 12–16 posts.</li>
+                <li>We post and schedule on 2 organic channels, plus an optional weekly email.</li>
+                <li>Monthly performance report. No paid ad management.</li>
               </ul>
-              <button class="more mono" type="button" aria-expanded="false">What's in it</button>
-              <div class="price"><span class="now"><b data-price>{{ALWAYS_PRICE}}</b><s data-full>{{ALWAYS_FULL}}</s></span><small class="mono" data-cadence>{{ALWAYS_CADENCE}}</small></div>
+              <p class="best"><b>Best for:</b> a film every month, posted on two organic channels.</p>
               <a class="btn" href="#test"><span class="label">{{ALWAYS_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="back" aria-hidden="true"></div>
         </div>
       </article>
     </div>
   </div>
   <div class="deck-ctl"><button class="btn ghost sm" type="button" id="rerip" hidden>Rip the pack ↻</button></div>
-  <div class="takeover-ask wrap">
-    <p class="mono takeover-kicker">Big launch</p>
-    <p class="disp takeover-line">Need The <span class="it">Takeover</span>?</p>
-    <p>A 2–3 week sprint. A 15–30s flagship, 2–3 cutdowns, and 5–8 stills. {{TAKEOVER_PRICE}}. Ask for it.</p>
-    <a class="btn ghost" href="#test">{{TAKEOVER_CTA}} <span class="ar" aria-hidden="true">→</span></a>
-  </div>
+  <p class="takeover-ask wrap">Need a big launch? The Takeover is a 2–3 week sprint: a 15–30s flagship, 2–3 cutdowns, and 5–8 stills. {{TAKEOVER_PRICE}}. <a href="#test">Ask for it</a>.</p>
   <script>
   (function () {
     var root = document.documentElement;
