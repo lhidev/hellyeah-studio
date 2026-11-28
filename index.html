@@ -425,7 +425,7 @@ html.reduce .blur-live { transition: none; }
   transform: none;
   animation: none;
 }
-.hero h1 .it { color: var(--red); font-size: 0.96em; line-height: 0.82; }
+.hero h1 .it { color: var(--red); font-size: 1.08em; line-height: 0.78; }
 .lede {
   max-width: 34rem;
   margin-top: 22px;
@@ -433,6 +433,7 @@ html.reduce .blur-live { transition: none; }
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.45;
 }
+.lede-short { display: none; }
 .lede b { font-weight: 700; }
 .ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 26px; }
 .hero-tools {
@@ -606,17 +607,29 @@ html.reduce .blur-live { transition: none; }
   }
   .hero-copy { position: relative; flex: none; width: 100%; }
   .hero-tools { position: absolute; top: 0; right: 0; margin: 0; }
-  .hero-eyebrow { margin-bottom: 2px; font-size: 10px; }
-  .hero h1 { font-size: 24px; width: 100%; }
-  .lede {
-    margin-top: 4px;
-    font-size: 12.5px;
-    line-height: 1.25;
+  .hero-eyebrow {
+    margin-bottom: 12px;
+    max-width: calc(100% - 120px);
+    font-size: 10px;
   }
-  .ctas { margin-top: 6px; gap: 8px; }
-  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; font-size: 11px; letter-spacing: 0.06em; }
-  .hero-tools { margin-top: 0; }
-  .hero .motion-btn { min-height: 24px; font-size: 10px; padding: 0; }
+  .hero h1 {
+    font-size: clamp(40px, 11.4vw, 52px);
+    line-height: 0.84;
+    width: 100%;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .ln { padding-bottom: 0.02em; margin-bottom: -0.02em; }
+  .hero h1 .it { font-size: 1.22em; line-height: 0.72; }
+  .lede-long { display: none; }
+  .lede-short { display: block; }
+  .lede {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .ctas { margin-top: 16px; gap: 10px; }
+  .hero .ctas .btn { min-height: 40px; padding: 8px 12px; font-size: 12px; letter-spacing: 0.06em; }
+  .hero .motion-btn { min-height: 32px; font-size: 10px; padding: 0; }
   .film-deck {
     flex: 1;
     width: 100%;
@@ -633,10 +646,11 @@ html.reduce .blur-live { transition: none; }
   .film-count { margin-top: 8px; color: #fff; }
 }
 @media (max-width: 899px) and (max-height: 700px) {
-  .hero h1 { font-size: 22px; }
-  .lede { margin-top: 2px; font-size: 12px; }
-  .ctas { margin-top: 4px; }
-  .hero .ctas .btn { min-height: 32px; padding: 4px 8px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 44px); }
+  .hero-eyebrow { margin-bottom: 8px; }
+  .lede { margin-top: 10px; font-size: 14px; }
+  .ctas { margin-top: 12px; }
+  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; }
 }
 @media (min-width: 900px) {
   .hero-scrim {
@@ -662,10 +676,10 @@ html.reduce .blur-live { transition: none; }
   .dcard-chip { font-size: 10px; letter-spacing: 0.12em; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=407324117307" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=c5e53a2e6e80" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=407324117307">
-<link rel="stylesheet" href="css/pack.css?v=407324117307">
+<link rel="stylesheet" href="css/site.css?v=c5e53a2e6e80">
+<link rel="stylesheet" href="css/pack.css?v=c5e53a2e6e80">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -697,12 +711,12 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
-    <a href="#founder"><span>03</span> Studio</a>
-    <a href="#work"><span>04</span> Work</a>
-    <a href="#process"><span>06</span> How it works</a>
-    <a href="#cards"><span>07</span> Pricing</a>
-    <a href="#test"><span>08</span> Free brand read</a>
-    <a href="#faq"><span>09</span> FAQ</a>
+    <a href="#founder">Studio</a>
+    <a href="#work">Work</a>
+    <a href="#process">How it works</a>
+    <a href="#cards">Pricing</a>
+    <a href="#test">Free brand read</a>
+    <a href="#faq">FAQ</a>
   </nav>
 </div>
 
@@ -722,7 +736,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <span class="ln"><span>that gets a</span></span>
         <span class="ln"><span class="it">hell yeah.</span></span>
       </h1>
-      <p class="lede">Ring lights are how products disappear. Hell Yeah runs AI campaigns for DTC product brands: we read your site, pitch the idea, and make the film a crew and $40k used to buy. No shoot. On Always On, we post it too. Built to <b>sell the damn thing.</b></p>
+      <p class="lede lede-short">We read your site, pitch the idea, and make the film. No shoot. Built to <b>sell the damn thing.</b></p>
+      <p class="lede lede-long">Ring lights are how products disappear. Hell Yeah runs AI campaigns for DTC product brands: we read your site, pitch the idea, and make the film a crew and $40k used to buy. No shoot. On Always On, we post it too. Built to <b>sell the damn thing.</b></p>
       <div class="ctas">
         <a class="btn" href="#test">Free brand read <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#cards">See the prices</a>
@@ -970,7 +985,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="407324117307" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="c5e53a2e6e80" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1006,15 +1021,15 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
-            <source srcset="media/pack/pack.avif?v=407324117307" type="image/avif">
-            <img src="media/pack/pack.webp?v=407324117307" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            <source srcset="media/pack/pack.avif?v=c5e53a2e6e80" type="image/avif">
+            <img src="media/pack/pack.webp?v=c5e53a2e6e80" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
         </div>
         <div class="foil-left">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=407324117307" type="image/avif">
-              <img src="media/pack/pack.webp?v=407324117307" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=c5e53a2e6e80" type="image/avif">
+              <img src="media/pack/pack.webp?v=c5e53a2e6e80" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1022,8 +1037,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="foil-right">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=407324117307" type="image/avif">
-              <img src="media/pack/pack.webp?v=407324117307" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=c5e53a2e6e80" type="image/avif">
+              <img src="media/pack/pack.webp?v=c5e53a2e6e80" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1274,17 +1289,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=407324117307" defer></script>
-<script src="js/main.js?v=407324117307" defer></script>
+<script src="js/config.js?v=c5e53a2e6e80" defer></script>
+<script src="js/main.js?v=c5e53a2e6e80" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=407324117307";
+    packCss.href = "css/pack.css?v=c5e53a2e6e80";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=407324117307";
+    packJs.src = "js/pack.js?v=c5e53a2e6e80";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");

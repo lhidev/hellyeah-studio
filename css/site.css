@@ -394,7 +394,7 @@ html.reduce .blur-live { transition: none; }
   transform: none;
   animation: none;
 }
-.hero h1 .it { color: var(--red); font-size: 0.96em; line-height: 0.82; }
+.hero h1 .it { color: var(--red); font-size: 1.08em; line-height: 0.78; }
 .lede {
   max-width: 34rem;
   margin-top: 22px;
@@ -402,6 +402,7 @@ html.reduce .blur-live { transition: none; }
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.45;
 }
+.lede-short { display: none; }
 .lede b { font-weight: 700; }
 .ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 26px; }
 .hero-tools {
@@ -575,17 +576,29 @@ html.reduce .blur-live { transition: none; }
   }
   .hero-copy { position: relative; flex: none; width: 100%; }
   .hero-tools { position: absolute; top: 0; right: 0; margin: 0; }
-  .hero-eyebrow { margin-bottom: 2px; font-size: 10px; }
-  .hero h1 { font-size: 24px; width: 100%; }
-  .lede {
-    margin-top: 4px;
-    font-size: 12.5px;
-    line-height: 1.25;
+  .hero-eyebrow {
+    margin-bottom: 12px;
+    max-width: calc(100% - 120px);
+    font-size: 10px;
   }
-  .ctas { margin-top: 6px; gap: 8px; }
-  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; font-size: 11px; letter-spacing: 0.06em; }
-  .hero-tools { margin-top: 0; }
-  .hero .motion-btn { min-height: 24px; font-size: 10px; padding: 0; }
+  .hero h1 {
+    font-size: clamp(40px, 11.4vw, 52px);
+    line-height: 0.84;
+    width: 100%;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .ln { padding-bottom: 0.02em; margin-bottom: -0.02em; }
+  .hero h1 .it { font-size: 1.22em; line-height: 0.72; }
+  .lede-long { display: none; }
+  .lede-short { display: block; }
+  .lede {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .ctas { margin-top: 16px; gap: 10px; }
+  .hero .ctas .btn { min-height: 40px; padding: 8px 12px; font-size: 12px; letter-spacing: 0.06em; }
+  .hero .motion-btn { min-height: 32px; font-size: 10px; padding: 0; }
   .film-deck {
     flex: 1;
     width: 100%;
@@ -602,10 +615,11 @@ html.reduce .blur-live { transition: none; }
   .film-count { margin-top: 8px; color: #fff; }
 }
 @media (max-width: 899px) and (max-height: 700px) {
-  .hero h1 { font-size: 22px; }
-  .lede { margin-top: 2px; font-size: 12px; }
-  .ctas { margin-top: 4px; }
-  .hero .ctas .btn { min-height: 32px; padding: 4px 8px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 44px); }
+  .hero-eyebrow { margin-bottom: 8px; }
+  .lede { margin-top: 10px; font-size: 14px; }
+  .ctas { margin-top: 12px; }
+  .hero .ctas .btn { min-height: 36px; padding: 6px 10px; }
 }
 @media (min-width: 900px) {
   .hero-scrim {
