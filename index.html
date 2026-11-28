@@ -725,7 +725,14 @@ body.motion-off .hcard-inner { transition: none !important; }
     touch-action: pan-y;
   }
   .hero-tools { order: 6; }
-  .hero-fan { max-width: 100%; margin: 0 calc(var(--fan-x) * 2) calc(var(--fan-y) * 2) 0; }
+  .hero-fan { max-width: 100%; margin: 0 14px 48px 0; }
+  .deal-cue {
+    position: relative;
+    z-index: 6;
+    margin-top: 2px;
+    padding: 4px 0 2px;
+    background: var(--ink);
+  }
   .hcard-face { padding: 5px; }
   .hcard-sheet { gap: 4px; padding: 5px 5px 4px; }
   .hcard-top, .hcard-foot { min-height: 16px; font-size: 9px; }
@@ -736,7 +743,7 @@ body.motion-off .hcard-inner { transition: none !important; }
     aspect-ratio: auto;
   }
   .sound-btn { font-size: 9px; letter-spacing: 0.08em; min-width: 0; min-height: 24px; }
-  .deal-cue { margin-top: 6px; justify-content: center; }
+  .deal-cue { margin-top: 0; justify-content: center; }
   .hero-eyebrow { font-size: 10px; }
   .hero h1 { font-size: clamp(30px, 8.6vw, 38px); }
   .lede {
@@ -758,11 +765,11 @@ body.motion-off .hcard-inner { transition: none !important; }
   .hero-ambient::before { background-image: url("media/hell-yeah-coffee-ambient.jpg"); }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=b028d07fa7ae" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/pack.css?v=b028d07fa7ae" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=88cbd01d27aa" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/pack.css?v=88cbd01d27aa" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=b028d07fa7ae">
-<link rel="stylesheet" href="css/pack.css?v=b028d07fa7ae">
+<link rel="stylesheet" href="css/site.css?v=88cbd01d27aa">
+<link rel="stylesheet" href="css/pack.css?v=88cbd01d27aa">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -1035,7 +1042,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <div class="turn-sticky">
       <p class="turn-phrase" aria-hidden="true">
         <span class="tp-no disp">Hell no<span class="strike"></span></span>
-        <span class="tp-yes disp">Hell <span class="it">yeah.</span></span>
+        <span class="tp-yes disp">Hell yeah.</span>
       </p>
     </div>
   </div>
@@ -1198,7 +1205,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="b028d07fa7ae" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="88cbd01d27aa" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1529,8 +1536,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=b028d07fa7ae" defer></script>
-<script src="js/pack.js?v=b028d07fa7ae" defer></script>
-<script src="js/main.js?v=b028d07fa7ae" defer></script>
+<script src="js/config.js?v=88cbd01d27aa" defer></script>
+<script src="js/pack.js?v=88cbd01d27aa" defer></script>
+<script src="js/main.js?v=88cbd01d27aa" defer></script>
 </body>
 </html>

@@ -342,15 +342,17 @@
     }
     if (turn && !reduce) {
       const rect = turn.getBoundingClientRect();
-      const span = turn.offsetHeight - window.innerHeight;
-      const p = span <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / span));
-      turn.style.setProperty("--strike", String(Math.min(1, p / 0.36)));
-      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.3) / 0.28))));
-      if (!turn.dataset.hit && p > 0.08) {
+      const vh = window.innerHeight || 1;
+      const start = vh * 0.92;
+      const end = vh * 0.46;
+      const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+      turn.style.setProperty("--strike", String(Math.min(1, p / 0.42)));
+      turn.style.setProperty("--yes", String(Math.min(1, Math.max(0, (p - 0.34) / 0.36))));
+      if (!turn.dataset.hit && p > 0.12) {
         turn.dataset.hit = "1";
         turn.classList.add("is-hit");
       }
-      if (!turn.dataset.slam && p > 0.34) {
+      if (!turn.dataset.slam && p > 0.42) {
         turn.dataset.slam = "1";
         turn.classList.add("is-slam");
       }
