@@ -279,9 +279,49 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <video muted loop playsinline preload="none" width="1080" height="1920" data-src-desktop="media/hot-sauce-1080x1920.mp4" data-src-mobile="media/hot-sauce-720x1280.mp4" aria-hidden="true"></video>
       <div class="cap"><div><b>Hell Yeah Hot Sauce</b><small class="mono">Reel 003 · ribbon, then the bottle</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
-    <!-- SWAP tile 02: still src, or replace the img with a video using the tile 01 pattern. -->
-    <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
+    <!--
+      Lunar Burn. Soy candle spot. Studio spec, not a client job.
+      Vertical 9:16, silent, 9.6s, 24fps. Poster first. The reel script
+      loads the 720 file under 900px and the 1080 file above it, plays
+      while the tile is on screen, and pauses when it leaves.
+        assets/work/lunar-burn/lunar-burn-1080.mp4
+        assets/work/lunar-burn/lunar-burn-720.mp4
+        assets/work/lunar-burn/lunar-burn-poster.webp
+        assets/work/lunar-burn/lunar-burn-poster.jpg
+    -->
+    <a class="tile reel reveal" id="lunar-burn" href="#test" data-cur="PLAY" aria-label="Lunar Burn, soy candle spot. Silent studio spec, not a client job. The wick catches and an eclipse fire ring ignites above the candle.">
       <span class="num mono">04</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/lunar-burn/lunar-burn-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/lunar-burn/lunar-burn-poster.jpg" width="720" height="1280" alt="Lunar Burn soy candle, a studio spec: a lit black Hell Yeah candle under an eclipse ring of fire." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/lunar-burn/lunar-burn-poster.webp" width="720" height="1280" data-src-desktop="assets/work/lunar-burn/lunar-burn-1080.mp4" data-src-mobile="assets/work/lunar-burn/lunar-burn-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Lunar Burn</b><small class="mono">Soy candle · eclipse ignite</small></div><span class="play" aria-hidden="true">▶</span></div>
+    </a>
+    <!--
+      Cold Snap. Cooling face gel spot. Studio spec, not a client job.
+      Vertical 9:16, silent, 10s, 24fps. Poster first. The reel script
+      loads the 720 file under 900px and the 1080 file above it, plays
+      while the tile is on screen, and pauses when it leaves.
+        assets/work/cold-snap/cold-snap-1080.mp4
+        assets/work/cold-snap/cold-snap-720.mp4
+        assets/work/cold-snap/cold-snap-poster.webp
+        assets/work/cold-snap/cold-snap-poster.jpg
+    -->
+    <a class="tile reel reveal" id="cold-snap" href="#test" data-cur="PLAY" aria-label="Cold Snap, cooling face gel spot. Silent studio spec, not a client job. A jar frozen in an ice block cracks and the ice splits away.">
+      <span class="num mono">05</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/cold-snap/cold-snap-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/cold-snap/cold-snap-poster.jpg" width="720" height="1280" alt="Cold Snap cooling face gel, a studio spec: a black Hell Yeah jar in broken ice, with cold vapor." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/cold-snap/cold-snap-poster.webp" width="720" height="1280" data-src-desktop="assets/work/cold-snap/cold-snap-1080.mp4" data-src-mobile="assets/work/cold-snap/cold-snap-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Cold Snap</b><small class="mono">Cooling face gel · ice break</small></div><span class="play" aria-hidden="true">▶</span></div>
+    </a>
+    <!-- Temp still. Not a client product. Swap the picture for a reel using the Devil Horns pattern. -->
+    <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
+      <span class="num mono">06</span>
       <span class="chip">Temp still</span>
       <picture>
         <source srcset="media/slot-hand.avif" type="image/avif" width="900" height="1594">
@@ -289,16 +329,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <img src="media/slot-hand.jpg" width="900" height="1594" alt="Placeholder still, not a client product: a black leather glove lifting a foil card pack from a gold-trimmed vending machine." loading="lazy" decoding="async">
       </picture>
       <div class="cap"><div><b>The Grab</b><small class="mono">Studio spec · still · shot 02</small></div><span class="play" aria-hidden="true">▶</span></div>
-    </a>
-    <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: beverage">
-      <span class="num mono">05</span><span class="chip">Slot open</span>
-      <span class="ghostcat" aria-hidden="true">Beverage</span>
-      <div class="cap"><div><b>Can vs. Wave</b><small class="mono">Beverage commercial · open</small></div></div>
-    </a>
-    <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: fragrance and candles">
-      <span class="num mono">06</span><span class="chip">Slot open</span>
-      <span class="ghostcat" aria-hidden="true">Fragrance</span>
-      <div class="cap"><div><b>Lunar Burn</b><small class="mono">Candle commercial · open</small></div></div>
     </a>
     <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: spirits">
       <span class="num mono">07</span><span class="chip">Slot open</span>
