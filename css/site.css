@@ -1129,7 +1129,6 @@ html:not(.js) .cross-flash { display: none; }
 }
 .tile .cap small { display: block; margin-top: 6px; color: var(--mute); }
 .tile .num { position: absolute; top: 12px; left: 12px; z-index: 2; color: var(--bone); }
-.tile .chip { position: absolute; top: 12px; right: 12px; z-index: 2; }
 .play {
   width: 44px;
   height: 44px;
