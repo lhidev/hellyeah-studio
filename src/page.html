@@ -215,7 +215,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <p class="eyebrow mono reveal"><span class="idx">04</span> Reel</p>
       <h2 class="big disp reveal" id="h-work">Larger <br>than <span class="it red">life.</span></h2>
     </div>
-    <p class="prose reveal">Campaign films, planned shot by shot before a frame moves. Specs are marked. New work lands here as it ships. The open slots stay open. One of them can be yours.</p>
+    <p class="prose reveal">Campaign films, planned shot by shot before a frame moves. Specs are marked. New work lands here as it ships. Next slot could be yours.</p>
   </div>
   <div class="grid wrap">
     <!--
@@ -319,21 +319,45 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <video muted loop playsinline autoplay preload="metadata" poster="assets/work/cold-snap/cold-snap-poster.webp" width="720" height="1280" data-src-desktop="assets/work/cold-snap/cold-snap-1080.mp4" data-src-mobile="assets/work/cold-snap/cold-snap-720.mp4" aria-hidden="true"></video>
       <div class="cap"><div><b>Cold Snap</b><small class="mono">Cooling face gel · ice break</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
-    <!-- Temp still. Not a client product. Swap the picture for a reel using the Devil Horns pattern. -->
-    <a class="tile reveal" href="#test" data-cur="SOON" aria-label="The Grab. Studio spec still. Placeholder, not a client product.">
+    <!--
+      Low End. Speaker spot. Studio spec, not a client job.
+      Vertical 9:16, silent, 6.2s, 25fps. Poster first. The reel script
+      loads the 720 file under 900px and the 1080 file above it, plays
+      while the tile is on screen, and pauses when it leaves.
+        assets/work/low-end/low-end-1080.mp4
+        assets/work/low-end/low-end-720.mp4
+        assets/work/low-end/low-end-poster.webp
+        assets/work/low-end/low-end-poster.jpg
+    -->
+    <a class="tile reel reveal" id="low-end" href="#test" data-cur="PLAY" aria-label="Low End, speaker spot. Silent studio spec, not a client job. A matte black cylinder speaker in purple smoke.">
       <span class="num mono">06</span>
-      <span class="chip">Temp still</span>
-      <picture>
-        <source srcset="media/slot-hand.avif" type="image/avif" width="900" height="1594">
-        <source srcset="media/slot-hand.webp" type="image/webp" width="900" height="1594">
-        <img src="media/slot-hand.jpg" width="900" height="1594" alt="Placeholder still, not a client product: a black leather glove lifting a foil card pack from a gold-trimmed vending machine." loading="lazy" decoding="async">
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/low-end/low-end-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/low-end/low-end-poster.jpg" width="720" height="1280" alt="Low End speaker, a studio spec: a matte black Hell Yeah cylinder speaker in purple smoke." loading="lazy" decoding="async">
       </picture>
-      <div class="cap"><div><b>The Grab</b><small class="mono">Studio spec · still · shot 02</small></div><span class="play" aria-hidden="true">▶</span></div>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/low-end/low-end-poster.webp" width="720" height="1280" data-src-desktop="assets/work/low-end/low-end-1080.mp4" data-src-mobile="assets/work/low-end/low-end-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Low End</b><small class="mono">Speaker · bass drop</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
-    <a class="tile empty reveal" href="#test" data-cur="YOURS?" aria-label="Open slot: spirits">
-      <span class="num mono">07</span><span class="chip">Slot open</span>
-      <span class="ghostcat" aria-hidden="true">Spirits</span>
-      <div class="cap"><div><b>Last Call</b><small class="mono">Spirits commercial · open</small></div></div>
+    <!--
+      Pop Off. Hot butter popcorn spot. Studio spec, not a client job.
+      Vertical 9:16, silent, 6.2s, 25fps. Poster first. The reel script
+      loads the 720 file under 900px and the 1080 file above it, plays
+      while the tile is on screen, and pauses when it leaves.
+        assets/work/pop-off/pop-off-1080.mp4
+        assets/work/pop-off/pop-off-720.mp4
+        assets/work/pop-off/pop-off-poster.webp
+        assets/work/pop-off/pop-off-poster.jpg
+    -->
+    <a class="tile reel reveal" id="pop-off" href="#test" data-cur="PLAY" aria-label="Pop Off, hot butter popcorn spot. Silent studio spec, not a client job. A black tin with a gold glow.">
+      <span class="num mono">07</span>
+      <span class="chip">Spec</span>
+      <picture class="poster">
+        <source srcset="assets/work/pop-off/pop-off-poster.webp" type="image/webp" width="720" height="1280">
+        <img src="assets/work/pop-off/pop-off-poster.jpg" width="720" height="1280" alt="Pop Off hot butter popcorn, a studio spec: a black Hell Yeah tin with a gold glow." loading="lazy" decoding="async">
+      </picture>
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/work/pop-off/pop-off-poster.webp" width="720" height="1280" data-src-desktop="assets/work/pop-off/pop-off-1080.mp4" data-src-mobile="assets/work/pop-off/pop-off-720.mp4" aria-hidden="true"></video>
+      <div class="cap"><div><b>Pop Off</b><small class="mono">Hot butter popcorn · tin pop</small></div><span class="play" aria-hidden="true">▶</span></div>
     </a>
   </div>
 </section>
