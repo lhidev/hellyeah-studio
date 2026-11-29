@@ -1201,7 +1201,7 @@ html:not(.js) .cross-flash { display: none; }
   position: relative;
   aspect-ratio: 4 / 5;
   max-height: 82vh;
-  width: 100%;
+  width: min(100%, calc(82vh * 4 / 5));
   justify-self: center;
   overflow: hidden;
   background: #000;
@@ -1211,12 +1211,17 @@ html:not(.js) .cross-flash { display: none; }
   user-select: none;
 }
 .ba .pane { position: absolute; inset: 0; }
-.ba .after img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-.ba .before {
-  clip-path: inset(0 calc((100 - var(--x)) * 1%) 0 0);
-  background: #c8c3bb;
+.ba .pane picture,
+.ba .pane img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
-.ba .before svg { width: 100%; height: 100%; }
+.ba .before { clip-path: inset(0 calc((100 - var(--x)) * 1%) 0 0); }
 .ba .lab {
   position: absolute;
   bottom: 14px;
