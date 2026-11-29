@@ -1080,10 +1080,9 @@ html:not(.js) .cross-flash { display: none; }
   grid-template-columns: 1fr 1fr;
 }
 @media (min-width: 900px) {
-  /* Nine tiles. The lead spans 2×2, which stays about 9:16 beside two
-     stacked reels. Four columns fills three rows: four cells beside the
-     lead, then one full row of four. */
-  .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  /* Seven tiles. The lead spans 2×2, which stays about 9:16 beside two
+     stacked reels. Five columns lets the other six tiles fill both rows. */
+  .grid { grid-template-columns: repeat(5, 1fr); gap: 14px; }
   .grid .tile:first-child { grid-column: span 2; grid-row: span 2; }
 }
 .tile {
