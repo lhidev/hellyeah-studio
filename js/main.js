@@ -797,6 +797,12 @@
     });
   });
 
+  const planPick = $("#f-plan");
+  if (planPick) {
+    const chosen = new URLSearchParams(location.search).get("plan");
+    if (chosen && planPick.querySelector('option[value="' + chosen + '"]')) planPick.value = chosen;
+  }
+
   const form = $("#shotForm");
   if (form && HY.formEndpoint) {
     const chip = $(".sheet-head .chip", form);

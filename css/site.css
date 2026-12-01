@@ -1326,7 +1326,8 @@ form.shot {
 }
 .field { display: grid; gap: 6px; }
 .field label { color: var(--mute); font-size: 11px; }
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 8px 0 10px;
   background: transparent;
@@ -1335,7 +1336,9 @@ form.shot {
   border-radius: 0;
   font-size: 18px;
   outline: none;
+  color: inherit;
 }
+.field select { font-family: var(--disp); }
 .field input::placeholder { color: #b7b1a6; }
 .field input:focus { border-color: var(--red); }
 .field input[aria-invalid="true"] { border-color: var(--red); }
@@ -1575,6 +1578,14 @@ body.sub footer a { color: var(--bone); text-decoration: underline; text-underli
   font-size: clamp(16px, 2vw, 20px);
   line-height: 1.35;
 }
+#cards .offer-deal {
+  margin: 0 0 8px;
+  color: var(--bone);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+#cards .price b { color: var(--bone); }
+#cards .card .face .btn { --bg: var(--red); --fg: var(--ink); box-shadow: none; }
 .unsure {
   display: none;
   margin: 18px auto 0;

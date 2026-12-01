@@ -1,7 +1,7 @@
 /* PACK_REV rip-foil silver edge
    Hell Yeah foil pack.
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
-   The Campaign, then Always On. Skip, reduced motion, and a finished
+   Heck Yeah, then Hell Yeah. Skip, reduced motion, and a finished
    pack land on the static two-up. Session key: hy-pack.
    Art files: media/pack/{pack,back,holo,can}.{avif,webp} */
 (function () {
@@ -96,6 +96,8 @@
         if (cadence) cadence.textContent = offer.cadence;
         if (label) label.textContent = offer.cta;
         if (btn) btn.setAttribute("data-buy", offer.buy);
+        var monthly = card.querySelector("[data-monthly]");
+        if (monthly && offer.monthlyDisplay) monthly.textContent = offer.monthlyDisplay;
       }
       var line = section.querySelector('[data-plain="' + key + '"]');
       if (line) {
@@ -103,8 +105,15 @@
         var pc = line.querySelector("[data-cadence]");
         if (pp) pp.textContent = offer.display;
         if (pc) pc.textContent = offer.cadence;
+        var monthlyLine = line.querySelector("[data-monthly]");
+        if (monthlyLine && offer.monthlyDisplay) monthlyLine.textContent = offer.monthlyDisplay;
       }
     });
+    if (data.offerEndsDisplay) {
+      section.querySelectorAll("[data-offer-ends]").forEach(function (el) {
+        el.textContent = data.offerEndsDisplay;
+      });
+    }
   }
   function hideOffers() {
     cards.forEach(function (card) {
@@ -300,7 +309,7 @@
     showOffers();
     if (pullBtn) pullBtn.hidden = true;
     save("static");
-    status("Both offers. The Campaign and Always On.");
+    status("Both plans. Heck Yeah and Hell Yeah.");
     function finish() {
       if (token !== dealToken) return;
       section.classList.remove("is-dealing", "is-open");
@@ -336,8 +345,8 @@
     pullBtn.hidden = false;
     var text = "Pull the next card";
     var offer = card.getAttribute("data-offer");
-    if (offer === "campaign") text = "Pull The Campaign";
-    else if (offer === "always") text = "Pull Always On";
+    if (offer === "heck") text = "Pull Heck Yeah";
+    else if (offer === "hell") text = "Pull Hell Yeah";
     else text = "Pull the next card";
     if (label) label.textContent = text;
   }
@@ -369,7 +378,7 @@
       busy = false;
       if (pulled >= cards.length) {
         save("static");
-        status("Both offers. The Campaign and Always On.");
+        status("Both plans. Heck Yeah and Hell Yeah.");
         section.classList.add("is-clear");
         if (pullBtn) pullBtn.hidden = true;
         later(function () {
@@ -383,8 +392,8 @@
       }
       save("pull:" + pulled);
       updatePullLabel();
-      if (card.getAttribute("data-offer") === "campaign") status("The Campaign is out. Always On is next.");
-      else status("Always On is out.");
+      if (card.getAttribute("data-offer") === "heck") status("Heck Yeah is out. Hell Yeah is next.");
+      else status("Hell Yeah is out.");
       if (refocus && pullBtn && !pullBtn.hidden) pullBtn.focus();
     }
     if (card.animate && !reduce) {
