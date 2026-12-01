@@ -801,6 +801,39 @@
   if (planPick) {
     const chosen = new URLSearchParams(location.search).get("plan");
     if (chosen && planPick.querySelector('option[value="' + chosen + '"]')) planPick.value = chosen;
+    // Plan CTAs used to reload the whole page to carry ?plan=. Pick the plan
+    // in place and glide to the form instead. The href still works without JS.
+    document.addEventListener("click", function (e) {
+      const link = e.target.closest('a[href^="?plan="]');
+      if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      const url = new URL(link.href, location.href);
+      const plan = url.searchParams.get("plan");
+      const target = $("#test");
+      if (!target || !plan || !planPick.querySelector('option[value="' + plan + '"]')) return;
+      e.preventDefault();
+      planPick.value = plan;
+      try { history.replaceState(null, "", "?plan=" + encodeURIComponent(plan) + "#test"); } catch (err) {}
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      const field = planPick.closest(".field");
+      if (field) {
+        field.classList.add("is-picked");
+        window.setTimeout(function () { field.classList.remove("is-picked"); }, 1800);
+      }
+      const first = $("#f-name");
+      if (first && fine) window.setTimeout(function () { first.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    });
+  }
+
+  const prem = $(".c-prem");
+  if (prem && !reduce && "IntersectionObserver" in window) {
+    const lit = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || document.documentElement.classList.contains("pack-live")) return;
+        entry.target.classList.add("is-lit");
+        lit.disconnect();
+      });
+    }, { threshold: 0.45 });
+    lit.observe(prem);
   }
 
   const form = $("#shotForm");
