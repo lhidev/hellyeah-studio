@@ -471,7 +471,7 @@
     if (rerip) rerip.hidden = true;
     if (call) call.hidden = true;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
-    status("Sealed foil. Two cards inside.");
+    status("Sealed foil. Two plans inside.");
     updatePullLabel();
     boot();
     if (tearEl) tearEl.focus();

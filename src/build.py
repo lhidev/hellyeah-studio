@@ -91,7 +91,7 @@ def main() -> None:
                 "@id": website_id,
                 "url": "https://hellyeah.studio/",
                 "name": "Hell Yeah Studio",
-                "description": "Hell Yeah Studio is the creative department for product brands. Hero videos first, plus premium stills, social posts, and email. Free brand read. No call.",
+                "description": "Creative department for product brands, video first. Hero videos, cutdowns and stills every month, from $1,500/mo. Free brand read. No call.",
                 "inLanguage": "en",
                 "publisher": {"@id": studio_id},
             },
@@ -100,7 +100,7 @@ def main() -> None:
                 "@id": page_id,
                 "url": "https://hellyeah.studio/",
                 "name": "Creative department for product brands | Hell Yeah Studio",
-                "description": "Hell Yeah Studio is the creative department for product brands. Hero videos first, plus premium stills, social posts, and email. Free brand read. No call.",
+                "description": "Creative department for product brands, video first. Hero videos, cutdowns and stills every month, from $1,500/mo. Free brand read. No call.",
                 "isPartOf": {"@id": website_id},
                 "about": {"@id": studio_id},
                 "primaryImageOfPage": {
@@ -120,10 +120,10 @@ def main() -> None:
                 "logo": "https://hellyeah.studio/apple-touch-icon.png",
                 "image": "https://hellyeah.studio/og-image.png",
                 "email": "hello@hellyeah.studio",
-                "slogan": "The creative department for product brands. Video first.",
+                "slogan": "Your creative department. Video first.",
                 "foundingDate": "2026",
                 "founder": {"@id": person_id},
-                "description": "Hell Yeah Studio is Dustin Bauman’s creative department for product brands, in Tulsa. Video first: hero films, premium stills, social posts, and email campaigns. No crew. No shoot.",
+                "description": "Hell Yeah Studio is Dustin Bauman’s creative department for product brands, in Tulsa. Video first: hero videos, cutdowns and stills every month. Social posts and email on HELL YEAH. No crew. No shoot.",
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Tulsa",
@@ -132,13 +132,13 @@ def main() -> None:
                 },
                 "areaServed": "Worldwide",
                 "knowsAbout": [
-                    "AI product video",
-                    "DTC product campaigns",
-                    "organic social campaign management",
-                    "AI video ads",
-                    "AI commercial production",
+                    "Product hero videos",
+                    "Video ad cutdowns",
+                    "Ecommerce product stills",
+                    "Shopify product page creative",
+                    "Social content for product brands",
+                    "Email campaign creative",
                     "DTC and ecommerce product commercials",
-                    "Meta, TikTok, and Reels video ads",
                     "No-shoot product film",
                 ],
                 "hasOfferCatalog": {
@@ -149,7 +149,7 @@ def main() -> None:
                             "Heck Yeah",
                             "Standard $1,500 a month, 3-month minimum. Through "
                             + offer_ends_display
-                            + ", $2,250 for 3 months paid up front (was $4,500). One hero video up to 30 seconds, 4 cutdowns, and 6 ecommerce stills.",
+                            + ", $2,250 for 3 months paid upfront (was $4,500). 1 hero video up to 30 seconds, 4 cutdowns (9:16, 1:1, 16:9, 6-second bumper), and 6 ecommerce stills.",
                             "https://hellyeah.studio/#offer-heck",
                             {"amount": heck_price["upfront"]},
                         ),
@@ -157,7 +157,7 @@ def main() -> None:
                             "Hell Yeah",
                             "Standard $3,500 a month, 3-month minimum. Through "
                             + offer_ends_display
-                            + ", $5,250 for 3 months paid up front (was $10,500). Two hero videos up to 60 seconds with 3 hooks each, 8 cutdowns, 12 premium stills, 8 social posts, and 2 email campaigns.",
+                            + ", $5,250 for 3 months paid upfront (was $10,500). 2 hero videos up to 60 seconds each with 3 opening hooks per video, 8 cutdowns including a 6-second bumper, 12 premium stills, 8 premium social posts, and 2 email campaigns.",
                             "https://hellyeah.studio/#offer-hell",
                             {"amount": hell_price["upfront"]},
                         ),
