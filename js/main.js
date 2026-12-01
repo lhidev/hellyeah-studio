@@ -642,7 +642,7 @@
       ba.style.setProperty("--x", p.toFixed(2));
       const shown = Math.round(p);
       ba.setAttribute("aria-valuenow", String(shown));
-      ba.setAttribute("aria-valuetext", shown + " percent toward the film");
+      ba.setAttribute("aria-valuetext", shown + " percent toward the after shot");
     };
     let drag = false;
     const fromEvent = function (e) {
@@ -797,6 +797,12 @@
     });
   });
 
+  const planPick = $("#f-plan");
+  if (planPick) {
+    const chosen = new URLSearchParams(location.search).get("plan");
+    if (chosen && planPick.querySelector('option[value="' + chosen + '"]')) planPick.value = chosen;
+  }
+
   const form = $("#shotForm");
   if (form && HY.formEndpoint) {
     const chip = $(".sheet-head .chip", form);
@@ -864,7 +870,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
         form.classList.add("is-sent");
-        if (ok) ok.textContent = "Hell yeah. We’ll email the brand read to that address.";
+        if (ok) ok.textContent = "Hell yeah. Dustin replies within 2 business days with a 5-second shot and an idea. Watch that inbox.";
       }).catch(function () {
         if (button) {
           button.disabled = false;

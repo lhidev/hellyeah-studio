@@ -28,9 +28,15 @@ def main() -> None:
     page = (SRC / "page.html").read_text()
     faq = json.loads((SRC / "faq.json").read_text())
     prices = json.loads((SRC / "prices.json").read_text())
-    campaign_price = prices["campaign"]
-    always_price = prices["always"]
-    takeover_price = prices["takeover"]
+    heck_price = prices["heck"]
+    hell_price = prices["hell"]
+    # offerEnds is the only date. Change it in src/prices.json, then rebuild.
+    offer_ends_iso = prices["offerEnds"]
+    offer_year, offer_month, offer_day = (int(part) for part in offer_ends_iso.split("-"))
+    offer_ends_display = (
+        "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[offer_month - 1]
+        + f" {offer_day}, {offer_year}"
+    )
     def _faq_item(q, a):
         return (
             "<details>"
@@ -38,6 +44,10 @@ def main() -> None:
             '<span class="pm" aria-hidden="true">+</span></summary>'
             f'<div class="ans"><p>{html.escape(a)}</p></div></details>'
         )
+    faq = [
+        [q, a.replace("{{OFFER_ENDS}}", offer_ends_display)]
+        for q, a in faq
+    ]
     _half = (len(faq) + 1) // 2
     _col1 = "\n".join(_faq_item(q, a) for q, a in faq[:_half])
     _col2 = "\n".join(_faq_item(q, a) for q, a in faq[_half:])
@@ -81,7 +91,7 @@ def main() -> None:
                 "@id": website_id,
                 "url": "https://hellyeah.studio/",
                 "name": "Hell Yeah Studio",
-                "description": "Hell Yeah Studio. Done-for-you AI campaigns for DTC product brands. We read your site, pitch the campaign, make the films, and run the calendar. Free brand read.",
+                "description": "Creative department for product brands, video first. Hero videos, cutdowns and stills every month, from $1,500/mo. Free brand read. No call.",
                 "inLanguage": "en",
                 "publisher": {"@id": studio_id},
             },
@@ -89,8 +99,8 @@ def main() -> None:
                 "@type": "WebPage",
                 "@id": page_id,
                 "url": "https://hellyeah.studio/",
-                "name": "AI Campaigns for DTC Brands | Hell Yeah Studio",
-                "description": "Hell Yeah Studio. Done-for-you AI campaigns for DTC product brands. We read your site, pitch the campaign, make the films, and run the calendar. Free brand read.",
+                "name": "Creative department for product brands | Hell Yeah Studio",
+                "description": "Creative department for product brands, video first. Hero videos, cutdowns and stills every month, from $1,500/mo. Free brand read. No call.",
                 "isPartOf": {"@id": website_id},
                 "about": {"@id": studio_id},
                 "primaryImageOfPage": {
@@ -110,10 +120,10 @@ def main() -> None:
                 "logo": "https://hellyeah.studio/apple-touch-icon.png",
                 "image": "https://hellyeah.studio/og-image.png",
                 "email": "hello@hellyeah.studio",
-                "slogan": "AI product video that gets a hell yeah.",
+                "slogan": "Your creative department. Video first.",
                 "foundingDate": "2026",
                 "founder": {"@id": person_id},
-                "description": "Hell Yeah Studio is Dustin Bauman’s done-for-you AI campaign studio in Tulsa. We read the brand, pitch the campaign, make the films, and run the calendar for DTC product brands. No crew. No shoot.",
+                "description": "Hell Yeah Studio is Dustin Bauman’s creative department for product brands, in Tulsa. Video first: hero videos, cutdowns and stills every month. Social posts and email on HELL YEAH. No crew. No shoot.",
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Tulsa",
@@ -122,36 +132,34 @@ def main() -> None:
                 },
                 "areaServed": "Worldwide",
                 "knowsAbout": [
-                    "AI product video",
-                    "DTC product campaigns",
-                    "organic social campaign management",
-                    "AI video ads",
-                    "AI commercial production",
+                    "Product hero videos",
+                    "Video ad cutdowns",
+                    "Ecommerce product stills",
+                    "Shopify product page creative",
+                    "Social content for product brands",
+                    "Email campaign creative",
                     "DTC and ecommerce product commercials",
-                    "Meta, TikTok, and Reels video ads",
                     "No-shoot product film",
                 ],
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
-                    "name": "AI product video and video ads",
+                    "name": "Monthly creative plans for product brands",
                     "itemListElement": [
                         money_offer(
-                            "The Campaign",
-                            "Founding price $500, full price $1,000, one time. We study the site and pitch 3 campaign ideas. You pick 1. Includes 1 hero spot, 3 hook cutdowns, and stills. Credits toward the first month of Always On if you upgrade within 30 days.",
-                            "https://hellyeah.studio/#offer-campaign",
-                            campaign_price,
+                            "Heck Yeah",
+                            "Standard $1,500 a month, 3-month minimum. Through "
+                            + offer_ends_display
+                            + ", $2,250 for 3 months paid upfront (was $4,500). 1 hero video up to 30 seconds, 4 cutdowns (9:16, 1:1, 16:9, 6-second bumper), and 6 ecommerce stills.",
+                            "https://hellyeah.studio/#offer-heck",
+                            {"amount": heck_price["upfront"]},
                         ),
                         money_offer(
-                            "Always On",
-                            "Founding price $1,000 per month, full price $2,000 per month, 3-month minimum. Each month: 1 hero, 4–6 cutdowns, 8 stills, and 12–16 posts. We post and schedule on 2 organic social channels, with an optional weekly email and a monthly performance report. No paid ad management. The report is not a sales guarantee.",
-                            "https://hellyeah.studio/#offer-always",
-                            always_price,
-                        ),
-                        money_offer(
-                            "The Takeover",
-                            "Ask-for-it launch sprint, $3,500. Two to three weeks: a 15–30 second flagship, 2–3 cutdowns, and 5–8 stills.",
-                            "https://hellyeah.studio/#test",
-                            takeover_price,
+                            "Hell Yeah",
+                            "Standard $3,500 a month, 3-month minimum. Through "
+                            + offer_ends_display
+                            + ", $5,250 for 3 months paid upfront (was $10,500). 2 hero videos up to 60 seconds each with 3 opening hooks per video, 8 cutdowns including a 6-second bumper, 12 premium stills, 8 premium social posts, and 2 email campaigns.",
+                            "https://hellyeah.studio/#offer-hell",
+                            {"amount": hell_price["upfront"]},
                         ),
                     ],
                 },
@@ -277,24 +285,26 @@ def main() -> None:
         .replace("{{CRITICAL}}", critical_css)
     )
     offer_tokens = {
-        "CAMPAIGN_PRICE": campaign_price["display"],
-        "CAMPAIGN_FULL": campaign_price["fullDisplay"],
-        "CAMPAIGN_CADENCE": campaign_price["cadence"],
-        "CAMPAIGN_SPOKEN": campaign_price["spoken"],
-        "CAMPAIGN_CTA": campaign_price["cta"],
-        "ALWAYS_PRICE": always_price["display"],
-        "ALWAYS_FULL": always_price["fullDisplay"],
-        "ALWAYS_CADENCE": always_price["cadence"],
-        "ALWAYS_SPOKEN": always_price["spoken"],
-        "ALWAYS_CTA": always_price["cta"],
-        "TAKEOVER_PRICE": takeover_price["display"],
-        "TAKEOVER_CADENCE": takeover_price["cadence"],
-        "TAKEOVER_SPOKEN": takeover_price["spoken"],
-        "TAKEOVER_CTA": takeover_price["cta"],
+        "OFFER_ENDS": offer_ends_display,
+        "HECK_UPFRONT": heck_price["display"],
+        "HECK_WAS": heck_price["fullDisplay"],
+        "HECK_MONTHLY": heck_price["monthlyDisplay"],
+        "HECK_CADENCE": heck_price["cadence"],
+        "HECK_CTA": heck_price["cta"],
+        "HELL_UPFRONT": hell_price["display"],
+        "HELL_WAS": hell_price["fullDisplay"],
+        "HELL_MONTHLY": hell_price["monthlyDisplay"],
+        "HELL_CADENCE": hell_price["cadence"],
+        "HELL_CTA": hell_price["cta"],
     }
     for key, value in offer_tokens.items():
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
-    public_prices = {key: prices[key] for key in ("campaign", "always", "takeover")}
+    public_prices = {
+        "offerEnds": offer_ends_iso,
+        "offerEndsDisplay": offer_ends_display,
+        "heck": heck_price,
+        "hell": hell_price,
+    }
     page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
     digest = hashlib.sha256()
     for rel in ("css/site.css", "css/pack.css", "js/config.js", "js/pack.js", "js/main.js"):
