@@ -1104,3 +1104,81 @@ html.pack-static .rip-row { display: none; }
   html.pack-static #cards .pull .sheet { padding: 24px 20px 20px; }
   html.pack-static #cards .rows li { padding: 8px 0; }
 }
+
+/* ---------- HELL YEAH: THE PREMIUM PULL ----------
+   The top plan is the holo card in the pack, so it carries the gold.
+   Gold foil frame, rarity tag, red price, the only solid red CTA. */
+.c-prem .face {
+  padding: 1.5px;
+  background:
+    linear-gradient(135deg, #8a6d3b 0%, #f4e2b8 18%, #c8a96a 36%, #6f5630 54%, #e9d29c 72%, #c8a96a 88%, #8a6d3b 100%);
+  box-shadow:
+    0 0 0 1px rgba(200, 169, 106, 0.18),
+    0 28px 70px rgba(255, 59, 31, 0.18),
+    0 24px 50px rgba(0, 0, 0, 0.5);
+}
+.c-prem .sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20.5px;
+  background:
+    radial-gradient(130% 55% at 100% 0%, rgba(200, 169, 106, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 28%),
+    #0d0c0a;
+  box-shadow: none;
+}
+@media (min-width: 900px) {
+  .c-prem .sheet { box-shadow: none; }
+}
+/* One sweep of light across the foil when the card lands. Transform only. */
+.c-prem .sheet::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 46%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(244, 226, 184, 0.13) 45%, rgba(255, 255, 255, 0.2) 50%, rgba(244, 226, 184, 0.13) 55%, transparent);
+  transform: translateX(-120%) skewX(-12deg);
+}
+.c-prem.is-lit .sheet::after { animation: prem-sheen 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s 1 both; }
+@keyframes prem-sheen { to { transform: translateX(330%) skewX(-12deg); } }
+body.motion-off .c-prem .sheet::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .c-prem .sheet::after { display: none; } }
+
+.tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.c-prem .offer-name { color: var(--gold); font-weight: 700; letter-spacing: 0.2em; }
+.rarity {
+  flex: none;
+  padding: 6px 10px 5px;
+  border: 1px solid rgba(200, 169, 106, 0.6);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.c-prem .rarity::before { content: "★ "; letter-spacing: 0; }
+.c-prem .rows b { color: var(--gold); }
+.c-prem .rows li { border-top-color: rgba(200, 169, 106, 0.2); }
+
+/* Phones: the cards stack, so the top plan earns its weight with size, not position. */
+@media (max-width: 899px) {
+  .deck { gap: 22px; }
+  .c-prem .sheet { padding: 26px 22px 22px; }
+  .pull .face h3.outcome { font-size: clamp(28px, 7.6vw, 36px); font-stretch: 68%; }
+  .pull .c-prem .face h3.outcome { font-size: clamp(42px, 12vw, 56px); line-height: 0.86; }
+  .pull .c-prem .price b { font-size: clamp(64px, 18vw, 88px); }
+  .pull .c-prem .sheet .btn { min-height: 56px; font-size: 15px; }
+}
+/* Desktop: lift the top plan above its sibling. */
+@media (min-width: 900px) {
+  html.pack-static #cards .deck { align-items: start; }
+  html.pack-static #cards .c-prem { margin-top: -14px; }
+  html.pack-static #cards .c-prem .outcome { font-size: 38px; }
+}

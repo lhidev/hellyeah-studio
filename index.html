@@ -200,6 +200,12 @@ button { background: none; border: 0; cursor: pointer; }
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+/* Touch screens: a live backdrop blur re-samples the page on every scroll
+   frame. A near-solid bar reads the same and scrolls clean. */
+@media (hover: none), (pointer: coarse) {
+  .nav { transition: background 0.4s var(--ease); }
+  .nav.solid { background: rgba(11, 11, 11, 0.95); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
 .logo { grid-column: 1; width: clamp(118px, 11vw, 156px); color: var(--bone); line-height: 0; }
 .logo svg { width: 100%; height: auto; }
 .logo .dl { transition: transform 0.35s var(--ease); transform-box: fill-box; transform-origin: 50% 100%; }
@@ -663,10 +669,10 @@ html.dev .form-status { display: none; }
   .dcard-chip { font-size: 10px; letter-spacing: 0.12em; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=4bb22daf09f9" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=dbc4fb90eaa6" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=4bb22daf09f9">
-<link rel="stylesheet" href="css/pack.css?v=4bb22daf09f9">
+<link rel="stylesheet" href="css/site.css?v=dbc4fb90eaa6">
+<link rel="stylesheet" href="css/pack.css?v=dbc4fb90eaa6">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
@@ -1019,7 +1025,7 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") docu
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="4bb22daf09f9" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="dbc4fb90eaa6" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
@@ -1053,15 +1059,15 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") docu
         <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
-            <source srcset="media/pack/pack.avif?v=4bb22daf09f9" type="image/avif">
-            <img src="media/pack/pack.webp?v=4bb22daf09f9" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            <source srcset="media/pack/pack.avif?v=dbc4fb90eaa6" type="image/avif">
+            <img src="media/pack/pack.webp?v=dbc4fb90eaa6" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
         </div>
         <div class="foil-left">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=4bb22daf09f9" type="image/avif">
-              <img src="media/pack/pack.webp?v=4bb22daf09f9" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=dbc4fb90eaa6" type="image/avif">
+              <img src="media/pack/pack.webp?v=dbc4fb90eaa6" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1069,8 +1075,8 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") docu
         <div class="foil-right">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=4bb22daf09f9" type="image/avif">
-              <img src="media/pack/pack.webp?v=4bb22daf09f9" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=dbc4fb90eaa6" type="image/avif">
+              <img src="media/pack/pack.webp?v=dbc4fb90eaa6" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1134,11 +1140,11 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") docu
         </div>
       </div>
     </article>
-    <article class="card c-rare is-down" data-offer="hell" style="--stack:0;--z:2">
+    <article class="card c-rare c-prem is-down" data-offer="hell" style="--stack:0;--z:2">
       <div class="inner">
         <div class="face">
           <div class="sheet">
-            <p class="offer-name mono" id="offer-hell" tabindex="-1">HELL YEAH</p>
+            <div class="tier-top"><p class="offer-name mono" id="offer-hell" tabindex="-1">HELL YEAH</p><span class="rarity mono" aria-hidden="true">Ultra rare</span></div>
             <h3 class="outcome">The full department.</h3>
             <p class="offer-deal mono">50% off through <span data-offer-ends>Jan 1, 2027</span></p>
             <p class="price"><span class="now"><b data-price>$5,250</b><s data-full>$10,500</s></span></p>
@@ -1280,17 +1286,17 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") docu
   </div>
 </dialog>
 
-<script src="js/config.js?v=4bb22daf09f9" defer></script>
-<script src="js/main.js?v=4bb22daf09f9" defer></script>
+<script src="js/config.js?v=dbc4fb90eaa6" defer></script>
+<script src="js/main.js?v=dbc4fb90eaa6" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=4bb22daf09f9";
+    packCss.href = "css/pack.css?v=dbc4fb90eaa6";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=4bb22daf09f9";
+    packJs.src = "js/pack.js?v=dbc4fb90eaa6";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");
