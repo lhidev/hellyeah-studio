@@ -1,6 +1,5 @@
 /* Hell Yeah Studio
-   Ink #0B0B0B · bone #F2EDE4 · red #FF3B1F
-   Gold appears only on the holo card. */
+   Ink #0B0B0B · bone #F2EDE4 · red #FF3B1F */
 
 /* @critical */
 @font-face {
@@ -38,7 +37,6 @@
   --bone: #f2ede4;
   --mute: #b7b1a6;
   --red: #ff3b1f;
-  --gold: #c8a96a;
   --line: rgba(242, 237, 228, 0.16);
   --disp: "Archivo", "Arial Narrow", Impact, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;

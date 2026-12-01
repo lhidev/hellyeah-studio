@@ -1,18 +1,11 @@
 /* Hell Yeah — foil pack.
    Art swap: replace the files in media/pack/ (same names).
    pack.avif/webp  sealed wrapper. If the crop ratio changes, update .foil aspect-ratio.
-   back.avif/webp  card back. Loaded only while the pack is playable.
-   holo.avif/webp  The Season face.
-   can.avif/webp   still on The Drop and The Run.
-   Gold #C8A96A is only on The Season. */
+   back.avif/webp  card back. Loaded only while the pack is playable. */
 
 @property --tear { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --mx { syntax: "<percentage>"; inherits: true; initial-value: 32%; }
 @property --my { syntax: "<percentage>"; inherits: true; initial-value: 20%; }
-@property --hx { syntax: "<number>"; inherits: true; initial-value: 38; }
-@property --hy { syntax: "<number>"; inherits: true; initial-value: 34; }
-@property --spin { syntax: "<angle>"; inherits: true; initial-value: 24deg; }
-@property --gx { syntax: "<percentage>"; inherits: true; initial-value: 72%; }
 
 .pull [hidden] { display: none !important; }
 .pull {
@@ -31,7 +24,6 @@
   .pull { --pack-w: 196px; }
 }
 .pull-head { text-align: center; max-width: 880px; margin-inline: auto; }
-.pull-head .eyebrow { justify-content: center; }
 .pull-head .prose { margin: 16px auto 0; }
 
 .pack-plain {
@@ -58,7 +50,6 @@
 }
 html.pack-live .pack-bar { display: flex; }
 .pack-status { color: var(--mute); font-size: 11px; }
-.pack-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 
 .pack-play { margin-top: 8px; }
 .pack-visual {
@@ -366,7 +357,7 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
   0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
   100% { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(70deg); }
 }
-.crack, .jag, .tear-line { display: none; }
+.crack, .tear-line { display: none; }
 .pull.is-open .crack,
 .pull.is-open .tear { opacity: 0; pointer-events: none; }
 .pull.is-clear .pack-visual {
@@ -392,15 +383,6 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
   min-height: 0;
   z-index: var(--z, 1);
   transform: translateY(calc(var(--stack, 0) * 14px)) rotate(calc(var(--stack, 0) * 1.8deg));
-}
-.stack .card.is-showpiece {
-  z-index: 8;
-  transform: translateY(-5%) scale(1.045);
-  transition: transform 0.55s var(--ease);
-}
-.pull.is-reveal .stack .card:not(.is-showpiece) {
-  filter: brightness(0.38);
-  transition: filter 0.35s ease;
 }
 
 .tear {
@@ -443,41 +425,7 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
 }
 .tear:focus-visible { outline: 2px solid var(--bone); outline-offset: 6px; }
 
-.burst { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
-.burst i {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px currentColor;
-  opacity: 0;
-}
-.burst i:nth-child(odd) { background: var(--red); }
-.burst i:nth-child(3n) { background: #fff; width: 4px; height: 4px; }
-.pull.is-reveal .burst i { animation: holo-burst 0.95s ease-out forwards; }
-@keyframes holo-burst {
-  0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
-}
-.pull.is-reveal::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(48% 36% at 50% 42%, rgba(255, 59, 31, 0.28), transparent 70%);
-  animation: holo-flash 0.9s ease-out;
-}
 .pull-head, .pack-bar, .pack-play { position: relative; z-index: 1; }
-@keyframes holo-flash {
-  0% { opacity: 0; }
-  30% { opacity: 1; }
-  100% { opacity: 0; }
-}
 
 .pack-hint {
   margin: 14px auto 0;
@@ -489,8 +437,7 @@ html.pack-live .pack-visual.is-dragging { cursor: grabbing; transition: none; }
 }
 #packRip, #pullNext { display: flex; margin: 12px auto 0; }
 .pull.is-open #packRip,
-.pull.is-open .pack-hint,
-.pull.is-reveal #pullNext { display: none; }
+.pull.is-open .pack-hint { display: none; }
 
 .deck {
   display: grid;
@@ -513,13 +460,6 @@ html.pack-static .deck { display: grid; }
 }
 .deck-ctl { display: flex; justify-content: center; }
 html.pack-static .deck-ctl { margin-top: 28px; }
-.pack-note {
-  margin-top: 16px;
-  text-align: center;
-  color: var(--mute);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-}
 
 .pull .card {
   position: relative;
@@ -578,31 +518,6 @@ html.pack-static .card.is-tilting .inner { transition: transform 0.08s linear; }
     #101010;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
-.pull .top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-.pull .name { color: var(--bone); }
-.pull .plaque {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  padding: 5px 10px 6px;
-  letter-spacing: 0.16em;
-  line-height: 1;
-}
-.pull .ser {
-  position: absolute;
-  left: 8px;
-  bottom: 6px;
-  z-index: 2;
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  color: rgba(242, 237, 228, 0.75);
-}
 .pull .face h3 {
   font-stretch: 72%;
   font-weight: 900;
@@ -614,10 +529,8 @@ html.pack-static .card.is-tilting .inner { transition: transform 0.08s linear; }
 .pull .face h3 .it { color: var(--red); text-transform: none; font-size: 0.7em; }
 .pull .face h3:focus { outline: none; }
 .pull .face h3:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.pull .tag { color: var(--mute); font-size: 15px; line-height: 1.15; }
 @media (max-width: 899px) {
   .deck .face h3 { font-size: 26px; }
-  .deck .tag { font-size: 14px; }
   .deck .sheet { gap: 5px; padding-bottom: 8px; }
   .deck li { padding-block: 6px; font-size: 14px; }
 }
@@ -647,20 +560,8 @@ html.pack-static .card.is-tilting .inner { transition: transform 0.08s linear; }
   text-decoration: line-through;
 }
 .pull .price small { font-size: 10px; letter-spacing: 0.12em; text-align: right; }
-.pull .best {
-  margin: 2px 0 0;
-  color: var(--mute);
-  font-size: 14px;
-  line-height: 1.35;
-}
-.pull .best b { color: var(--bone); font-weight: 700; }
 .pull .face .btn { width: 100%; justify-content: space-between; margin-top: 4px; }
 
-.c-rare .plaque {
-  color: #fff;
-  background: var(--red);
-  border-color: var(--red);
-}
 .c-rare .face .btn { --bg: var(--red); --fg: #fff; }
 .c-rare .face .btn::before { background: #fff; }
 .c-rare .face .btn:hover,
@@ -670,9 +571,7 @@ body.motion-off .foil-body::after,
 body.motion-off .foil-left .sheet::after,
 body.motion-off .foil-right .sheet::after,
 body.motion-off .tear-thumb,
-body.motion-off .flecks i,
-body.motion-off .burst i,
-body.motion-off .pull.is-reveal::after { animation: none !important; }
+body.motion-off .flecks i { animation: none !important; }
 
 /* No pack.js: the skip link still opens the faces. */
 html.pack-live:has(#deck:target) .foil,
@@ -704,9 +603,8 @@ html.pack-live:has(#deck:target) .stack .face { position: relative; transform: n
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pack-visual, .pack-bar, .pack-hint, #packRip, #pullNext, .burst { display: none !important; }
+  .pack-visual, .pack-bar, .pack-hint, #packRip, #pullNext { display: none !important; }
   .pull .card, .pull .inner { transform: none !important; }
-  .stream img { animation: none; }
 }
 
 /* ---------- SLIM OFFER CARDS ---------- */
