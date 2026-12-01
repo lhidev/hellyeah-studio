@@ -1,45 +1,228 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T00:00:00Z",
+  "generatedAt": "2026-12-01T15:43:11Z",
   "title": "Design System: Hell Yeah Studio",
   "extensions": {
     "colorMeta": {
-      "ink":   { "role": "neutral",   "displayName": "Studio Black",   "canonical": "#0b0b0b", "tonalRamp": ["#0b0b0b", "#141414", "#1c1c1c", "#2b2b2b", "#3d3d3d", "#565656", "#808080", "#b0b0b0"] },
-      "ink-2": { "role": "neutral",   "displayName": "Deeper Black",   "canonical": "#141414", "tonalRamp": ["#0b0b0b", "#141414", "#1c1c1c", "#2b2b2b", "#3d3d3d", "#565656", "#808080", "#b0b0b0"] },
-      "ink-3": { "role": "neutral",   "displayName": "Hover Black",    "canonical": "#1c1c1c", "tonalRamp": ["#0b0b0b", "#141414", "#1c1c1c", "#2b2b2b", "#3d3d3d", "#565656", "#808080", "#b0b0b0"] },
-      "bone":  { "role": "neutral",   "displayName": "Printer's Bone", "canonical": "#f2ede4", "tonalRamp": ["#2a2620", "#3f3b35", "#57524b", "#706b62", "#8e8880", "#b5b0a8", "#d5d1ca", "#f2ede4"] },
-      "mute":  { "role": "neutral",   "displayName": "Ash Bone",       "canonical": "#b7b1a6", "tonalRamp": ["#282420", "#413d38", "#5a5550", "#736e68", "#8f8980", "#b7b1a6", "#cec9c2", "#e4e0db"] },
-      "red":   { "role": "primary",   "displayName": "Signal Red",     "canonical": "#ff3b1f", "tonalRamp": ["#3d0a00", "#6b1500", "#9e2000", "#cc2a00", "#ff3b1f", "#ff6b53", "#ff9b87", "#ffcabb"] },
-      "gold":  { "role": "tertiary",  "displayName": "Holo Gold",      "canonical": "#c8a96a", "tonalRamp": ["#3a2a10", "#5e4420", "#856030", "#a97e44", "#c8a96a", "#d4ba86", "#dfcba0", "#ecddbf"] },
-      "line":  { "role": "neutral",   "displayName": "Hairline",       "canonical": "rgba(242, 237, 228, 0.16)", "tonalRamp": ["rgba(242,237,228,0.06)", "rgba(242,237,228,0.10)", "rgba(242,237,228,0.14)", "rgba(242,237,228,0.18)", "rgba(242,237,228,0.24)", "rgba(242,237,228,0.35)", "rgba(242,237,228,0.55)", "rgba(242,237,228,0.80)"] }
+      "ink": {
+        "role": "neutral",
+        "displayName": "Studio Black",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#141414",
+          "#1c1c1c",
+          "#2b2b2b",
+          "#3d3d3d",
+          "#565656",
+          "#808080",
+          "#b0b0b0"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Deeper Black",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#141414",
+          "#1c1c1c",
+          "#2b2b2b",
+          "#3d3d3d",
+          "#565656",
+          "#808080",
+          "#b0b0b0"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Hover Black",
+        "canonical": "#1c1c1c",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#141414",
+          "#1c1c1c",
+          "#2b2b2b",
+          "#3d3d3d",
+          "#565656",
+          "#808080",
+          "#b0b0b0"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Printer's Bone",
+        "canonical": "#f2ede4",
+        "tonalRamp": [
+          "#2a2620",
+          "#3f3b35",
+          "#57524b",
+          "#706b62",
+          "#8e8880",
+          "#b5b0a8",
+          "#d5d1ca",
+          "#f2ede4"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Ash Bone",
+        "canonical": "#b7b1a6",
+        "tonalRamp": [
+          "#282420",
+          "#413d38",
+          "#5a5550",
+          "#736e68",
+          "#8f8980",
+          "#b7b1a6",
+          "#cec9c2",
+          "#e4e0db"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#ff3b1f",
+        "tonalRamp": [
+          "#3d0a00",
+          "#6b1500",
+          "#9e2000",
+          "#cc2a00",
+          "#ff3b1f",
+          "#ff6b53",
+          "#ff9b87",
+          "#ffcabb"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Holo Gold",
+        "canonical": "#c8a96a",
+        "tonalRamp": [
+          "#3a2a10",
+          "#5e4420",
+          "#856030",
+          "#a97e44",
+          "#c8a96a",
+          "#d4ba86",
+          "#dfcba0",
+          "#ecddbf"
+        ],
+        "purpose": "Rarity colour: the foil pack and the HELL YEAH plan card only."
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(242, 237, 228, 0.16)",
+        "tonalRamp": [
+          "rgba(242,237,228,0.06)",
+          "rgba(242,237,228,0.10)",
+          "rgba(242,237,228,0.14)",
+          "rgba(242,237,228,0.18)",
+          "rgba(242,237,228,0.24)",
+          "rgba(242,237,228,0.35)",
+          "rgba(242,237,228,0.55)",
+          "rgba(242,237,228,0.80)"
+        ]
+      }
     },
     "typographyMeta": {
-      "display":  { "displayName": "Display",        "purpose": "Hero headings. Archivo at 62% stretch, weight 900, uppercase. The brand's loudest voice." },
-      "headline": { "displayName": "Headline",       "purpose": "Section h2 headings. Same condensed black voice at section scale." },
-      "title":    { "displayName": "Title",          "purpose": "Card and step h3 headings. Condensed black at component scale." },
-      "body":     { "displayName": "Body",           "purpose": "Lede copy, founder bio, prose sections. Archivo at full stretch, weight 400 — the neutral canvas." },
-      "label":    { "displayName": "Label / Mono",   "purpose": "All metadata: section numbers, tile captions, button text, nav links, form labels, timestamps, chips." },
-      "italic":   { "displayName": "Italic Accent",  "purpose": "Instrument Serif italic. One-word contrast inflection inside a display headline. Never for body text, never more than a phrase." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headings. Archivo at 62% stretch, weight 900, uppercase. The brand's loudest voice."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 headings. Same condensed black voice at section scale."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and step h3 headings. Condensed black at component scale."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lede copy, founder bio, prose sections. Archivo at full stretch, weight 400 — the neutral canvas."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "All metadata: section numbers, tile captions, button text, nav links, form labels, timestamps, chips."
+      },
+      "italic": {
+        "displayName": "Italic Accent",
+        "purpose": "Instrument Serif italic. One-word contrast inflection inside a display headline. Never for body text, never more than a phrase."
+      }
     },
     "shadows": [
-      { "name": "shadow-block",      "value": "12px 12px 0 #0b0b0b",                                                      "purpose": "Structural offset shadow. Studio Black. Applied to the brand-read form card. At most 2 focal pieces per page." },
-      { "name": "shadow-block-red",  "value": "12px 12px 0 #ff3b1f",                                                      "purpose": "Red variant of the offset-block shadow. Used on the founder portrait plate only." },
-      { "name": "shadow-block-sm",   "value": "8px 8px 0 #0b0b0b",                                                        "purpose": "Compressed offset-block shadow for viewports under 600px to prevent horizontal scroll." },
-      { "name": "shadow-film",       "value": "0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12)", "purpose": "Cinematic depth for film deck cards, foil pack, and moving-image surfaces only." },
-      { "name": "shadow-handle",     "value": "0 12px 28px rgba(0, 0, 0, 0.35)",                                           "purpose": "Before/after slider handle only." }
+      {
+        "name": "offset-block-founder",
+        "value": "12px 12px 0 #ff3b1f",
+        "purpose": "Founder plate focal piece. 10px below 900px."
+      },
+      {
+        "name": "offset-block-form",
+        "value": "14px 14px 0 rgba(0, 0, 0, 0.28)",
+        "purpose": "Brand-read form card on the red section. 8px below 600px."
+      },
+      {
+        "name": "cinematic-deck",
+        "value": "0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12)",
+        "purpose": "Hero deck cards (film artifacts)."
+      },
+      {
+        "name": "cinematic-plan",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.42), 0 40px 80px rgba(0, 0, 0, 0.28)",
+        "purpose": "Plan cards pulled from the foil pack."
+      },
+      {
+        "name": "cinematic-plan-premium",
+        "value": "0 0 0 1px rgba(200, 169, 106, 0.18), 0 28px 70px rgba(255, 59, 31, 0.18), 0 24px 50px rgba(0, 0, 0, 0.5)",
+        "purpose": "HELL YEAH plan card, around its gold foil frame."
+      },
+      {
+        "name": "handle",
+        "value": "0 12px 28px rgba(0, 0, 0, 0.35)",
+        "purpose": "Before/after slider handle."
+      }
     ],
     "motion": [
-      { "name": "ease",             "value": "cubic-bezier(0.16, 1, 0.3, 1)",  "purpose": "Primary spring ease. Used for all state transitions, reveals, and interactive responses." },
-      { "name": "ease-state",       "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Standard hover/focus transition duration + easing." },
-      { "name": "ease-reveal",      "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Scroll-triggered reveal: fade in + translateY(28px → 0)." },
-      { "name": "ease-transition",  "value": "0.45s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Component state changes: FAQ expand, button flood, menu items." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary spring ease. Used for all state transitions, reveals, and interactive responses."
+      },
+      {
+        "name": "ease-state",
+        "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Standard hover/focus transition duration + easing."
+      },
+      {
+        "name": "ease-reveal",
+        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Scroll-triggered reveal: fade in + translateY(28px → 0)."
+      },
+      {
+        "name": "ease-transition",
+        "value": "0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Component state changes: FAQ expand, button flood, menu items."
+      }
     ],
     "breakpoints": [
-      { "name": "xs",   "value": "420px",  "purpose": "Nav CTA text switch (long → short label)." },
-      { "name": "md",   "value": "600px",  "purpose": "Shadow size switch: offset-block shrinks from 12px to 8px." },
-      { "name": "lg",   "value": "900px",  "purpose": "Primary layout breakpoint. Single-column → two-column hero, desktop nav, 5-column work grid." },
-      { "name": "xl",   "value": "1000px", "purpose": "Wider two-column layouts: founder, FAQ, before/after, brand-read section." },
-      { "name": "max",  "value": "1440px", "purpose": "Max content width, centered with auto margins." }
+      {
+        "name": "nav-short",
+        "value": "420px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "primary",
+        "value": "900px"
+      },
+      {
+        "name": "wide",
+        "value": "1000px"
+      }
     ]
   },
   "components": [
@@ -95,7 +278,7 @@
       "name": "Navigation",
       "kind": "nav",
       "refersTo": null,
-      "description": "Fixed header. Three-column grid: logo left, centered mono links, CTA right. Transparent gradient → blur-glass on scroll.",
+      "description": "Fixed header. Three-column grid: logo left, centered mono links, CTA right. Transparent gradient → blur-glass on scroll. Solid on scroll: blurred on pointer devices, near-solid without blur on touch.",
       "html": "<header class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\" aria-label=\"Hell Yeah Studio\">HELL YE▲H</a><nav class=\"ds-nav-links\" aria-label=\"Main\"><a href=\"#\">Work</a><a href=\"#\">Reel</a><a href=\"#\">Pricing</a></nav><div class=\"ds-nav-end\"><a class=\"ds-nav-cta\" href=\"#\">Free brand read <span>↗</span></a></div></header>",
       "css": ".ds-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; min-height: 76px; padding: 12px clamp(20px, 4vw, 64px); background: linear-gradient(to bottom, rgba(11,11,11,0.72), rgba(11,11,11,0)); } .ds-nav-logo { grid-column: 1; font-family: \"Archivo\", \"Arial Narrow\", Impact, sans-serif; font-weight: 900; font-stretch: 62%; font-size: 20px; letter-spacing: -0.015em; text-transform: uppercase; color: #f2ede4; text-decoration: none; line-height: 1; } .ds-nav-links { grid-column: 2; display: flex; gap: 24px; list-style: none; } .ds-nav-links a { position: relative; padding-block: 6px; font-family: \"JetBrains Mono\", ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #f2ede4; text-decoration: none; } .ds-nav-links a::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ff3b1f; transform: scaleX(0); transform-origin: right; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-links a:hover::after { transform: scaleX(1); transform-origin: left; } .ds-nav-end { grid-column: 3; justify-self: end; } .ds-nav-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; background: #ff3b1f; color: #0b0b0b; font-family: \"JetBrains Mono\", ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; overflow: hidden; position: relative; isolation: isolate; } .ds-nav-cta::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #f2ede4; transform: translateY(101%); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-cta:hover::before { transform: none; } .ds-nav-cta:hover { color: #0b0b0b; }"
     },
@@ -106,46 +289,103 @@
       "description": "Hairline-separated details/summary rows. Semi-condensed Archivo heading, circle +/− toggle fills Signal Red when open.",
       "html": "<details class=\"ds-faq-row\"><summary class=\"ds-faq-summary\"><span class=\"ds-faq-q\">What is AI product video?</span><span class=\"ds-faq-pm\" aria-hidden=\"true\">+</span></summary><div class=\"ds-faq-ans\"><p>A finished film of your real product, made with generative AI instead of a camera crew.</p></div></details>",
       "css": ".ds-faq-row { border-top: 1px solid rgba(242, 237, 228, 0.16); } .ds-faq-row:last-child { border-bottom: 1px solid rgba(242, 237, 228, 0.16); } .ds-faq-summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; cursor: pointer; list-style: none; font-family: \"Archivo\", \"Arial Narrow\", Impact, sans-serif; font-weight: 800; font-stretch: 78%; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.15; text-transform: uppercase; letter-spacing: -0.01em; color: #f2ede4; } .ds-faq-summary::-webkit-details-marker { display: none; } .ds-faq-summary:hover { color: #ff3b1f; } .ds-faq-q { flex: 1; } .ds-faq-pm { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; font-family: \"JetBrains Mono\", ui-monospace, Menlo, monospace; font-size: 18px; transition: background 0.2s, color 0.2s, border-color 0.2s; } .ds-faq-row[open] .ds-faq-pm { background: #ff3b1f; border-color: #ff3b1f; color: #0b0b0b; } .ds-faq-ans { padding-bottom: 22px; } .ds-faq-ans p { max-width: 66ch; color: #b7b1a6; font-family: \"Archivo\", \"Arial Narrow\", Impact, sans-serif; font-size: 17px; font-weight: 400; line-height: 1.5; padding-right: 48px; }"
+    },
+    {
+      "name": "Plan Card",
+      "kind": "card",
+      "refersTo": "plan-card",
+      "description": "Heck Yeah: trading card dealt from the foil pack, outlined CTA.",
+      "html": "<article class=\"ds-plan\"><p class=\"ds-plan-name\">Heck Yeah</p><h3 class=\"ds-plan-out\">One hero spot a month.</h3><p class=\"ds-plan-price\"><b>$2,250</b><s>$4,500</s></p><ul class=\"ds-plan-rows\"><li><b>1</b>hero video, up to 30s</li><li><b>6</b>ecommerce stills</li></ul><a class=\"ds-plan-btn\" href=\"#\">Claim 50% off <span>→</span></a></article>",
+      "css": ".ds-plan{width:300px;padding:22px 20px 18px;border-radius:22px;background:#101010;color:#f2ede4;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.42);font-family:Archivo,sans-serif}.ds-plan-name{margin:0;font:500 12px/1 \"JetBrains Mono\",monospace;letter-spacing:.16em;text-transform:uppercase;color:#b7b1a6}.ds-plan-out{margin:8px 0 14px;font-stretch:68%;font-weight:900;font-size:30px;line-height:.9;text-transform:uppercase}.ds-plan-price{display:flex;gap:10px;align-items:baseline;margin:0 0 14px}.ds-plan-price b{font-stretch:62%;font-weight:900;font-size:56px;line-height:.82}.ds-plan-price s{color:#b7b1a6}.ds-plan-rows{list-style:none;margin:0 0 16px;padding:0}.ds-plan-rows li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}.ds-plan-rows b{font-stretch:68%;font-weight:900;font-size:24px}.ds-plan-btn{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:12px 16px;color:#f2ede4;box-shadow:inset 0 0 0 1.5px rgba(242,237,228,.5);font:700 13px \"JetBrains Mono\",monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}.ds-plan-btn:hover,.ds-plan-btn:focus-visible{background:#f2ede4;color:#0b0b0b;outline:none}"
+    },
+    {
+      "name": "Premium Plan Card",
+      "kind": "card",
+      "refersTo": "plan-card-premium",
+      "description": "HELL YEAH: gold foil frame, rarity tag, red price, the only solid red plan CTA.",
+      "html": "<div class=\"ds-prem\"><article class=\"ds-prem-sheet\"><div class=\"ds-prem-top\"><p class=\"ds-prem-name\">HELL YEAH</p><span class=\"ds-prem-tag\">★ Ultra rare</span></div><h3 class=\"ds-prem-out\">The full department.</h3><p class=\"ds-prem-price\"><b>$5,250</b><s>$10,500</s></p><ul class=\"ds-prem-rows\"><li><b>2</b>hero videos, up to 60s each</li><li><b>12</b>premium stills</li></ul><a class=\"ds-prem-btn\" href=\"#\">Claim 50% off <span>→</span></a></article></div>",
+      "css": ".ds-prem{width:320px;padding:1.5px;border-radius:22px;background:linear-gradient(135deg,#8a6d3b 0%,#f4e2b8 18%,#c8a96a 36%,#6f5630 54%,#e9d29c 72%,#c8a96a 88%,#8a6d3b 100%);box-shadow:0 28px 70px rgba(255,59,31,.18),0 24px 50px rgba(0,0,0,.5)}.ds-prem-sheet{padding:26px 22px 22px;border-radius:20.5px;background:radial-gradient(130% 55% at 100% 0%,rgba(200,169,106,.16),transparent 60%),#0d0c0a;color:#f2ede4;font-family:Archivo,sans-serif}.ds-prem-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.ds-prem-name{margin:0;font:700 12px/1 \"JetBrains Mono\",monospace;letter-spacing:.2em;color:#c8a96a}.ds-prem-tag{padding:6px 10px 5px;border:1px solid rgba(200,169,106,.6);border-radius:999px;color:#c8a96a;font:500 10px/1 \"JetBrains Mono\",monospace;letter-spacing:.18em;text-transform:uppercase}.ds-prem-out{margin:10px 0 14px;font-stretch:68%;font-weight:900;font-size:44px;line-height:.86;text-transform:uppercase}.ds-prem-price{display:flex;gap:10px;align-items:baseline;margin:0 0 14px}.ds-prem-price b{color:#ff3b1f;font-stretch:62%;font-weight:900;font-size:72px;line-height:.82}.ds-prem-price s{color:#b7b1a6}.ds-prem-rows{list-style:none;margin:0 0 16px;padding:0}.ds-prem-rows li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(200,169,106,.2);font-size:15px}.ds-prem-rows b{color:#c8a96a;font-stretch:68%;font-weight:900;font-size:24px}.ds-prem-btn{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:12px 16px;background:#ff3b1f;color:#0b0b0b;font:700 14px \"JetBrains Mono\",monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .3s}.ds-prem-btn:hover,.ds-prem-btn:focus-visible{background:#f2ede4;outline:none}"
     }
   ],
   "narrative": {
     "northStar": "The Director's Cut / Hell Yeah or Hell No",
-    "overview": "Every surface is composed like a film frame: intentional, pre-planned, no wasted real estate. The base palette is Studio Black and Printer's Bone — a near-dark stage and a warm proof — with a single red accent that fires like a stage light on exactly the thing that matters. The studio discipline is real: type is measured, sections are numbered, the grid has purpose. But underneath the craft is a punk refusal to hedge. Every layout choice is a hell yeah or it's cut. No corporate grey zones. No decorative softness. Restraint in the layout, attitude in the words.\n\nThe typography instrument is Archivo's variable width axis. At 62% stretch and weight 900, it delivers compressed billboard capitals — the brand's loudest voice. At 100% stretch and weight 400, the same family becomes clean readable prose. The system does not pair two families for display and body; it stretches one family across its range. Instrument Serif italic appears as a one-word contrasting accent inside display headlines — never for body content, never for more than a phrase. JetBrains Mono handles every label, number, timestamp, and UI string.\n\nSurfaces are flat by default and separated by a bone hairline at 16% opacity. Two elements per page earn an offset-block shadow: the founder portrait plate (12px red offset) and the brand-read form card (12px ink offset). Film surfaces get cinematic depth (deep blur shadows, inner rings). A fixed film grain overlay at 22% opacity (overlay blend mode) runs across the entire site: the texture is part of the material.",
+    "overview": "**Creative North Star: \"The Director's Cut / Hell Yeah or Hell No\"**\n\nEvery surface is composed like a film frame: intentional, pre-planned, no wasted real estate. The base palette is Studio Black and Printer's Bone — a near-dark stage and a warm proof — with a single red accent that fires like a stage light on exactly the thing that matters. The studio discipline is real: type is measured, the process is numbered, the grid has purpose. But underneath the craft is a punk refusal to hedge. Every layout choice is a hell yeah or it's cut. No corporate grey zones. No decorative softness. Restraint in the layout, attitude in the words.\n\nThe typography instrument is Archivo's variable width axis. At 62% stretch and weight 900, it delivers compressed billboard capitals — the brand's loudest voice. At 100% stretch and weight 400, the same family becomes clean readable prose. The system does not pair two families for display and body; it stretches one family across its range. Instrument Serif italic appears as a one-word contrasting accent inside display headlines — never for body content, never for more than a phrase. JetBrains Mono handles every label, number, timestamp, and UI string.\n\nSurfaces are flat by default and separated by a bone hairline at 16% opacity. Two elements per page earn an offset-block shadow: the founder portrait plate (red offset) and the brand-read form card (translucent ink offset on the red section). Film artifacts — the hero deck cards, the foil pack and the plan cards pulled from it — get cinematic depth: deep blur shadows, inner rings, rounded screen corners. A fixed film grain overlay at 22% opacity (overlay blend mode) runs across the entire site: the texture is part of the material. The page has two set pieces that carry the brand's punchline: the scroll-locked **Hell no / Hell yeah** cross-out, and the **foil pack** that rips open to deal the plans.",
     "keyCharacteristics": [
-      "Near-black stage, Printer's Bone type, one red accent",
+      "Near-black stage, Printer's Bone type, one red accent; gold only on the pack and the HELL YEAH plan",
       "Archivo at two extremes: 62% condensed black for every headline, 100% weight 400 for prose",
       "Instrument Serif italic as a rare inline contrast moment — never body copy, never more than a phrase",
-      "Sharp corners everywhere; rounded corners only for film artifacts and circular controls",
+      "Sharp corners on UI; rounded corners only for film artifacts (deck cards, plan cards) and circular controls",
       "Flat-with-hairlines by default; two focal pieces per page earn the offset-block shadow",
-      "Site-wide film grain overlay (opacity 0.22, mix-blend-mode: overlay)",
-      "Motion is intentional: scroll-locked cross-out, card-flip deck, wipe-reveal on the versus panel"
+      "Site-wide film grain overlay (opacity 0.22, `mix-blend-mode: overlay`)",
+      "Motion is intentional: scroll-locked cross-out, card-flip hero deck, foil-pack rip, wipe-reveal on the versus panel"
     ],
     "rules": [
-      { "name": "The Heat Rule",           "body": "Red marks a claim or an action — not a pattern. It is correct on a primary CTA, the conviction moment in an animation, an accent word in a headline, and an active/focus state. It is wrong as a background wash, a decorative stroke, or a pattern fill on a neutral surface.", "section": "colors" },
-      { "name": "The Bone-or-Mute Rule",   "body": "Body text is Printer's Bone (#f2ede4). Supporting text is Ash Bone (#b7b1a6). These are the only two text colors on dark surfaces. No intermediate value.", "section": "colors" },
-      { "name": "The Single-Stretch Rule", "body": "Archivo at 'wdth' 62 (font-stretch: 62%) is the brand voice. At 100% it is the neutral canvas. Never approximate 62% with a heavier weight or a different condensed family.", "section": "typography" },
-      { "name": "The Italic Guest Rule",   "body": "Instrument Serif italic is a one-word guest, not a resident. One italic phrase per headline, maximum. Never used for lists, body paragraphs, or any text at label scale.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule","body": "A surface is flat unless it is a focal piece (offset-block) or a film artifact (cinematic blur). Two focal UI pieces per page maximum. Everything else uses a hairline border.", "section": "elevation" },
-      { "name": "The No-Hover-Shadow Rule","body": "Hover states never add or grow a shadow. Use a background color shift (ink-3), a border color change to red, or the existing 2px offset-block nudge.", "section": "elevation" },
-      { "name": "The No-Round-UI Rule",    "body": "A rounded corner on a UI surface (button, input, card, section block) is wrong. Only film artifacts and geometric controls earn radius. When something looks too hard, solve it with spacing or color — not rounding.", "section": "shapes" }
+      {
+        "name": "The Heat Rule",
+        "body": "Red marks a claim or an action — not a pattern. It is correct on a primary CTA, the conviction moment in an animation, an accent word in a headline, a price being claimed, and an active/focus state. It is wrong as a background wash, a decorative stroke, or a pattern fill on a neutral surface. When in doubt: is this element making a claim? If not, it doesn't earn red. (The brand-read section's full red ground is the one deliberate exception: the whole section is the action.)",
+        "section": "colors"
+      },
+      {
+        "name": "The Bone-or-Mute Rule",
+        "body": "Body text is Printer's Bone (`#f2ede4`). Supporting text — captions, labels, secondary copy — is Ash Bone (`#b7b1a6`). These are the only two text colors on dark surfaces. No intermediate value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rarity Rule",
+        "body": "Gold means \"ultra rare.\" It belongs to the pack and to the top plan, so a visitor reads the HELL YEAH card as the pull worth having. Spending gold anywhere else devalues it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Stretch Rule",
+        "body": "Archivo at `\"wdth\" 62` (or `font-stretch: 62%`) is the brand voice. At 100% it is the neutral canvas. Never approximate 62% with a heavier weight or a different condensed family; the specific stretch value is the identity. Display, headline, and title text carry this variation; the only sanctioned openings are 68% for plan-card headlines and counts and 78% for FAQ questions, where the copy runs long at small sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Italic Guest Rule",
+        "body": "Instrument Serif italic is a one-word guest, not a resident. One italic phrase per headline, maximum. It is never used for lists, body paragraphs, or any text at label scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "A surface is flat unless it is a focal piece (offset-block) or a film artifact (cinematic blur). Two focal UI pieces per page maximum. Everything else uses a hairline border.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Hover-Shadow Rule",
+        "body": "Hover states never add or grow a shadow. Use a background color shift (`--ink-3`), a border color change to red, or a small tilt on film artifacts. A new shadow on hover reads as an unexpected lift — this system stays on the stage.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Smooth-Thumb Rule",
+        "body": "On touch screens, nothing repaints continuously while the visitor scrolls: no live backdrop blur, no spinning filtered SVG. The look survives; the per-frame cost does not.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Round-UI Rule",
+        "body": "A rounded corner on a UI surface (button, input, form card, section block) is wrong. Only film artifacts — deck cards and plan cards — and geometric controls earn radius. When something looks too hard, solve it with spacing or color — not rounding.",
+        "section": "shapes"
+      }
     ],
     "dos": [
-      "Do use Archivo at '\"wdth\" 62' (font-stretch: 62%) for every display, headline, and title element.",
-      "Do use rgba(242, 237, 228, 0.16) for every border and internal divider. No other border opacity on dark surfaces.",
-      "Do include the section index number (01, 02, 03…) in every section's eyebrow label in JetBrains Mono.",
-      "Do reserve the offset-block shadow for the two focal UI pieces. Shrink to ~8px below 600px.",
-      "Do use the film grain overlay (opacity: 0.22, mix-blend-mode: overlay, background-size: 180px 180px) on every full-page surface.",
-      "Do use sharp corners (border-radius: 0) on all buttons, inputs, tiles, and sections.",
-      "Do apply prefers-reduced-motion to every animation and transition."
+      "Do use Archivo at `\"wdth\" 62` (`font-stretch: 62%`) for every display, headline, and title element. The condensed stretch is the brand's visual signature.",
+      "Do use `rgba(242, 237, 228, 0.16)` for every UI border and internal divider. No other border opacity on dark UI surfaces.",
+      "Do number only what is a sequence: the process steps and the reel tiles. Let section headlines stand without eyebrow labels.",
+      "Do reserve the offset-block shadow for the two focal UI pieces (founder plate, brand-read form). Shrink it on phones.",
+      "Do use the film grain overlay (`opacity: 0.22`, `mix-blend-mode: overlay`, `background-size: 180px 180px`) on every full-page surface. It is part of the material.",
+      "Do use sharp corners (border-radius: 0) on all buttons, inputs, tiles, and sections. Reserve rounding for film artifacts and circular controls.",
+      "Do make the HELL YEAH plan the visual peak of the plans: gold foil, red price, the only solid red plan CTA.",
+      "Do keep scroll smooth on touch: no live backdrop blur and no spinning filtered SVG on touch screens.",
+      "Do apply `prefers-reduced-motion` to every animation and transition. The site has a manual motion toggle; both must disable animation."
     ],
     "donts": [
-      "Don't add a second red CTA at the same visual weight on a single viewport.",
-      "Don't use Holo Gold (#c8a96a) outside the foil pack / Takeover offer surface.",
-      "Don't use Instrument Serif italic for body text, list items, or more than a single phrase within a headline.",
-      "Don't add ambient drop shadows (box-shadow: 0 4px 16px rgba(...) style) to buttons, tiles, or sections.",
-      "Don't round UI corners. If a UI element looks too hard, adjust the spacing or color.",
-      "Don't use red as a purely decorative fill, gradient, or stroke on a surface that isn't making a claim.",
-      "Don't mix font families in prose. Archivo handles display and body. JetBrains Mono handles labels."
+      "Don't add a second red CTA at the same visual weight on a single viewport. Signal Red marks one primary action per section; on the plans, Heck Yeah's CTA is outlined.",
+      "Don't use Holo Gold (`#c8a96a`) outside the foil pack and the HELL YEAH plan card. It is the rarity token, not a system accent.",
+      "Don't use Instrument Serif italic for body text, list items, or more than a single phrase within a headline. It is a guest, not a resident.",
+      "Don't add ambient drop shadows (`box-shadow: 0 4px 16px rgba(...)` style) to buttons, tiles, or sections. The only shadows in the system are the offset-block, the cinematic blur (film artifacts only), and the small affordance exceptions (handle, desktop stamp, text-shadow on video).",
+      "Don't round UI corners. If a UI element looks too hard, adjust the spacing or color — not the border-radius.",
+      "Don't use red as a purely decorative fill, gradient, or stroke on a surface that isn't making a claim or marking an action.",
+      "Don't mix font families in prose. Archivo handles display and body. JetBrains Mono handles labels. No third family except Instrument Serif italic for the specific `.it` accent role.",
+      "Don't make a plan CTA reload the page. Selecting a plan fills the form and scrolls to it in place."
     ]
   }
 }
