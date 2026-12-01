@@ -1,5 +1,6 @@
 /* Hell Yeah Studio
-   Ink #0B0B0B · bone #F2EDE4 · red #FF3B1F */
+   Ink #0B0B0B · bone #F2EDE4 · red #FF3B1F
+   Gold belongs to the pack and the HELL YEAH card. */
 
 /* @critical */
 @font-face {
@@ -37,6 +38,7 @@
   --bone: #f2ede4;
   --mute: #b7b1a6;
   --red: #ff3b1f;
+  --gold: #c8a96a;
   --line: rgba(242, 237, 228, 0.16);
   --disp: "Archivo", "Arial Narrow", Impact, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
@@ -166,6 +168,12 @@ button { background: none; border: 0; cursor: pointer; }
   background: rgba(11, 11, 11, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+/* Touch screens: a live backdrop blur re-samples the page on every scroll
+   frame. A near-solid bar reads the same and scrolls clean. */
+@media (hover: none), (pointer: coarse) {
+  .nav { transition: background 0.4s var(--ease); }
+  .nav.solid { background: rgba(11, 11, 11, 0.95); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 .logo { grid-column: 1; width: clamp(118px, 11vw, 156px); color: var(--bone); line-height: 0; }
 .logo svg { width: 100%; height: auto; }
@@ -1031,7 +1039,13 @@ html:not(.js) .cross-flash { display: none; }
 }
 .founder .prose { margin-top: 16px; }
 @media (max-width: 899px) {
-  .founder-frame { max-width: 340px; margin-inline: auto; }
+  /* A grid item with auto inline margins shrinks to its content, and the
+     photo is absolutely positioned, so the frame collapsed to its padding.
+     Give it a real width. */
+  .founder-frame { width: 100%; max-width: 420px; margin-inline: auto; padding-right: 10px; }
+  .founder-plate { box-shadow: 10px 10px 0 var(--red); }
+  .founder-name { font-size: clamp(30px, 9vw, 40px); }
+  .founder h2 { font-size: clamp(56px, 16vw, 80px); }
 }
 
 /* ---------- WORK ---------- */
@@ -1376,6 +1390,21 @@ body.motion-off .badge .ring { animation-play-state: paused; }
   form.shot { margin-top: 28px; }
   .badge { width: 92px; right: 8px; top: -34px; }
 }
+/* Phones: the badge sits on the corner without covering the sheet head,
+   and nothing in this section repaints while the thumb is scrolling. */
+@media (max-width: 599px) {
+  .badge { width: 84px; right: -6px; top: -40px; filter: none; }
+  .sheet-head { flex-direction: column; align-items: flex-start; gap: 4px; padding-right: 76px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .badge { filter: none; }
+  .badge .ring { animation: none; }
+  .grain { transform: translateZ(0); }
+}
+.field.is-picked select { border-color: var(--red); transition: border-color 0.6s var(--ease); }
+.field input, .field select { scroll-margin-block: calc(var(--nav-h) + 24px) 120px; }
+.field input, .field select, form.shot .btn { touch-action: manipulation; }
+.field select { min-height: 48px; }
 @media (max-width: 599px) {
   form.shot { box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28); }
 }
@@ -1566,7 +1595,11 @@ body.sub footer a { color: var(--bone); text-decoration: underline; text-underli
   letter-spacing: 0.12em;
 }
 #cards .price b { color: var(--bone); }
-#cards .card .face .btn { --bg: var(--red); --fg: var(--ink); box-shadow: none; }
+#cards .c-prem .price b { color: var(--red); }
+#cards .c-prem .offer-deal { color: var(--gold); }
+/* One solid red CTA per viewport: HELL YEAH. Heck Yeah is outlined. */
+#cards .card .face .btn { --bg: transparent; --fg: var(--bone); box-shadow: inset 0 0 0 1.5px rgba(242, 237, 228, 0.5); }
+#cards .card.c-prem .face .btn { --bg: var(--red); --fg: var(--ink); box-shadow: none; }
 .unsure {
   display: none;
   margin: 18px auto 0;
