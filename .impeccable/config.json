@@ -1,0 +1,34 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/page.html"
+        ],
+        "createdAt": "2026-11-30T21:31:47.783Z",
+        "reason": "JS-hydrated srcs: blur-layer and dcard-still images have empty src by design; main.js loads real sources at runtime. Confirmed false positive in prior critique session Assessment B rendered DOM inspection."
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T21:42:17.516Z",
+        "reason": "Instrument Serif italic used as a one-word inline accent per DESIGN.md Italic Guest Rule ('inline accent only, never body text'). The primary heading face is Archivo condensed; italic is subordinate. Not the hero heading."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T04:16:56.256Z"
+      }
+    ]
+  }
+}

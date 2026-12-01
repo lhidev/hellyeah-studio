@@ -43,6 +43,7 @@
 <script>
 document.documentElement.classList.add("js");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce");
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1") document.documentElement.classList.add("dev");
 </script>
 </head>
 <body>
@@ -60,6 +61,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <li><a href="#process">How it works</a></li>
       <li><a href="#cards">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#test">Brand read</a></li>
     </ul>
   </nav>
   <div class="nav-end">
@@ -89,14 +91,12 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-copy">
-      <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · product brands</p>
       <h1 class="disp" id="h1">
         <span class="ln"><span>AI product video</span></span>
         <span class="ln"><span>that gets a</span></span>
         <span class="ln"><span class="it">hell yeah.</span></span>
       </h1>
-      <p class="lede lede-short">We read your site, pitch the idea, and make the film. No shoot. Built to <b>sell the damn thing.</b></p>
-      <p class="lede lede-long">Ring lights are how products disappear. Hell Yeah runs AI campaigns for DTC product brands: we read your site, pitch the idea, and make the film a crew and $40k used to buy. No shoot. On Always On, we post it too. Built to <b>sell the damn thing.</b></p>
+      <p class="lede">We read your site, pitch the idea, and make the film. No shoot. Built to <b>sell the damn thing.</b></p>
       <div class="ctas">
         <a class="btn" href="#test">Free brand read <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#cards">See the prices</a>
@@ -141,7 +141,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block why-open" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
-    <p class="eyebrow mono reveal"><span class="idx">02</span></p>
     <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
 </section>
@@ -196,14 +195,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           <source srcset="media/founder.webp" type="image/webp" width="1003" height="1254">
           <img src="media/founder.jpg" width="1003" height="1254" alt="Dustin Bauman, founder of Hell Yeah Studio, in Tulsa, Oklahoma." loading="lazy" decoding="async">
         </picture>
-        <span class="founder-tape mono">Founder · Tulsa</span>
+        <div class="founder-id">
+          <span class="founder-name">Dustin Bauman</span>
+          <span class="founder-loc mono">Founder · Tulsa, OK</span>
+        </div>
       </div>
-      <figcaption class="mono"><span>Dustin Bauman</span><span>01</span></figcaption>
     </figure>
     <div class="founder-copy">
-      <p class="eyebrow mono reveal"><span class="idx">03</span></p>
-      <h2 class="disp reveal" id="h-founder">Dustin<br><span class="it red">Bauman.</span></h2>
-      <p class="founder-meta mono reveal">Tulsa, OK</p>
+      <h2 class="disp reveal" id="h-founder">One sharp<br><span class="it red">move.</span></h2>
       <p class="founder-bio reveal">Florida-born. Tulsa-made since 2026. Fifteen years in ecommerce, six in brand and web design, three wiring AI into how a small team actually works. <span class="beat it">Little bit redneck, little bit high tech.</span> I work with small and growing brands, because one sharp move changes the whole game. Off the clock I play guitar and sing proudly out of key.</p>
     </div>
   </div>
@@ -212,10 +211,9 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block flush" id="work" aria-labelledby="h-work">
   <div class="work-head wrap">
     <div>
-      <p class="eyebrow mono reveal"><span class="idx">04</span> Reel</p>
       <h2 class="big disp reveal" id="h-work">Larger <br>than <span class="it red">life.</span></h2>
     </div>
-    <p class="prose reveal">Campaign films, planned shot by shot before a frame moves. New work lands here as it ships. Next slot could be yours.</p>
+    <p class="prose reveal">Every film here is a studio spec — Hell Yeah's own brands, built to the same standard as client work. Same research, same planning, same frame. This is the proof of process, not a client reel yet. What you see is what yours gets.</p>
   </div>
   <div class="grid wrap">
     <!--
@@ -365,7 +363,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="before-after" aria-labelledby="h-ba">
   <div class="ba-wrap wrap">
     <div class="ba-copy">
-      <p class="eyebrow mono reveal"><span class="idx">05</span> Before / after</p>
       <h2 class="disp reveal" id="h-ba">Same product. <br><span class="it red">Different</span> <br>planet.</h2>
       <p class="prose reveal">Drag the line. Hell Yeah Lunar Burn. Left is the plain studio shot. Right is our premium lit shot.</p>
       <p class="note mono reveal">Same candle. Same frame.</p>
@@ -384,7 +381,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block flush" id="process" aria-labelledby="h-process">
   <div class="wrap">
-    <p class="eyebrow mono reveal"><span class="idx">06</span></p>
     <h2 class="big disp reveal" id="h-process">Read it. Pitch it.<br>Make it. Run it.</h2>
     <ol class="steps">
       <li class="step reveal"><span class="n" aria-hidden="true">01</span><h3>The read</h3><p>Drop the URL. We read the brand, the products, and the page. You get a 5-second shot and one campaign idea, built from what’s actually on the site.</p><span class="t mono">Brand in</span></li>
@@ -401,7 +397,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     var root = document.documentElement;
     var saved = "";
     try { saved = sessionStorage.getItem("hy-pack") || ""; } catch (e) {}
-    if (root.classList.contains("reduce") || location.hash === "#deck" || saved === "static" || saved.indexOf("pull:") === 0) {
+    var wide = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
+    if (root.classList.contains("reduce") || location.hash === "#deck" || saved === "static" || saved.indexOf("pull:") === 0 || wide) {
       root.classList.add("pack-static");
     } else {
       root.classList.add("pack-live");
@@ -409,11 +406,10 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   })();
   </script>
   <div class="pull-head wrap">
-    <p class="eyebrow mono reveal"><span class="idx">07</span> Pricing</p>
     <h2 class="deal-title disp reveal" id="h-cards">Two ways<br><span class="it red">in.</span></h2>
     <p class="deal-sub reveal">One campaign, or a campaign that stays on. Founding price for the first five brands.</p>
     <p class="founding-badge mono reveal">First 5 brands · 3-month lock</p>
-    <p class="founding-exchange reveal">In exchange: a case study, a testimonial, and read access to Shopify and ad results.</p>
+    <p class="founding-exchange reveal">In exchange: a case study, a testimonial, and read-only Shopify and ad access so we can report real numbers.</p>
   </div>
   <div class="pack-plain" id="packPlain" hidden>
     <h3>The two offers</h3>
@@ -491,52 +487,59 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <button type="button" id="packSound" aria-pressed="false">Sound off</button>
       </p>
     </div>
-    <div class="deck" id="deck">
-      <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
-        <div class="inner">
-          <div class="face">
-            <div class="sheet">
-              <p class="pick mono">Stay on this</p>
-              <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
-              <h3 class="outcome">A campaign every month. We post it.</h3>
-              <p class="price"><b data-price>{{ALWAYS_PRICE}}</b><s data-full>{{ALWAYS_FULL}}</s></p>
-              <p class="cadence mono"><span data-cadence>{{ALWAYS_CADENCE}}</span> · 3-month min</p>
-              <ul class="rows">
-                <li><b>1</b><span>hero a month</span></li>
-                <li><b>4–6</b><span>cutdowns</span></li>
-                <li><b>12–16</b><span>posts</span></li>
-              </ul>
-              <a class="btn" href="#test"><span class="label">{{ALWAYS_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
-              <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
-            </div>
+  </div>
+  <div class="deck" id="deck">
+    <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
+      <div class="inner">
+        <div class="face">
+          <div class="sheet">
+            <p class="pick mono">Stay on this</p>
+            <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
+            <h3 class="outcome">A campaign every month. We post it.</h3>
+            <p class="price"><b data-price>{{ALWAYS_PRICE}}</b><s data-full>{{ALWAYS_FULL}}</s></p>
+            <p class="cadence mono"><span data-cadence>{{ALWAYS_CADENCE}}</span> · 3-month min</p>
+            <ul class="rows">
+              <li><b>1</b><span>hero a month</span></li>
+              <li><b>4–6</b><span>cutdowns</span></li>
+              <li><b>12–16</b><span>posts</span></li>
+            </ul>
+            <a class="btn" href="#test"><span class="label">{{ALWAYS_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
+            <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
           </div>
         </div>
-      </article>
-      <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
-        <div class="inner">
-          <div class="face">
-            <div class="sheet">
-              <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
-              <h3 class="outcome">One hero film. Your brand owns it.</h3>
-              <p class="price"><b data-price>{{CAMPAIGN_PRICE}}</b><s data-full>{{CAMPAIGN_FULL}}</s></p>
-              <p class="cadence mono" data-cadence>{{CAMPAIGN_CADENCE}}</p>
-              <ul class="rows">
-                <li><b>1</b><span>hero spot</span></li>
-                <li><b>3</b><span>hook cutdowns</span></li>
-                <li><b>+</b><span>stills</span></li>
-              </ul>
-              <a class="btn" href="#test"><span class="label">{{CAMPAIGN_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
-              <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
-            </div>
+      </div>
+    </article>
+    <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
+      <div class="inner">
+        <div class="face">
+          <div class="sheet">
+            <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
+            <h3 class="outcome">One hero film. Your brand owns it.</h3>
+            <p class="price"><b data-price>{{CAMPAIGN_PRICE}}</b><s data-full>{{CAMPAIGN_FULL}}</s></p>
+            <p class="cadence mono" data-cadence>{{CAMPAIGN_CADENCE}}</p>
+            <ul class="rows">
+              <li><b>1</b><span>hero spot</span></li>
+              <li><b>3</b><span>hook cutdowns</span></li>
+              <li><b>+</b><span>stills</span></li>
+            </ul>
+            <a class="btn" href="#test"><span class="label">{{CAMPAIGN_CTA}}</span> <span class="ar" aria-hidden="true">→</span></a>
+            <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
           </div>
         </div>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
   <p class="unsure wrap">Not sure? <a href="#test">Get a free Brand Read</a></p>
   <div class="deck-ctl"><button class="btn ghost sm" type="button" id="rerip" hidden>Rip the pack ↻</button></div>
-  <p class="takeover-ask wrap">Need a big launch? The Takeover is a 2–3 week sprint: a 15–30s flagship, 2–3 cutdowns, and 5–8 stills. {{TAKEOVER_PRICE}}. <a href="#test">Ask for it</a>.</p>
-  <dialog class="offer-sheet" id="offerSheet" aria-labelledby="sheetTitle">
+  <div class="takeover wrap">
+    <p class="takeover-label mono">The Takeover</p>
+    <p class="takeover-desc">Need a big launch? A 2–3 week sprint: a 15–30s flagship, 2–3 cutdowns, and 5–8 stills.</p>
+    <div class="takeover-foot">
+      <span class="takeover-price mono">{{TAKEOVER_PRICE}}</span>
+      <a class="btn sm" href="#test">Ask for it <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <dialog class="offer-sheet" id="offerSheet" aria-modal="true" aria-labelledby="sheetTitle">
     <button class="sheet-x mono" type="button" data-close>Close</button>
     <div data-panel="campaign">
       <p class="mono sheet-kicker">The Campaign</p>
@@ -602,7 +605,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block test" id="test" aria-labelledby="h-test">
   <div class="test-grid wrap">
     <div class="test-copy">
-      <p class="eyebrow mono"><span class="idx">08</span> Free · no call</p>
       <h2 class="disp" id="h-test">Free brand <br><span class="it">read.</span></h2>
       <p class="test-lede">Drop your URL. You get a 5-second shot plus one campaign idea, built from your real products.</p>
       <p class="fine mono">One per brand. No sales call. We never post it without a yes.</p>
@@ -610,7 +612,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <!-- Form posts to js/config.js → formEndpoint. Any POST url. Not MailerLite. Empty means preview only. -->
     <form class="shot" id="shotForm" action="#" method="post" novalidate aria-label="Request a free brand read">
       {{STAMP}}
-      <div class="sheet-head mono"><span>Brand read 00</span><span class="chip">Not connected</span></div>
+      <div class="sheet-head mono"><span>Brand read 00</span><span class="form-status">Free · 2-day turnaround</span><span class="chip dev-status" aria-hidden="true">Not connected</span></div>
       <div class="field"><label class="mono" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Jane Doe" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
       <div class="field"><label class="mono" for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@brand.com" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
       <div class="field"><label class="mono" for="f-brand">Brand</label><input id="f-brand" name="brand" autocomplete="organization" placeholder="Brand name" required aria-describedby="e-brand"><p class="err" id="e-brand"></p></div>
@@ -618,7 +620,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
       <p class="form-alert" role="alert"></p>
       <button class="btn" type="submit"><span class="label">Read my brand</span> <span class="ar" aria-hidden="true">→</span></button>
-      <div class="form-ok mono" role="status"></div>
+      <p class="form-note mono">Dustin reviews every submission. Response within 2 business days.</p>
+      <div class="form-ok mono" role="status">Done. Check your inbox — a 5-second shot and one campaign idea built from your real products within 2 business days. No call needed.</div>
     </form>
   </div>
 </section>
@@ -626,7 +629,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="faq" aria-labelledby="h-faq">
   <div class="faq wrap">
     <div>
-      <p class="eyebrow mono reveal"><span class="idx">09</span></p>
       <h2 class="big disp reveal" id="h-faq">Fair <br><span class="it red">questions.</span></h2>
     </div>
     <div>
@@ -653,7 +655,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </footer>
 
-<dialog class="modal" id="modal" aria-labelledby="m-t">
+<dialog class="modal" id="modal" aria-modal="true" aria-labelledby="m-t">
   <div class="box">
     <button class="x" type="button" data-close>Close</button>
     <h4 class="disp" id="m-t">Hell yeah.</h4>

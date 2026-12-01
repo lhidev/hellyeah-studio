@@ -393,22 +393,6 @@ html.reduce .blur-live { transition: none; }
   width: 100%;
   min-width: 0;
 }
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  color: rgba(242, 237, 228, 0.55);
-}
-.hero-eyebrow::before, .eyebrow::before {
-  content: "";
-  width: 12px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-  flex: none;
-}
-.hero-eyebrow .idx, .eyebrow .idx { color: rgba(242, 237, 228, 0.78); }
 .hero h1 { font-size: min(108px, 12.4cqi); }
 .hero h1 .ln {
   display: block;
@@ -433,7 +417,6 @@ html.reduce .blur-live { transition: none; }
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.45;
 }
-.lede-short { display: none; }
 .lede b { font-weight: 700; }
 .ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 26px; }
 .hero-tools {
@@ -504,6 +487,10 @@ html.reduce .blur-live { transition: none; }
   background: var(--red);
   flex: none;
 }
+.form-status { font-size: 11px; color: var(--mute); letter-spacing: 0.08em; }
+.dev-status { display: none; }
+html.dev .dev-status { display: inline-flex; }
+html.dev .form-status { display: none; }
 
 
 .film-deck { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; min-width: 0; }
@@ -590,6 +577,14 @@ html.reduce .blur-live { transition: none; }
   letter-spacing: 0.16em;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
 }
+@keyframes deck-nudge {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-16px); }
+  65% { transform: translateX(-8px); }
+}
+@media (max-width: 899px) {
+  .js:not(.reduce) .film-stage { animation: deck-nudge 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.6s 1 both; }
+}
 @media (max-width: 899px) {
   .hero {
     height: 100svh;
@@ -607,24 +602,17 @@ html.reduce .blur-live { transition: none; }
   }
   .hero-copy { position: relative; flex: none; width: 100%; }
   .hero-tools { position: absolute; top: 0; right: 0; margin: 0; }
-  .hero-eyebrow {
-    margin-bottom: 12px;
-    max-width: calc(100% - 120px);
-    font-size: 10px;
-  }
   .hero h1 {
-    font-size: clamp(40px, 11.4vw, 52px);
+    font-size: clamp(46px, 12.4vw, 58px);
     line-height: 0.84;
     width: 100%;
     letter-spacing: -0.03em;
   }
   .hero h1 .ln { padding-bottom: 0.02em; margin-bottom: -0.02em; }
   .hero h1 .it { font-size: 1.22em; line-height: 0.72; }
-  .lede-long { display: none; }
-  .lede-short { display: block; }
   .lede {
     margin-top: 14px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.3;
   }
   .ctas { margin-top: 16px; gap: 10px; }
@@ -646,8 +634,7 @@ html.reduce .blur-live { transition: none; }
   .film-count { margin-top: 8px; color: #fff; }
 }
 @media (max-width: 899px) and (max-height: 700px) {
-  .hero h1 { font-size: clamp(34px, 10vw, 44px); }
-  .hero-eyebrow { margin-bottom: 8px; }
+  .hero h1 { font-size: clamp(38px, 10vw, 46px); }
   .lede { margin-top: 10px; font-size: 14px; }
   .ctas { margin-top: 12px; }
   .hero .ctas .btn { min-height: 36px; padding: 6px 10px; }
@@ -664,8 +651,8 @@ html.reduce .blur-live { transition: none; }
   }
   .hero-in { display: contents; }
   .hero-copy, .film-deck { position: relative; z-index: 2; }
-  .hero-copy { grid-column: 1; grid-row: 1; max-width: 640px; }
-  .hero h1 { font-size: min(92px, 11.2cqi); }
+  .hero-copy { grid-column: 1; grid-row: 1; }
+  .hero h1 { font-size: min(120px, 14cqi); }
   .film-deck { grid-column: 2; grid-row: 1; }
   .film-stage {
     height: min(68svh, calc(100svh - var(--nav-h) - 140px));
@@ -676,14 +663,15 @@ html.reduce .blur-live { transition: none; }
   .dcard-chip { font-size: 10px; letter-spacing: 0.12em; }
 }
 </style>
-<link rel="stylesheet" href="css/site.css?v=fe4d5b5aa6d4" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css?v=82c550229b99" media="print" onload="this.media='all'">
 <noscript>
-<link rel="stylesheet" href="css/site.css?v=fe4d5b5aa6d4">
-<link rel="stylesheet" href="css/pack.css?v=fe4d5b5aa6d4">
+<link rel="stylesheet" href="css/site.css?v=82c550229b99">
+<link rel="stylesheet" href="css/pack.css?v=82c550229b99">
 </noscript>
 <script>
 document.documentElement.classList.add("js");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce");
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1") document.documentElement.classList.add("dev");
 </script>
 </head>
 <body>
@@ -701,6 +689,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <li><a href="#process">How it works</a></li>
       <li><a href="#cards">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#test">Brand read</a></li>
     </ul>
   </nav>
   <div class="nav-end">
@@ -730,14 +719,12 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-copy">
-      <p class="hero-eyebrow mono"><span class="idx">01</span> DTC · product brands</p>
       <h1 class="disp" id="h1">
         <span class="ln"><span>AI product video</span></span>
         <span class="ln"><span>that gets a</span></span>
         <span class="ln"><span class="it">hell yeah.</span></span>
       </h1>
-      <p class="lede lede-short">We read your site, pitch the idea, and make the film. No shoot. Built to <b>sell the damn thing.</b></p>
-      <p class="lede lede-long">Ring lights are how products disappear. Hell Yeah runs AI campaigns for DTC product brands: we read your site, pitch the idea, and make the film a crew and $40k used to buy. No shoot. On Always On, we post it too. Built to <b>sell the damn thing.</b></p>
+      <p class="lede">We read your site, pitch the idea, and make the film. No shoot. Built to <b>sell the damn thing.</b></p>
       <div class="ctas">
         <a class="btn" href="#test">Free brand read <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#cards">See the prices</a>
@@ -782,7 +769,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block why-open" id="why" aria-labelledby="h-why">
   <div class="sec-intro wrap">
-    <p class="eyebrow mono reveal"><span class="idx">02</span></p>
     <h2 class="big disp reveal" id="h-why"><span class="ln">Your ads look like</span><span class="ln">everybody <span class="it red">else’s.</span></span></h2>
   </div>
 </section>
@@ -837,14 +823,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
           <source srcset="media/founder.webp" type="image/webp" width="1003" height="1254">
           <img src="media/founder.jpg" width="1003" height="1254" alt="Dustin Bauman, founder of Hell Yeah Studio, in Tulsa, Oklahoma." loading="lazy" decoding="async">
         </picture>
-        <span class="founder-tape mono">Founder · Tulsa</span>
+        <div class="founder-id">
+          <span class="founder-name">Dustin Bauman</span>
+          <span class="founder-loc mono">Founder · Tulsa, OK</span>
+        </div>
       </div>
-      <figcaption class="mono"><span>Dustin Bauman</span><span>01</span></figcaption>
     </figure>
     <div class="founder-copy">
-      <p class="eyebrow mono reveal"><span class="idx">03</span></p>
-      <h2 class="disp reveal" id="h-founder">Dustin<br><span class="it red">Bauman.</span></h2>
-      <p class="founder-meta mono reveal">Tulsa, OK</p>
+      <h2 class="disp reveal" id="h-founder">One sharp<br><span class="it red">move.</span></h2>
       <p class="founder-bio reveal">Florida-born. Tulsa-made since 2026. Fifteen years in ecommerce, six in brand and web design, three wiring AI into how a small team actually works. <span class="beat it">Little bit redneck, little bit high tech.</span> I work with small and growing brands, because one sharp move changes the whole game. Off the clock I play guitar and sing proudly out of key.</p>
     </div>
   </div>
@@ -853,10 +839,9 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block flush" id="work" aria-labelledby="h-work">
   <div class="work-head wrap">
     <div>
-      <p class="eyebrow mono reveal"><span class="idx">04</span> Reel</p>
       <h2 class="big disp reveal" id="h-work">Larger <br>than <span class="it red">life.</span></h2>
     </div>
-    <p class="prose reveal">Campaign films, planned shot by shot before a frame moves. New work lands here as it ships. Next slot could be yours.</p>
+    <p class="prose reveal">Every film here is a studio spec — Hell Yeah's own brands, built to the same standard as client work. Same research, same planning, same frame. This is the proof of process, not a client reel yet. What you see is what yours gets.</p>
   </div>
   <div class="grid wrap">
     <!--
@@ -1006,7 +991,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="before-after" aria-labelledby="h-ba">
   <div class="ba-wrap wrap">
     <div class="ba-copy">
-      <p class="eyebrow mono reveal"><span class="idx">05</span> Before / after</p>
       <h2 class="disp reveal" id="h-ba">Same product. <br><span class="it red">Different</span> <br>planet.</h2>
       <p class="prose reveal">Drag the line. Hell Yeah Lunar Burn. Left is the plain studio shot. Right is our premium lit shot.</p>
       <p class="note mono reveal">Same candle. Same frame.</p>
@@ -1025,7 +1009,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 
 <section class="block flush" id="process" aria-labelledby="h-process">
   <div class="wrap">
-    <p class="eyebrow mono reveal"><span class="idx">06</span></p>
     <h2 class="big disp reveal" id="h-process">Read it. Pitch it.<br>Make it. Run it.</h2>
     <ol class="steps">
       <li class="step reveal"><span class="n" aria-hidden="true">01</span><h3>The read</h3><p>Drop the URL. We read the brand, the products, and the page. You get a 5-second shot and one campaign idea, built from what’s actually on the site.</p><span class="t mono">Brand in</span></li>
@@ -1036,13 +1019,14 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </section>
 
-<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="fe4d5b5aa6d4" aria-labelledby="h-cards">
+<section class="block pull" id="cards" data-pack="rip-foil" data-pack-rev="82c550229b99" aria-labelledby="h-cards">
   <script>
   (function () {
     var root = document.documentElement;
     var saved = "";
     try { saved = sessionStorage.getItem("hy-pack") || ""; } catch (e) {}
-    if (root.classList.contains("reduce") || location.hash === "#deck" || saved === "static" || saved.indexOf("pull:") === 0) {
+    var wide = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
+    if (root.classList.contains("reduce") || location.hash === "#deck" || saved === "static" || saved.indexOf("pull:") === 0 || wide) {
       root.classList.add("pack-static");
     } else {
       root.classList.add("pack-live");
@@ -1050,11 +1034,10 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   })();
   </script>
   <div class="pull-head wrap">
-    <p class="eyebrow mono reveal"><span class="idx">07</span> Pricing</p>
     <h2 class="deal-title disp reveal" id="h-cards">Two ways<br><span class="it red">in.</span></h2>
     <p class="deal-sub reveal">One campaign, or a campaign that stays on. Founding price for the first five brands.</p>
     <p class="founding-badge mono reveal">First 5 brands · 3-month lock</p>
-    <p class="founding-exchange reveal">In exchange: a case study, a testimonial, and read access to Shopify and ad results.</p>
+    <p class="founding-exchange reveal">In exchange: a case study, a testimonial, and read-only Shopify and ad access so we can report real numbers.</p>
   </div>
   <div class="pack-plain" id="packPlain" hidden>
     <h3>The two offers</h3>
@@ -1072,15 +1055,15 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="liner" aria-hidden="true"></div>
         <div class="foil-body">
           <picture>
-            <source srcset="media/pack/pack.avif?v=fe4d5b5aa6d4" type="image/avif">
-            <img src="media/pack/pack.webp?v=fe4d5b5aa6d4" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+            <source srcset="media/pack/pack.avif?v=82c550229b99" type="image/avif">
+            <img src="media/pack/pack.webp?v=82c550229b99" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
           </picture>
         </div>
         <div class="foil-left">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=fe4d5b5aa6d4" type="image/avif">
-              <img src="media/pack/pack.webp?v=fe4d5b5aa6d4" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=82c550229b99" type="image/avif">
+              <img src="media/pack/pack.webp?v=82c550229b99" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1088,8 +1071,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <div class="foil-right">
           <div class="sheet">
             <picture>
-              <source srcset="media/pack/pack.avif?v=fe4d5b5aa6d4" type="image/avif">
-              <img src="media/pack/pack.webp?v=fe4d5b5aa6d4" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
+              <source srcset="media/pack/pack.avif?v=82c550229b99" type="image/avif">
+              <img src="media/pack/pack.webp?v=82c550229b99" alt="" width="720" height="1716" decoding="async" loading="lazy" draggable="false">
             </picture>
           </div>
           <div class="lip" aria-hidden="true"></div>
@@ -1132,52 +1115,59 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
         <button type="button" id="packSound" aria-pressed="false">Sound off</button>
       </p>
     </div>
-    <div class="deck" id="deck">
-      <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
-        <div class="inner">
-          <div class="face">
-            <div class="sheet">
-              <p class="pick mono">Stay on this</p>
-              <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
-              <h3 class="outcome">A campaign every month. We post it.</h3>
-              <p class="price"><b data-price>$1,000</b><s data-full>$2,000</s></p>
-              <p class="cadence mono"><span data-cadence>/mo</span> · 3-month min</p>
-              <ul class="rows">
-                <li><b>1</b><span>hero a month</span></li>
-                <li><b>4–6</b><span>cutdowns</span></li>
-                <li><b>12–16</b><span>posts</span></li>
-              </ul>
-              <a class="btn" href="#test"><span class="label">Start Always On</span> <span class="ar" aria-hidden="true">→</span></a>
-              <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
-            </div>
+  </div>
+  <div class="deck" id="deck">
+    <article class="card c-rare is-down" data-offer="always" style="--stack:0;--z:2">
+      <div class="inner">
+        <div class="face">
+          <div class="sheet">
+            <p class="pick mono">Stay on this</p>
+            <p class="offer-name mono" id="offer-always" tabindex="-1">Always On</p>
+            <h3 class="outcome">A campaign every month. We post it.</h3>
+            <p class="price"><b data-price>$1,000</b><s data-full>$2,000</s></p>
+            <p class="cadence mono"><span data-cadence>/mo</span> · 3-month min</p>
+            <ul class="rows">
+              <li><b>1</b><span>hero a month</span></li>
+              <li><b>4–6</b><span>cutdowns</span></li>
+              <li><b>12–16</b><span>posts</span></li>
+            </ul>
+            <a class="btn" href="#test"><span class="label">Start Always On</span> <span class="ar" aria-hidden="true">→</span></a>
+            <button class="fine-print mono" type="button" data-sheet="always">Fine print</button>
           </div>
         </div>
-      </article>
-      <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
-        <div class="inner">
-          <div class="face">
-            <div class="sheet">
-              <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
-              <h3 class="outcome">One hero film. Your brand owns it.</h3>
-              <p class="price"><b data-price>$500</b><s data-full>$1,000</s></p>
-              <p class="cadence mono" data-cadence>One-time</p>
-              <ul class="rows">
-                <li><b>1</b><span>hero spot</span></li>
-                <li><b>3</b><span>hook cutdowns</span></li>
-                <li><b>+</b><span>stills</span></li>
-              </ul>
-              <a class="btn" href="#test"><span class="label">Start The Campaign</span> <span class="ar" aria-hidden="true">→</span></a>
-              <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
-            </div>
+      </div>
+    </article>
+    <article class="card c-common is-down" data-offer="campaign" style="--stack:1;--z:1">
+      <div class="inner">
+        <div class="face">
+          <div class="sheet">
+            <p class="offer-name mono" id="offer-campaign" tabindex="-1">The Campaign</p>
+            <h3 class="outcome">One hero film. Your brand owns it.</h3>
+            <p class="price"><b data-price>$500</b><s data-full>$1,000</s></p>
+            <p class="cadence mono" data-cadence>One-time</p>
+            <ul class="rows">
+              <li><b>1</b><span>hero spot</span></li>
+              <li><b>3</b><span>hook cutdowns</span></li>
+              <li><b>+</b><span>stills</span></li>
+            </ul>
+            <a class="btn" href="#test"><span class="label">Start The Campaign</span> <span class="ar" aria-hidden="true">→</span></a>
+            <button class="fine-print mono" type="button" data-sheet="campaign">Fine print</button>
           </div>
         </div>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
   <p class="unsure wrap">Not sure? <a href="#test">Get a free Brand Read</a></p>
   <div class="deck-ctl"><button class="btn ghost sm" type="button" id="rerip" hidden>Rip the pack ↻</button></div>
-  <p class="takeover-ask wrap">Need a big launch? The Takeover is a 2–3 week sprint: a 15–30s flagship, 2–3 cutdowns, and 5–8 stills. $3,500. <a href="#test">Ask for it</a>.</p>
-  <dialog class="offer-sheet" id="offerSheet" aria-labelledby="sheetTitle">
+  <div class="takeover wrap">
+    <p class="takeover-label mono">The Takeover</p>
+    <p class="takeover-desc">Need a big launch? A 2–3 week sprint: a 15–30s flagship, 2–3 cutdowns, and 5–8 stills.</p>
+    <div class="takeover-foot">
+      <span class="takeover-price mono">$3,500</span>
+      <a class="btn sm" href="#test">Ask for it <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <dialog class="offer-sheet" id="offerSheet" aria-modal="true" aria-labelledby="sheetTitle">
     <button class="sheet-x mono" type="button" data-close>Close</button>
     <div data-panel="campaign">
       <p class="mono sheet-kicker">The Campaign</p>
@@ -1243,7 +1233,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block test" id="test" aria-labelledby="h-test">
   <div class="test-grid wrap">
     <div class="test-copy">
-      <p class="eyebrow mono"><span class="idx">08</span> Free · no call</p>
       <h2 class="disp" id="h-test">Free brand <br><span class="it">read.</span></h2>
       <p class="test-lede">Drop your URL. You get a 5-second shot plus one campaign idea, built from your real products.</p>
       <p class="fine mono">One per brand. No sales call. We never post it without a yes.</p>
@@ -1251,7 +1240,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
     <!-- Form posts to js/config.js → formEndpoint. Any POST url. Not MailerLite. Empty means preview only. -->
     <form class="shot" id="shotForm" action="#" method="post" novalidate aria-label="Request a free brand read">
       <svg aria-hidden="true" focusable="false" class="badge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0B0B0B" stroke="#FF3B1F" stroke-width="2"/><circle cx="100" cy="100" r="57" fill="none" stroke="#FF3B1F" stroke-width="3"/><g class="ring"><g transform="translate(100 100) rotate(4.77) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.19 0.0V-16.51H-0.80V-10.24H0.80V-16.51H5.19V0.0H0.80V-6.48H-0.80V0.0Z"/></g><g transform="translate(100 100) rotate(13.17) translate(0 -65.8)"><path fill="#F2EDE4" d="M-4.58 0.0V-16.51H4.89V-12.72H-0.19V-10.27H4.03V-6.48H-0.19V-3.79H5.01V0.0Z"/></g><g transform="translate(100 100) rotate(20.82) translate(0 -65.8)"><path fill="#F2EDE4" d="M-4.22 0.0V-16.51H0.16V-3.79H4.94V0.0Z"/></g><g transform="translate(100 100) rotate(28.20) translate(0 -65.8)"><path fill="#F2EDE4" d="M-4.22 0.0V-16.51H0.16V-3.79H4.94V0.0Z"/></g><g transform="translate(100 100) rotate(41.32) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.19 0.0V-6.28L-6.10 -16.51H-1.57L-0.03 -10.99H0.10L1.76 -16.51H6.03L2.19 -6.28V0.0Z"/></g><g transform="translate(100 100) rotate(49.43) translate(0 -65.8)"><path fill="#F2EDE4" d="M-4.58 0.0V-16.51H4.89V-12.72H-0.19V-10.27H4.03V-6.48H-0.19V-3.79H5.01V0.0Z"/></g><g transform="translate(100 100) rotate(58.16) translate(0 -65.8)"><path fill="#FF3B1F" fill-rule="evenodd" d="M-6.05 0.00 L6.05 0.00 L0.00 -15.46 Z"/></g><g transform="translate(100 100) rotate(67.36) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.19 0.0V-16.51H-0.80V-10.24H0.80V-16.51H5.19V0.0H0.80V-6.48H-0.80V0.0Z"/></g><g transform="translate(100 100) rotate(81.12) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.17 0.28Q-0.90 0.28 -1.83 0.07Q-2.77 -0.14 -3.49 -0.70Q-4.21 -1.27 -4.62 -2.28Q-5.02 -3.28 -5.02 -4.89Q-5.02 -4.94 -5.02 -5.12Q-5.02 -5.30 -5.00 -5.4H-0.82Q-0.82 -5.28 -0.82 -5.14Q-0.82 -5.01 -0.82 -4.89Q-0.82 -4.27 -0.70 -3.96Q-0.58 -3.64 -0.39 -3.54Q-0.20 -3.43 0.03 -3.43Q0.20 -3.43 0.32 -3.48Q0.44 -3.52 0.54 -3.62Q0.63 -3.72 0.69 -3.86Q0.75 -4.00 0.78 -4.2Q0.80 -4.39 0.80 -4.60Q0.80 -5.06 0.56 -5.37Q0.32 -5.68 -0.07 -5.92Q-0.46 -6.16 -0.97 -6.39Q-1.47 -6.62 -2.01 -6.88Q-2.55 -7.15 -3.06 -7.52Q-3.56 -7.89 -3.96 -8.44Q-4.35 -9.0 -4.59 -9.76Q-4.83 -10.53 -4.83 -11.59Q-4.83 -13.03 -4.42 -14.02Q-4.02 -15.02 -3.3 -15.63Q-2.58 -16.24 -1.68 -16.53Q-0.78 -16.82 0.20 -16.82Q1.18 -16.82 2.05 -16.58Q2.91 -16.34 3.56 -15.81Q4.21 -15.28 4.58 -14.4Q4.95 -13.51 4.95 -12.21V-11.52H0.82V-11.80Q0.82 -12.21 0.79 -12.49Q0.75 -12.76 0.63 -12.91Q0.51 -13.05 0.22 -13.05Q-0.01 -13.05 -0.15 -12.93Q-0.29 -12.81 -0.34 -12.61Q-0.39 -12.40 -0.39 -12.12Q-0.39 -11.61 -0.15 -11.25Q0.08 -10.89 0.49 -10.64Q0.90 -10.39 1.40 -10.16Q1.90 -9.93 2.43 -9.67Q2.96 -9.40 3.46 -9.04Q3.97 -8.68 4.38 -8.16Q4.78 -7.63 5.02 -6.88Q5.26 -6.14 5.26 -5.11Q5.26 -3.31 4.65 -2.11Q4.04 -0.91 2.91 -0.31Q1.78 0.28 0.17 0.28Z"/></g><g transform="translate(100 100) rotate(89.24) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.17 0.0V-12.72H-5.34V-16.51H5.34V-12.72H2.21V0.0Z"/></g><g transform="translate(100 100) rotate(97.67) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.01 0.28Q-1.59 0.28 -2.77 -0.25Q-3.94 -0.79 -4.57 -2.06Q-5.19 -3.33 -5.19 -5.52V-16.51H-0.80V-5.28Q-0.80 -4.44 -0.68 -3.94Q-0.56 -3.45 -0.03 -3.45Q0.51 -3.45 0.66 -3.94Q0.80 -4.44 0.80 -5.28V-16.51H5.19V-5.52Q5.19 -3.33 4.57 -2.06Q3.94 -0.79 2.79 -0.25Q1.64 0.28 0.01 0.28Z"/></g><g transform="translate(100 100) rotate(106.42) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.14 0.0V-16.51H0.27Q2.29 -16.51 3.39 -15.63Q4.50 -14.76 4.94 -12.96Q5.38 -11.16 5.38 -8.32Q5.38 -5.52 4.92 -3.67Q4.45 -1.82 3.32 -0.91Q2.19 0.0 0.18 0.0ZM-0.75 -3.79H-0.08Q0.27 -3.79 0.49 -3.94Q0.70 -4.10 0.79 -4.45Q0.87 -4.8 0.90 -5.34Q0.92 -5.88 0.92 -6.62V-9.52Q0.92 -10.29 0.90 -10.88Q0.87 -11.47 0.79 -11.87Q0.70 -12.28 0.49 -12.50Q0.27 -12.72 -0.08 -12.72H-0.75Z"/></g><g transform="translate(100 100) rotate(112.94) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.19 0.0V-16.51H2.19V0.0Z"/></g><g transform="translate(100 100) rotate(119.88) translate(0 -65.8)"><path fill="#F2EDE4" d="M8.88e-16 0.28Q-2.01 0.28 -3.32 -0.57Q-4.63 -1.44 -5.27 -3.32Q-5.92 -5.20 -5.92 -8.25Q-5.92 -11.30 -5.27 -13.18Q-4.63 -15.07 -3.32 -15.93Q-2.01 -16.8 8.88e-16 -16.8Q2.01 -16.8 3.33 -15.93Q4.65 -15.07 5.29 -13.18Q5.92 -11.30 5.92 -8.25Q5.92 -5.20 5.29 -3.32Q4.65 -1.44 3.33 -0.57Q2.01 0.28 8.88e-16 0.28ZM8.88e-16 -3.48Q0.50 -3.48 0.79 -3.69Q1.08 -3.91 1.22 -4.30Q1.36 -4.70 1.41 -5.26Q1.46 -5.83 1.46 -6.52V-9.98Q1.46 -10.68 1.41 -11.23Q1.36 -11.78 1.22 -12.19Q1.08 -12.6 0.79 -12.81Q0.50 -13.03 8.88e-16 -13.03Q-0.50 -13.03 -0.79 -12.81Q-1.07 -12.6 -1.22 -12.19Q-1.36 -11.78 -1.41 -11.23Q-1.46 -10.68 -1.46 -9.98V-6.52Q-1.46 -5.83 -1.41 -5.26Q-1.36 -4.70 -1.22 -4.30Q-1.07 -3.91 -0.79 -3.69Q-0.50 -3.48 8.88e-16 -3.48Z"/></g><g transform="translate(100 100) rotate(133.09) translate(0 -65.8)"><path fill="#F2EDE4" d="M-1.06 -7.72 -0.77 -10.65 -3.03 -8.95 -4.11 -10.89 -1.61 -12.12 -4.11 -13.36 -3.03 -15.28 -0.77 -13.58 -1.06 -16.51H1.09L0.80 -13.60L3.06 -15.28L4.14 -13.36L1.64 -12.12L4.14 -10.89L3.06 -8.95L0.80 -10.65L1.09 -7.72Z"/></g><g transform="translate(100 100) rotate(145.52) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.17 0.28Q-0.90 0.28 -1.83 0.07Q-2.77 -0.14 -3.49 -0.70Q-4.21 -1.27 -4.62 -2.28Q-5.02 -3.28 -5.02 -4.89Q-5.02 -4.94 -5.02 -5.12Q-5.02 -5.30 -5.00 -5.4H-0.82Q-0.82 -5.28 -0.82 -5.14Q-0.82 -5.01 -0.82 -4.89Q-0.82 -4.27 -0.70 -3.96Q-0.58 -3.64 -0.39 -3.54Q-0.20 -3.43 0.03 -3.43Q0.20 -3.43 0.32 -3.48Q0.44 -3.52 0.54 -3.62Q0.63 -3.72 0.69 -3.86Q0.75 -4.00 0.78 -4.2Q0.80 -4.39 0.80 -4.60Q0.80 -5.06 0.56 -5.37Q0.32 -5.68 -0.07 -5.92Q-0.46 -6.16 -0.97 -6.39Q-1.47 -6.62 -2.01 -6.88Q-2.55 -7.15 -3.06 -7.52Q-3.56 -7.89 -3.96 -8.44Q-4.35 -9.0 -4.59 -9.76Q-4.83 -10.53 -4.83 -11.59Q-4.83 -13.03 -4.42 -14.02Q-4.02 -15.02 -3.3 -15.63Q-2.58 -16.24 -1.68 -16.53Q-0.78 -16.82 0.20 -16.82Q1.18 -16.82 2.05 -16.58Q2.91 -16.34 3.56 -15.81Q4.21 -15.28 4.58 -14.4Q4.95 -13.51 4.95 -12.21V-11.52H0.82V-11.80Q0.82 -12.21 0.79 -12.49Q0.75 -12.76 0.63 -12.91Q0.51 -13.05 0.22 -13.05Q-0.01 -13.05 -0.15 -12.93Q-0.29 -12.81 -0.34 -12.61Q-0.39 -12.40 -0.39 -12.12Q-0.39 -11.61 -0.15 -11.25Q0.08 -10.89 0.49 -10.64Q0.90 -10.39 1.40 -10.16Q1.90 -9.93 2.43 -9.67Q2.96 -9.40 3.46 -9.04Q3.97 -8.68 4.38 -8.16Q4.78 -7.63 5.02 -6.88Q5.26 -6.14 5.26 -5.11Q5.26 -3.31 4.65 -2.11Q4.04 -0.91 2.91 -0.31Q1.78 0.28 0.17 0.28Z"/></g><g transform="translate(100 100) rotate(153.99) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.19 0.0V-16.51H-0.80V-10.24H0.80V-16.51H5.19V0.0H0.80V-6.48H-0.80V0.0Z"/></g><g transform="translate(100 100) rotate(163.25) translate(0 -65.8)"><path fill="#F2EDE4" d="M8.88e-16 0.28Q-2.01 0.28 -3.32 -0.57Q-4.63 -1.44 -5.27 -3.32Q-5.92 -5.20 -5.92 -8.25Q-5.92 -11.30 -5.27 -13.18Q-4.63 -15.07 -3.32 -15.93Q-2.01 -16.8 8.88e-16 -16.8Q2.01 -16.8 3.33 -15.93Q4.65 -15.07 5.29 -13.18Q5.92 -11.30 5.92 -8.25Q5.92 -5.20 5.29 -3.32Q4.65 -1.44 3.33 -0.57Q2.01 0.28 8.88e-16 0.28ZM8.88e-16 -3.48Q0.50 -3.48 0.79 -3.69Q1.08 -3.91 1.22 -4.30Q1.36 -4.70 1.41 -5.26Q1.46 -5.83 1.46 -6.52V-9.98Q1.46 -10.68 1.41 -11.23Q1.36 -11.78 1.22 -12.19Q1.08 -12.6 0.79 -12.81Q0.50 -13.03 8.88e-16 -13.03Q-0.50 -13.03 -0.79 -12.81Q-1.07 -12.6 -1.22 -12.19Q-1.36 -11.78 -1.41 -11.23Q-1.46 -10.68 -1.46 -9.98V-6.52Q-1.46 -5.83 -1.41 -5.26Q-1.36 -4.70 -1.22 -4.30Q-1.07 -3.91 -0.79 -3.69Q-0.50 -3.48 8.88e-16 -3.48Z"/></g><g transform="translate(100 100) rotate(172.16) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.17 0.0V-12.72H-5.34V-16.51H5.34V-12.72H2.21V0.0Z"/></g><g transform="translate(100 100) rotate(180.27) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.17 0.28Q-0.90 0.28 -1.83 0.07Q-2.77 -0.14 -3.49 -0.70Q-4.21 -1.27 -4.62 -2.28Q-5.02 -3.28 -5.02 -4.89Q-5.02 -4.94 -5.02 -5.12Q-5.02 -5.30 -5.00 -5.4H-0.82Q-0.82 -5.28 -0.82 -5.14Q-0.82 -5.01 -0.82 -4.89Q-0.82 -4.27 -0.70 -3.96Q-0.58 -3.64 -0.39 -3.54Q-0.20 -3.43 0.03 -3.43Q0.20 -3.43 0.32 -3.48Q0.44 -3.52 0.54 -3.62Q0.63 -3.72 0.69 -3.86Q0.75 -4.00 0.78 -4.2Q0.80 -4.39 0.80 -4.60Q0.80 -5.06 0.56 -5.37Q0.32 -5.68 -0.07 -5.92Q-0.46 -6.16 -0.97 -6.39Q-1.47 -6.62 -2.01 -6.88Q-2.55 -7.15 -3.06 -7.52Q-3.56 -7.89 -3.96 -8.44Q-4.35 -9.0 -4.59 -9.76Q-4.83 -10.53 -4.83 -11.59Q-4.83 -13.03 -4.42 -14.02Q-4.02 -15.02 -3.3 -15.63Q-2.58 -16.24 -1.68 -16.53Q-0.78 -16.82 0.20 -16.82Q1.18 -16.82 2.05 -16.58Q2.91 -16.34 3.56 -15.81Q4.21 -15.28 4.58 -14.4Q4.95 -13.51 4.95 -12.21V-11.52H0.82V-11.80Q0.82 -12.21 0.79 -12.49Q0.75 -12.76 0.63 -12.91Q0.51 -13.05 0.22 -13.05Q-0.01 -13.05 -0.15 -12.93Q-0.29 -12.81 -0.34 -12.61Q-0.39 -12.40 -0.39 -12.12Q-0.39 -11.61 -0.15 -11.25Q0.08 -10.89 0.49 -10.64Q0.90 -10.39 1.40 -10.16Q1.90 -9.93 2.43 -9.67Q2.96 -9.40 3.46 -9.04Q3.97 -8.68 4.38 -8.16Q4.78 -7.63 5.02 -6.88Q5.26 -6.14 5.26 -5.11Q5.26 -3.31 4.65 -2.11Q4.04 -0.91 2.91 -0.31Q1.78 0.28 0.17 0.28Z"/></g><g transform="translate(100 100) rotate(193.68) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.17 0.0V-12.72H-5.34V-16.51H5.34V-12.72H2.21V0.0Z"/></g><g transform="translate(100 100) rotate(202.21) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.19 0.0V-16.51H-0.80V-10.24H0.80V-16.51H5.19V0.0H0.80V-6.48H-0.80V0.0Z"/></g><g transform="translate(100 100) rotate(211.25) translate(0 -65.8)"><path fill="#F2EDE4" d="M-6.36 0.0 -3.07 -16.51H3.07L6.36 0.0H1.72L1.39 -2.42H-1.53L-1.84 0.0ZM-1.03 -6.07H0.91L0.40 -9.76Q0.38 -9.98 0.34 -10.34Q0.31 -10.70 0.26 -11.14Q0.21 -11.59 0.15 -12.03Q0.09 -12.48 0.04 -12.84H-0.16Q-0.21 -12.38 -0.27 -11.82Q-0.33 -11.25 -0.39 -10.71Q-0.45 -10.17 -0.52 -9.76Z"/></g><g transform="translate(100 100) rotate(219.93) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.17 0.0V-12.72H-5.34V-16.51H5.34V-12.72H2.21V0.0Z"/></g><g transform="translate(100 100) rotate(233.34) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.17 0.28Q-0.90 0.28 -1.83 0.07Q-2.77 -0.14 -3.49 -0.70Q-4.21 -1.27 -4.62 -2.28Q-5.02 -3.28 -5.02 -4.89Q-5.02 -4.94 -5.02 -5.12Q-5.02 -5.30 -5.00 -5.4H-0.82Q-0.82 -5.28 -0.82 -5.14Q-0.82 -5.01 -0.82 -4.89Q-0.82 -4.27 -0.70 -3.96Q-0.58 -3.64 -0.39 -3.54Q-0.20 -3.43 0.03 -3.43Q0.20 -3.43 0.32 -3.48Q0.44 -3.52 0.54 -3.62Q0.63 -3.72 0.69 -3.86Q0.75 -4.00 0.78 -4.2Q0.80 -4.39 0.80 -4.60Q0.80 -5.06 0.56 -5.37Q0.32 -5.68 -0.07 -5.92Q-0.46 -6.16 -0.97 -6.39Q-1.47 -6.62 -2.01 -6.88Q-2.55 -7.15 -3.06 -7.52Q-3.56 -7.89 -3.96 -8.44Q-4.35 -9.0 -4.59 -9.76Q-4.83 -10.53 -4.83 -11.59Q-4.83 -13.03 -4.42 -14.02Q-4.02 -15.02 -3.3 -15.63Q-2.58 -16.24 -1.68 -16.53Q-0.78 -16.82 0.20 -16.82Q1.18 -16.82 2.05 -16.58Q2.91 -16.34 3.56 -15.81Q4.21 -15.28 4.58 -14.4Q4.95 -13.51 4.95 -12.21V-11.52H0.82V-11.80Q0.82 -12.21 0.79 -12.49Q0.75 -12.76 0.63 -12.91Q0.51 -13.05 0.22 -13.05Q-0.01 -13.05 -0.15 -12.93Q-0.29 -12.81 -0.34 -12.61Q-0.39 -12.40 -0.39 -12.12Q-0.39 -11.61 -0.15 -11.25Q0.08 -10.89 0.49 -10.64Q0.90 -10.39 1.40 -10.16Q1.90 -9.93 2.43 -9.67Q2.96 -9.40 3.46 -9.04Q3.97 -8.68 4.38 -8.16Q4.78 -7.63 5.02 -6.88Q5.26 -6.14 5.26 -5.11Q5.26 -3.31 4.65 -2.11Q4.04 -0.91 2.91 -0.31Q1.78 0.28 0.17 0.28Z"/></g><g transform="translate(100 100) rotate(241.81) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.19 0.0V-16.51H-0.80V-10.24H0.80V-16.51H5.19V0.0H0.80V-6.48H-0.80V0.0Z"/></g><g transform="translate(100 100) rotate(251.07) translate(0 -65.8)"><path fill="#F2EDE4" d="M8.88e-16 0.28Q-2.01 0.28 -3.32 -0.57Q-4.63 -1.44 -5.27 -3.32Q-5.92 -5.20 -5.92 -8.25Q-5.92 -11.30 -5.27 -13.18Q-4.63 -15.07 -3.32 -15.93Q-2.01 -16.8 8.88e-16 -16.8Q2.01 -16.8 3.33 -15.93Q4.65 -15.07 5.29 -13.18Q5.92 -11.30 5.92 -8.25Q5.92 -5.20 5.29 -3.32Q4.65 -1.44 3.33 -0.57Q2.01 0.28 8.88e-16 0.28ZM8.88e-16 -3.48Q0.50 -3.48 0.79 -3.69Q1.08 -3.91 1.22 -4.30Q1.36 -4.70 1.41 -5.26Q1.46 -5.83 1.46 -6.52V-9.98Q1.46 -10.68 1.41 -11.23Q1.36 -11.78 1.22 -12.19Q1.08 -12.6 0.79 -12.81Q0.50 -13.03 8.88e-16 -13.03Q-0.50 -13.03 -0.79 -12.81Q-1.07 -12.6 -1.22 -12.19Q-1.36 -11.78 -1.41 -11.23Q-1.46 -10.68 -1.46 -9.98V-6.52Q-1.46 -5.83 -1.41 -5.26Q-1.36 -4.70 -1.22 -4.30Q-1.07 -3.91 -0.79 -3.69Q-0.50 -3.48 8.88e-16 -3.48Z"/></g><g transform="translate(100 100) rotate(260.24) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.01 0.28Q-1.59 0.28 -2.77 -0.25Q-3.94 -0.79 -4.57 -2.06Q-5.19 -3.33 -5.19 -5.52V-16.51H-0.80V-5.28Q-0.80 -4.44 -0.68 -3.94Q-0.56 -3.45 -0.03 -3.45Q0.51 -3.45 0.66 -3.94Q0.80 -4.44 0.80 -5.28V-16.51H5.19V-5.52Q5.19 -3.33 4.57 -2.06Q3.94 -0.79 2.79 -0.25Q1.64 0.28 0.01 0.28Z"/></g><g transform="translate(100 100) rotate(268.27) translate(0 -65.8)"><path fill="#F2EDE4" d="M-4.22 0.0V-16.51H0.16V-3.79H4.94V0.0Z"/></g><g transform="translate(100 100) rotate(276.36) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.14 0.0V-16.51H0.27Q2.29 -16.51 3.39 -15.63Q4.50 -14.76 4.94 -12.96Q5.38 -11.16 5.38 -8.32Q5.38 -5.52 4.92 -3.67Q4.45 -1.82 3.32 -0.91Q2.19 0.0 0.18 0.0ZM-0.75 -3.79H-0.08Q0.27 -3.79 0.49 -3.94Q0.70 -4.10 0.79 -4.45Q0.87 -4.8 0.90 -5.34Q0.92 -5.88 0.92 -6.62V-9.52Q0.92 -10.29 0.90 -10.88Q0.87 -11.47 0.79 -11.87Q0.70 -12.28 0.49 -12.50Q0.27 -12.72 -0.08 -12.72H-0.75Z"/></g><g transform="translate(100 100) rotate(285.25) translate(0 -65.8)"><path fill="#F2EDE4" d="M-5.25 0.0V-16.51H-1.03L0.43 -11.54Q0.50 -11.28 0.58 -11.01Q0.67 -10.75 0.75 -10.45Q0.83 -10.15 0.91 -9.81H1.03Q1.03 -10.24 1.03 -10.68Q1.03 -11.11 1.03 -11.54V-16.51H5.25V0.0H1.00L-0.43 -4.99Q-0.57 -5.47 -0.69 -5.97Q-0.81 -6.48 -0.93 -6.96H-1.05Q-1.05 -6.48 -1.05 -5.97Q-1.05 -5.47 -1.05 -4.99V0.0Z"/></g><g transform="translate(100 100) rotate(291.38) translate(0 -65.8)"><path fill="#F2EDE4" d="M-0.82 -9.55 -1.59 -12.98V-16.51H1.59V-12.98L0.82 -9.55Z"/></g><g transform="translate(100 100) rotate(297.12) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.17 0.0V-12.72H-5.34V-16.51H5.34V-12.72H2.21V0.0Z"/></g><g transform="translate(100 100) rotate(310.47) translate(0 -65.8)"><path fill="#F2EDE4" d="M-4.58 0.0V-16.51H4.89V-12.72H-0.19V-10.27H4.03V-6.48H-0.19V-3.79H5.01V0.0Z"/></g><g transform="translate(100 100) rotate(318.75) translate(0 -65.8)"><path fill="#F2EDE4" d="M-6.19 0.0 -2.90 -8.71 -5.80 -16.51H-1.15L0.07 -12.12H0.16L1.39 -16.51H5.83L2.95 -8.71L6.19 0.0H1.51L-0.04 -5.30H-0.14L-1.72 0.0Z"/></g><g transform="translate(100 100) rotate(325.19) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.19 0.0V-16.51H2.19V0.0Z"/></g><g transform="translate(100 100) rotate(331.34) translate(0 -65.8)"><path fill="#F2EDE4" d="M0.17 0.28Q-0.90 0.28 -1.83 0.07Q-2.77 -0.14 -3.49 -0.70Q-4.21 -1.27 -4.62 -2.28Q-5.02 -3.28 -5.02 -4.89Q-5.02 -4.94 -5.02 -5.12Q-5.02 -5.30 -5.00 -5.4H-0.82Q-0.82 -5.28 -0.82 -5.14Q-0.82 -5.01 -0.82 -4.89Q-0.82 -4.27 -0.70 -3.96Q-0.58 -3.64 -0.39 -3.54Q-0.20 -3.43 0.03 -3.43Q0.20 -3.43 0.32 -3.48Q0.44 -3.52 0.54 -3.62Q0.63 -3.72 0.69 -3.86Q0.75 -4.00 0.78 -4.2Q0.80 -4.39 0.80 -4.60Q0.80 -5.06 0.56 -5.37Q0.32 -5.68 -0.07 -5.92Q-0.46 -6.16 -0.97 -6.39Q-1.47 -6.62 -2.01 -6.88Q-2.55 -7.15 -3.06 -7.52Q-3.56 -7.89 -3.96 -8.44Q-4.35 -9.0 -4.59 -9.76Q-4.83 -10.53 -4.83 -11.59Q-4.83 -13.03 -4.42 -14.02Q-4.02 -15.02 -3.3 -15.63Q-2.58 -16.24 -1.68 -16.53Q-0.78 -16.82 0.20 -16.82Q1.18 -16.82 2.05 -16.58Q2.91 -16.34 3.56 -15.81Q4.21 -15.28 4.58 -14.4Q4.95 -13.51 4.95 -12.21V-11.52H0.82V-11.80Q0.82 -12.21 0.79 -12.49Q0.75 -12.76 0.63 -12.91Q0.51 -13.05 0.22 -13.05Q-0.01 -13.05 -0.15 -12.93Q-0.29 -12.81 -0.34 -12.61Q-0.39 -12.40 -0.39 -12.12Q-0.39 -11.61 -0.15 -11.25Q0.08 -10.89 0.49 -10.64Q0.90 -10.39 1.40 -10.16Q1.90 -9.93 2.43 -9.67Q2.96 -9.40 3.46 -9.04Q3.97 -8.68 4.38 -8.16Q4.78 -7.63 5.02 -6.88Q5.26 -6.14 5.26 -5.11Q5.26 -3.31 4.65 -2.11Q4.04 -0.91 2.91 -0.31Q1.78 0.28 0.17 0.28Z"/></g><g transform="translate(100 100) rotate(339.45) translate(0 -65.8)"><path fill="#F2EDE4" d="M-2.17 0.0V-12.72H-5.34V-16.51H5.34V-12.72H2.21V0.0Z"/></g><g transform="translate(100 100) rotate(351.93) translate(0 -65.8)"><path fill="#F2EDE4" d="M-1.06 -7.72 -0.77 -10.65 -3.03 -8.95 -4.11 -10.89 -1.61 -12.12 -4.11 -13.36 -3.03 -15.28 -0.77 -13.58 -1.06 -16.51H1.09L0.80 -13.60L3.06 -15.28L4.14 -13.36L1.64 -12.12L4.14 -10.89L3.06 -8.95L0.80 -10.65L1.09 -7.72Z"/></g></g><path fill="#FF3B1F" fill-rule="evenodd" d="M70.00 126.00 L91.30 126.00 L100.00 103.01 L108.70 126.00 L130.00 126.00 L100.00 49.80 Z"/></svg>
-      <div class="sheet-head mono"><span>Brand read 00</span><span class="chip">Not connected</span></div>
+      <div class="sheet-head mono"><span>Brand read 00</span><span class="form-status">Free · 2-day turnaround</span><span class="chip dev-status" aria-hidden="true">Not connected</span></div>
       <div class="field"><label class="mono" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Jane Doe" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
       <div class="field"><label class="mono" for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@brand.com" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
       <div class="field"><label class="mono" for="f-brand">Brand</label><input id="f-brand" name="brand" autocomplete="organization" placeholder="Brand name" required aria-describedby="e-brand"><p class="err" id="e-brand"></p></div>
@@ -1259,7 +1248,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
       <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
       <p class="form-alert" role="alert"></p>
       <button class="btn" type="submit"><span class="label">Read my brand</span> <span class="ar" aria-hidden="true">→</span></button>
-      <div class="form-ok mono" role="status"></div>
+      <p class="form-note mono">Dustin reviews every submission. Response within 2 business days.</p>
+      <div class="form-ok mono" role="status">Done. Check your inbox — a 5-second shot and one campaign idea built from your real products within 2 business days. No call needed.</div>
     </form>
   </div>
 </section>
@@ -1267,23 +1257,21 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
 <section class="block" id="faq" aria-labelledby="h-faq">
   <div class="faq wrap">
     <div>
-      <p class="eyebrow mono reveal"><span class="idx">09</span></p>
       <h2 class="big disp reveal" id="h-faq">Fair <br><span class="it red">questions.</span></h2>
     </div>
     <div>
-      <details><summary><h3 class="q">What is AI product video?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>A finished film of your real product, made with generative AI instead of a camera crew. We start from your photos, lock the key frames as stills you approve, then animate, cut, and grade them. Sound is cleared music and sound design, not a custom score. Higgsfield helps make frames. A human decides which ones are hell yeah. The film is the asset. The offer is the campaign: we pitch it, make it, and on Always On, we run it.</p></div></details>
-      <details><summary><h3 class="q">Will the video look like my actual product?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>That’s the whole job. We work from your real product photos, and you sign off on the key frames before anything moves. Wrong label, wrong cap, wrong color: it doesn’t ship.</p></div></details>
-      <details><summary><h3 class="q">Do you need the product shipped to you?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>No. Your product page and the photos on it are enough. If the photos are thin, we’ll say exactly which angles to send. Nothing has to get in the mail.</p></div></details>
-      <details><summary><h3 class="q">How is AI product video different from a traditional shoot?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>A shoot is a crew, a location, samples, and a day the weather can kill. We plan it like a commercial and deliver it without the shoot. You still approve the frames. You still get a film cut for ads. You skip the $40k day.</p></div></details>
-      <details><summary><h3 class="q">How is this different from AI UGC?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>AI UGC tools mint a pile of people talking at a camera. We make fewer, bigger shots: the commercial moment that makes the product look like a brand. Run both if you want. Ours is the one that stops the thumb.</p></div></details>
-      <details><summary><h3 class="q">Can I run this as a Meta, TikTok, or Reels ad?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Yes. The primary cut is 9:16 for Reels, TikTok, and Meta. A site hero can be 16:9 instead. We lock the ratio when you sign off on the key frames. Extra ratios only if they’re in the scope. You or your media buyer launch the paid ads. We never touch the ad account or the spend. Always On does post and schedule on two organic channels. That is not paid ad management.</p></div></details>
-      <details><summary><h3 class="q">How fast is the turnaround?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>The Campaign starts once we’ve read the site and you’ve picked one of the three ideas. Always On runs every month after a three-month start. The Takeover, if you ask for it, is a 2–3 week sprint.</p></div></details>
-      <details><summary><h3 class="q">How do revisions and approvals work?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>One revision round per asset. You have 48 hours to approve a round. If the 48 hours pass with no note, we take the last yes and keep moving. Notes in writing.</p></div></details>
-      <details><summary><h3 class="q">Who owns the finished work?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>You own the final assets once they’re paid for. Organic, paid, the site, the deck. We show the work only with your permission.</p></div></details>
-      <details><summary><h3 class="q">Is the work AI-made?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Yes. Everything we deliver is AI-made, from your real product photos, with a human deciding what ships. If a platform wants an AI label, we’ll flag it before you post.</p></div></details>
-      <details><summary><h3 class="q">Does the monthly report guarantee sales?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>No. The report is what happened. It is not a sales guarantee. We don’t run your paid ads, and we don’t promise a number.</p></div></details>
-      <details><summary><h3 class="q">Who is this for?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Physical products sold online. Shopify is the cleanest fit. If we can’t see the product on a page, we can’t cut the film.</p></div></details>
-      <details><summary><h3 class="q">Why are the prices on the page, with no sales call?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Because a price shouldn’t take a meeting. The Campaign and Always On are on the page, founding price next to the full one. The first five brands lock that founding price for three months, in exchange for a case study, a testimonial, and read access to Shopify and ad results. The Takeover is for a big launch. Ask for it. Want proof first? Take the free brand read.</p></div></details>
+<div class="faq-col"><details><summary><h3 class="q">What is AI product video?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>A finished film of your real product, made with generative AI instead of a camera crew. We start from your photos, lock the key frames as stills you approve, then animate, cut, and grade them. Sound is cleared music and sound design, not a custom score. Higgsfield helps make frames. A human decides which ones are hell yeah. The film is the asset. The offer is the campaign: we pitch it, make it, and on Always On, we run it.</p></div></details>
+<details><summary><h3 class="q">Will the video look like my actual product?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>That’s the whole job. We work from your real product photos, and you sign off on the key frames before anything moves. Wrong label, wrong cap, wrong color: it doesn’t ship.</p></div></details>
+<details><summary><h3 class="q">Do you need the product shipped to you?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>No. Your product page and the photos on it are enough. If the photos are thin, we’ll say exactly which angles to send. Nothing has to get in the mail.</p></div></details>
+<details><summary><h3 class="q">How is AI product video different from a traditional shoot?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>A shoot is a crew, a location, samples, and a day the weather can kill. We plan it like a commercial and deliver it without the shoot. You still approve the frames. You still get a film cut for ads. You skip the $40k day.</p></div></details>
+<details><summary><h3 class="q">How is this different from AI UGC?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>AI UGC tools mint a pile of people talking at a camera. We make fewer, bigger shots: the commercial moment that makes the product look like a brand. Run both if you want. Ours is the one that stops the thumb.</p></div></details>
+<details><summary><h3 class="q">Can I run this as a Meta, TikTok, or Reels ad?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Yes. The primary cut is 9:16 for Reels, TikTok, and Meta. A site hero can be 16:9 instead. We lock the ratio when you sign off on the key frames. Extra ratios only if they’re in the scope. You or your media buyer launch the paid ads. We never touch the ad account or the spend. Always On does post and schedule on two organic channels. That is not paid ad management.</p></div></details>
+<details><summary><h3 class="q">How fast is the turnaround?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>The Campaign starts once we’ve read the site and you’ve picked one of the three ideas. Always On runs every month after a three-month start. The Takeover, if you ask for it, is a 2–3 week sprint.</p></div></details></div><div class="faq-col"><details><summary><h3 class="q">How do revisions and approvals work?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>One revision round per asset. You have 48 hours to approve a round. If the 48 hours pass with no note, we take the last yes and keep moving. Notes in writing.</p></div></details>
+<details><summary><h3 class="q">Who owns the finished work?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>You own the final assets once they’re paid for. Organic, paid, the site, the deck. We show the work only with your permission.</p></div></details>
+<details><summary><h3 class="q">Is the work AI-made?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Yes. Everything we deliver is AI-made, from your real product photos, with a human deciding what ships. If a platform wants an AI label, we’ll flag it before you post.</p></div></details>
+<details><summary><h3 class="q">Does the monthly report guarantee sales?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>No. The report is what happened. It is not a sales guarantee. We don’t run your paid ads, and we don’t promise a number.</p></div></details>
+<details><summary><h3 class="q">Who is this for?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Physical products sold online. Shopify is the cleanest fit. If we can’t see the product on a page, we can’t cut the film.</p></div></details>
+<details><summary><h3 class="q">Why are the prices on the page, with no sales call?</h3><span class="pm" aria-hidden="true">+</span></summary><div class="ans"><p>Because a price shouldn’t take a meeting. The Campaign and Always On are on the page, founding price next to the full one. The first five brands lock that founding price for three months, in exchange for a case study, a testimonial, and read access to Shopify and ad results. The Takeover is for a big launch. Ask for it. Want proof first? Take the free brand read.</p></div></details></div>
     </div>
   </div>
 </section>
@@ -1306,7 +1294,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </footer>
 
-<dialog class="modal" id="modal" aria-labelledby="m-t">
+<dialog class="modal" id="modal" aria-modal="true" aria-labelledby="m-t">
   <div class="box">
     <button class="x" type="button" data-close>Close</button>
     <h4 class="disp" id="m-t">Hell yeah.</h4>
@@ -1316,17 +1304,17 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEle
   </div>
 </dialog>
 
-<script src="js/config.js?v=fe4d5b5aa6d4" defer></script>
-<script src="js/main.js?v=fe4d5b5aa6d4" defer></script>
+<script src="js/config.js?v=82c550229b99" defer></script>
+<script src="js/main.js?v=82c550229b99" defer></script>
 <script>
 window.addEventListener("load", function () {
   window.setTimeout(function () {
     var packCss = document.createElement("link");
     packCss.rel = "stylesheet";
-    packCss.href = "css/pack.css?v=fe4d5b5aa6d4";
+    packCss.href = "css/pack.css?v=82c550229b99";
     document.head.appendChild(packCss);
     var packJs = document.createElement("script");
-    packJs.src = "js/pack.js?v=fe4d5b5aa6d4";
+    packJs.src = "js/pack.js?v=82c550229b99";
     packJs.defer = true;
     document.body.appendChild(packJs);
     var grain = document.querySelector(".grain");

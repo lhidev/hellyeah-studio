@@ -5,3 +5,21 @@ __pycache__/
 shots/
 .lighthouseci/
 *.log
+
+# Local settings and secrets
+.env
+.env.local
+.env*.local
+.claude/settings.local.json
+.impeccable/config.local.json
+
+# AI editor tooling (not Claude Code skills)
+.agents/
+.codex/
+.cursor/
+.hermes/
+
+# Impeccable cache/session files
+.impeccable/hook.cache.json
+.impeccable/critique/
+.impeccable/live/

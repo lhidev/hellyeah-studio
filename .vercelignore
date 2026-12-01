@@ -1,0 +1,22 @@
+# AI/editor tooling — not needed in deployment
+.claude/
+.agents/
+.codex/
+.cursor/
+.hermes/
+.impeccable/
+skills-lock.json
+
+# Docs
+README.md
+PRODUCT.md
+DESIGN.md
+
+# Python build tooling (output is already in index.html / css/)
+src/
+
+# Misc
+archive/
+shots/
+.lighthouseci/
+*.log

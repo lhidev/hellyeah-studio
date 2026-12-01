@@ -31,13 +31,17 @@ def main() -> None:
     campaign_price = prices["campaign"]
     always_price = prices["always"]
     takeover_price = prices["takeover"]
-    items = "\n".join(
-        "      <details>"
-        f'<summary><h3 class="q">{html.escape(q)}</h3>'
-        '<span class="pm" aria-hidden="true">+</span></summary>'
-        f'<div class="ans"><p>{html.escape(a)}</p></div></details>'
-        for q, a in faq
-    )
+    def _faq_item(q, a):
+        return (
+            "<details>"
+            f'<summary><h3 class="q">{html.escape(q)}</h3>'
+            '<span class="pm" aria-hidden="true">+</span></summary>'
+            f'<div class="ans"><p>{html.escape(a)}</p></div></details>'
+        )
+    _half = (len(faq) + 1) // 2
+    _col1 = "\n".join(_faq_item(q, a) for q, a in faq[:_half])
+    _col2 = "\n".join(_faq_item(q, a) for q, a in faq[_half:])
+    items = f'<div class="faq-col">{_col1}</div><div class="faq-col">{_col2}</div>'
     def money_offer(name, description, url, price_obj):
         return {
             "@type": "Offer",

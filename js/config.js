@@ -12,7 +12,7 @@
 
    Hero film paths live on the hero <video> in src/page.html. */
 window.HY = {
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mwlodzpg",
   stripe: {
     drop: "",
     pack: "",
