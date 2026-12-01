@@ -3,7 +3,7 @@
    Rip the wrapper (drag the strip, tap, or keyboard), then pull
    Heck Yeah, then Hell Yeah. Skip, reduced motion, and a finished
    pack land on the static two-up. Session key: hy-pack.
-   Art files: media/pack/{pack,back,holo,can}.{avif,webp} */
+   Art files: media/pack/{pack,back}.{avif,webp} */
 (function () {
   "use strict";
 
@@ -22,7 +22,6 @@
   var rerip = document.getElementById("rerip");
   var statusEl = document.getElementById("packStatus");
   var plain = document.getElementById("packPlain");
-  var call = document.getElementById("holoCall");
   var cards = Array.prototype.slice.call(section.querySelectorAll(".card"));
   var reduce = document.documentElement.classList.contains("reduce");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -302,7 +301,7 @@
     section.classList.add("is-dealing");
     cards.forEach(function (card) {
       if (deck) deck.appendChild(card);
-      card.classList.remove("is-down", "is-turning", "is-showpiece");
+      card.classList.remove("is-down", "is-turning");
       card.classList.add("is-out");
       card.style.transform = "";
     });
@@ -356,9 +355,7 @@
   function land(card, refocus) {
     if (!deck) return;
     var from = card.getBoundingClientRect();
-    card.classList.remove("is-turning", "is-showpiece");
-    section.classList.remove("is-reveal");
-    if (call) call.hidden = true;
+    card.classList.remove("is-turning");
     deck.appendChild(card);
     card.classList.add("is-out");
     card.classList.remove("is-down");
@@ -416,25 +413,12 @@
     card.classList.remove("is-down");
     card.classList.add("is-turning");
     noise(0.05, 2500, 1.1, 0.1);
-    var holo = card.classList.contains("c-holo");
-    var wait = 420;
-    if (holo) {
-      section.classList.add("is-reveal");
-      card.classList.add("is-showpiece");
-      if (call) call.hidden = false;
-      tone(523, 0.42, "sine", 0.05);
-      tone(784, 0.5, "sine", 0.045);
-      tone(1046, 0.36, "triangle", 0.03);
-      noise(0.28, 6200, 0.35, 0.04);
-      wait = 1680;
-    }
-    later(function () { land(card, refocus); }, wait);
+    later(function () { land(card, refocus); }, 420);
   }
   function goStatic(moveFocus) {
     clearTimers();
     drag = null;
     dealBoth(false);
-    if (call) call.hidden = true;
     if (moveFocus && cards[0]) {
       var heading = cards[0].querySelector(".offer-name");
       if (heading) heading.focus();
@@ -453,7 +437,7 @@
     pulled = 0;
     tear = 0;
     cards.forEach(function (card, index) {
-      card.classList.remove("is-out", "is-turning", "is-showpiece");
+      card.classList.remove("is-out", "is-turning");
       card.classList.add("is-down");
       card.style.transform = "";
       card.style.setProperty("--stack", String(index));
@@ -461,7 +445,7 @@
       if (stack) stack.appendChild(card);
     });
     hideOffers();
-    section.classList.remove("is-open", "is-reveal", "is-flicking", "is-clear");
+    section.classList.remove("is-open", "is-flicking", "is-clear");
     document.documentElement.classList.remove("pack-static");
     document.documentElement.classList.add("pack-live");
     restoreFoil();
@@ -469,7 +453,6 @@
     if (tearEl) tearEl.tabIndex = 0;
     if (pullBtn) pullBtn.hidden = true;
     if (rerip) rerip.hidden = true;
-    if (call) call.hidden = true;
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     status("Sealed foil. Two plans inside.");
     updatePullLabel();
@@ -575,7 +558,7 @@
     cards.forEach(function (card) {
       card.addEventListener("pointermove", function (event) {
         var live = document.documentElement.classList.contains("pack-live");
-        var faceUp = card.classList.contains("is-out") || card.classList.contains("is-showpiece") || !live;
+        var faceUp = card.classList.contains("is-out") || !live;
         if (!faceUp) return;
         var rect = card.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
@@ -586,12 +569,6 @@
           inner.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
           inner.style.setProperty("--rx", ((0.5 - py) * 9).toFixed(2) + "deg");
         }
-        if (card.classList.contains("c-holo")) {
-          card.style.setProperty("--hx", (px * 100).toFixed(1));
-          card.style.setProperty("--hy", (py * 100).toFixed(1));
-          card.style.setProperty("--spin", (px * 70 + 16).toFixed(1) + "deg");
-          card.style.setProperty("--gx", ((1 - px) * 100).toFixed(1) + "%");
-        }
       });
       card.addEventListener("pointerleave", function () {
         var inner = card.querySelector(".inner");
@@ -600,20 +577,6 @@
         inner.style.setProperty("--rx", "0deg");
       });
     });
-  }
-  function watchHolo() {
-    var holo = section.querySelector(".c-holo");
-    if (!holo) return;
-    if (!("IntersectionObserver" in window)) {
-      holo.classList.add("is-lit");
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        holo.classList.toggle("is-lit", entry.isIntersecting);
-      });
-    }, { rootMargin: "120px" });
-    io.observe(holo);
   }
   function arm() {
     section.classList.add("is-armed");
@@ -657,7 +620,6 @@
 
   applyPrices();
   paintSound();
-  watchHolo();
   bindTilt();
 
   if (soundBtn) {

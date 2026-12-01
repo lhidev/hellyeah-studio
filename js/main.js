@@ -724,45 +724,6 @@
     });
   });
 
-  $$(".more").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const card = btn.closest(".card");
-      if (!card) return;
-      const open = card.classList.toggle("is-more");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "Show less" : "What's in it";
-    });
-  });
-  const tierNav = $("#tierNav");
-  const priceDeck = $("#deck");
-  if (tierNav && priceDeck) {
-    function tierButtons() { return $$("[data-tier]", tierNav); }
-    function markTier(index) {
-      tierButtons().forEach(function (btn, n) {
-        btn.setAttribute("aria-selected", n === index ? "true" : "false");
-      });
-    }
-    tierNav.addEventListener("click", function (e) {
-      const btn = e.target.closest("[data-tier]");
-      if (!btn) return;
-      const index = parseInt(btn.getAttribute("data-tier"), 10) || 0;
-      const card = priceDeck.querySelectorAll(".card")[index];
-      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-      markTier(index);
-    });
-    priceDeck.addEventListener("scroll", function () {
-      const cards = priceDeck.querySelectorAll(".card");
-      if (!cards.length) return;
-      const left = priceDeck.getBoundingClientRect().left;
-      let best = 0;
-      let dist = Infinity;
-      Array.prototype.forEach.call(cards, function (card, n) {
-        const d = Math.abs(card.getBoundingClientRect().left - left);
-        if (d < dist) { dist = d; best = n; }
-      });
-      markTier(best);
-    }, { passive: true });
-  }
 
   const modal = $("#modal");
   let returnFocus = null;

@@ -1,6 +1,6 @@
 /* Hell Yeah Studio
    Ink #0B0B0B · bone #F2EDE4 · red #FF3B1F
-   Gold appears only on the holo card. */
+   Gold belongs to the pack and the HELL YEAH card. */
 
 /* @critical */
 @font-face {
@@ -1572,23 +1572,6 @@ body.sub footer { margin-top: auto; padding-top: 48px; color: var(--mute); font-
 body.sub footer a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 59, 31, 0.85); }
 
 /* ---------- OFFERS ---------- */
-.founding-badge {
-  display: inline-flex;
-  margin: 14px auto 0;
-  padding: 5px 12px 6px;
-  border: 1px solid var(--red);
-  border-radius: 999px;
-  color: var(--red);
-  letter-spacing: 0.14em;
-  font-size: 11px;
-}
-.founding-exchange {
-  max-width: 34rem;
-  margin: 10px auto 0;
-  color: var(--mute);
-  font-size: 14px;
-  line-height: 1.4;
-}
 .deal-title {
   margin: 12px 0 8px;
   font-size: clamp(60px, 10vw, 108px);
@@ -1626,36 +1609,6 @@ body.sub footer a { color: var(--bone); text-decoration: underline; text-underli
 }
 html.pack-static .unsure { display: block; }
 .unsure a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; }
-.takeover {
-  max-width: 36rem;
-  margin: 28px auto 0;
-  padding: clamp(18px, 2.5vw, 28px) clamp(20px, 3vw, 32px);
-  border: 1px solid var(--gold);
-}
-.takeover-label {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.takeover-desc {
-  color: var(--bone);
-  font-size: clamp(15px, 1.5vw, 17px);
-  line-height: 1.4;
-  margin-bottom: 16px;
-}
-.takeover-foot {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.takeover-price {
-  color: var(--mute);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-}
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
