@@ -1,6 +1,7 @@
 # Hell Yeah Studio: Brand Guide
 
-**Version:** v1.3 draft (Dec 3, 2026, CST). Written by Heather. v1.3 folds in Dustin's five locks from the home copy review: the free teardown is the site-wide front door; the founder heading is "Led by Dustin. Built by the studio."; Full Send hand-treated heroes are up to 10; public copy says "Dustin replies himself," with no timeframe; the Home hero is the storefront flip.
+**Version:** v1.4 (Dec 3, 2026). Written by Heather. v1.3 folded in Dustin's five locks from the home copy review: the free teardown is the site-wide front door; the founder heading is "Led by Dustin. Built by the studio."; Full Send hand-treated heroes are up to 10; public copy says "Dustin replies himself," with no timeframe; the Home hero is the storefront flip.
+**Changelog:** v1.4 (Dec 3, 2026). Red is the editor's pen (this revises the "red only on the CTA button" rule). Type is Direction A + A2: Big Shoulders, Literata, Azeret Mono. HELL YEAH is never the quiet part.
 **Status:** Draft for agents. Do not copy into the repo until Dustin says it can go in. Written to drop in as `BRAND.md` at the repo root, with a `CLAUDE.md` pointer (drafted in `/workspace/hys/brand/offer-swap-proposal.md`). Home page copy to typeset lives in `/workspace/hys/copy/home-copy-proposal.md` (FINAL v3).
 **Read by:** Hellion (creative director), Chelsea (producer), Cody (site), Claude Code (site polish in the repo), Heather (business). Also readable by any new agent.
 **Sources:** v2 positioning plan Page (Dec 2); repo `lhidev/hellyeah-studio` at `d8baaab`; Dustin's decisions in chat, including the Dec 3 locks; Hellion's moodboard notes; Chelsea's GRAVECARD delivery in `/workspace/hys/brand/incoming/gravcard/`.
@@ -13,7 +14,7 @@ Anything marked **[OPEN]** or **[PENDING PICK]** is a question for Dustin. Don't
 
 1. **Precedence.** Dustin's latest word wins. Then this file. Then the repo's `DESIGN.md` (the exact CSS rules, except where this file marks a rule as to-be-removed). Then `PRODUCT.md`.
 2. **Where the old repo docs are stale.** The live site, `PRODUCT.md`, and `README.md` still describe old offers. Don't use those offers or prices. Use section 2 here. Draft replacements, for Dustin to review before any PR, live in `/workspace/hys/brand/offer-swap-proposal.md`. **PR #19's v2 creative-plan copy (Heck Yeah / HELL YEAH monthly plans, the 50% upfront offer, "Two ways to say hell yeah.") is obsolete.** Don't apply or revive it.
-3. **Tokens come from the repo, never from memory.** Colors and fonts in section 5 are copied from `css/site.css` and `DESIGN.md`. If the CSS changes, the CSS wins and this file gets updated — except the red rule in section 5, which is tighter than `DESIGN.md` until the CSS is brought into line.
+3. **Tokens come from the repo, never from memory.** Colors in section 5 are copied from `css/site.css` and `DESIGN.md`. If the CSS changes, the CSS wins and this file gets updated — except the red rule and the approved type direction in section 5, which lead until the CSS is brought into line. The live CSS still ships Archivo, JetBrains Mono, and Instrument Serif. Don't swap those files from a brand-guide edit.
 4. **Hard stops for every agent:**
    - Dustin sends all brand outreach himself. Agents send nothing to anyone.
    - Nothing merges to the repo until Dustin says "push" in Cody's chat. No PRs, commits or pushes from this file's work.
@@ -164,7 +165,7 @@ Every line reads like a director's call: short, decisive, concrete, with shot-li
 
 **Led by Dustin. Built by the studio.**
 
-Dustin stays the face. The heading must not imply a one-man shop. On the Home page, set it as two display lines, with the italic guest on *studio* (not red):
+Dustin stays the face. The heading must not imply a one-man shop. On the Home page, set it as two display lines. "Led by Dustin." is the heavy line. "Built by the studio." is the hairline guest (Big Shoulders wght 200). The guest is not red.
 
 Led by Dustin.
 Built by the *studio.*
@@ -238,7 +239,7 @@ A text accent like FULL SEND is slang, not a meme still, and can appear on the s
 
 ## 5. Visual identity
 
-**Use tokens, not eyeballed colors.** Everything here is from `css/site.css` (`:root`) and `DESIGN.md`, except the red rule, which Dustin tightened on Dec 2.
+**Use tokens, not eyeballed colors.** The palette is from `css/site.css` (`:root`) and `DESIGN.md`. The red rule below is Dustin's Dec 3 revision. The type direction is approved and not yet in the live CSS.
 
 ### Colors
 
@@ -249,30 +250,48 @@ A text accent like FULL SEND is slang, not a meme still, and can appear on the s
 | Hover Black | `#1C1C1C` | `--ink-3` | Hover on dark interactive surfaces. |
 | **Printer's Bone** | `#F2EDE4` | `--bone` | Primary text, logo, ghost button strokes, bone tape. |
 | Ash Bone | `#B7B1A6` | `--mute` | Secondary text: captions, labels, metadata, placeholders. |
-| **Signal Red** | `#FF3B1F` | `--red` | **The primary CTA button only, in UI, for now.** Dustin may revisit. |
+| **Signal Red** | `#FF3B1F` | `--red` | **The editor's pen.** Solid fill only on the primary CTA button. Marks are listed in the red rule. |
 | Holo Gold | `#C8A96A` | `--gold` | **Rarity only:** today, the foil pack and the HELL YEAH plan card. **[OPEN]** where it lives once that card is gone. |
 | Hairline | `rgba(242, 237, 228, 0.16)` | `--line` | Every UI border and internal divider. |
 
 **Rules:**
 - **Two text colors on dark:** Bone for body, Ash Bone for support. No in-between values.
-- **Red, locked for now (tighter than `DESIGN.md`).** In UI chrome, Signal Red is used only on the single primary CTA button (solid fill, Studio Black text, class `.btn` that is the front door). Dustin's reason: it should pull more attention to that button. He may loosen this later.
-- **Decorative red inside creative is fine.** Films, stills, pack art, and the logo's notched delta stay red. That is not UI chrome.
-- **The `DESIGN.md` Heat Rule is to-be-removed** wherever it puts red on UI that is not the primary CTA button. Until the CSS and design docs are updated, agents follow this file, not the Heat Rule. To-be-removed uses on the live site include: accent words (`.red` and `.it.red` in headlines), the HELL YEAH price, the Hell Nah / HELL YEAH cross-out strike (`stroke="#ff3b1f"`), the full red ground on the brand-read section (`.test`), the founder-plate red offset shadow, the scroll-progress bar, focus and invalid borders, hover underlines and FAQ/footer hovers, process step numbers, the before/after AFTER chip, and `::selection`. List and proposed handling: swap proposal.
+- **Red is the editor's pen.** Red marks what we cut or fix. Only the CTA button is solid red.
+  - Use red on the strike through HELL NAH in the cross-out.
+  - Use red on the markup callouts on the storefront-flip hero (red on the dead store, turning bone or white once the store is live).
+  - Use red on the arrow in the closer (Hell Nah → HELL YEAH).
+  - Optionally use red on the × marks in the ticker, which are the first thing to cut if the screen gets busy.
+  - Never use red on headline words, prices, or offer cards.
+  - At most one red mark per screen besides the CTA.
+- **Decorative red inside creative is fine.** Films, stills, pack art, and the logo's notched delta stay red. That is not a UI mark and does not count against the one-mark limit.
+- **The `DESIGN.md` Heat Rule is to-be-removed** wherever it puts red on something this rule does not allow. Until the CSS and design docs are updated, agents follow this file, not the Heat Rule. Still to-be-removed on the live site: accent words (`.red` and `.it.red` in headlines), the HELL YEAH price, the full red ground on the brand-read section (`.test`), the founder-plate red offset shadow, the scroll-progress bar, focus and invalid borders, hover underlines and FAQ/footer hovers, process step numbers, the before/after AFTER chip, and `::selection`. The cross-out strike through HELL NAH stays; it is one of the allowed marks.
 - **The Rarity Rule.** Gold is ultra-rare. Never on standard UI, never on an Overhaul card. If the HELL YEAH plan card is retired, gold either moves to Full Send as its only privilege, or it retires. **[OPEN]**.
 - Studio Black and Printer's Bone are the base. Don't add a new brand color. Product worlds bring their own palette inside the film frame, never in the UI.
 
 ### Type
 
+**Approved Dec 3, 2026: Direction A + A2** (Title Card), from `brand/font-pass/README.md` on `font-pass`. The live CSS still ships Archivo, JetBrains Mono, and Instrument Serif. New pages and the next type swap follow this table. Do not load a fourth family, and do not bring Instrument Serif back as a one-word guest.
+
 | Role | Font | Settings |
 | --- | --- | --- |
-| **Display, headline, title** | **Archivo** (variable, self-hosted `fonts/Archivo-var.woff2`) | `"wdth" 62` (`font-stretch: 62%`), weight 900, uppercase. Display `clamp(40px, 11vw, 148px)`, line-height 0.88, tracking -0.015em. Headline `clamp(40px, 8.6vw, 124px)`. Title `clamp(26px, 2vw, 32px)`, line-height 0.95. |
-| **Body** | Archivo | Default stretch 100%, weight 400, `clamp(16px, 1.25vw, 19px)`, line-height 1.5. Measure 38rem. |
-| **Label** | **JetBrains Mono** (`JetBrainsMono-var.woff2`) | Weight 500, 12px, uppercase, tracking 0.14em. All metadata, numbers, nav, buttons, chips. |
-| **Italic accent** | **Instrument Serif** italic (`InstrumentSerif-Italic.woff2`) | Weight 400, 1em, tracking -0.02em. Class `.it`. |
+| **Display** | **Big Shoulders** (variable: wght 100–900, opsz 10–72). Patric King, OFL 1.1, self-hosted. | wght 900, uppercase, tracking +0.005em, leading 0.86. |
+| **Text** | **Literata** (variable: wght 200–900). TypeTogether for Google, OFL 1.1, self-hosted. | 400 regular. 650 for `<b>`. 16.5px / 1.55. Measure 38rem. Italic is not loaded unless prose needs `<em>`. |
+| **Mono / labels** | **Azeret Mono** (variable: wght 100–900). Displaay, OFL 1.1, self-hosted. | 500 for labels. 700 for buttons. Tracking 0.10em, 0.08em on buttons. |
+| **Accent** | **Big Shoulders**, same family. No guest face. | Guest line at wght 200, still uppercase. **A2:** when the guest is HELL YEAH, invert it. The other lines set wght 300. The guest sets wght 900. |
 
-- **The Single-Stretch Rule.** `wdth 62` is the voice. Never fake it with a bolder weight or another condensed font. The only sanctioned openings are 68% (plan-card headlines) and 78% (FAQ questions).
-- **The Italic Guest Rule.** One italic phrase per headline, max. Never in body, lists or labels. The italic guest is *not* automatically red; red is reserved for the CTA button.
-- No fourth family. Don't mix families inside prose. Fonts are OFL and self-hosted.
+**Weight steps** (this replaces the Single-Stretch Rule; Big Shoulders has no width axis):
+
+- Plan-card lines stay at wght 900.
+- FAQ questions drop to wght 700, at a slightly larger size.
+- Prices and row counts drop to wght 800. The price stays calm. It is not red.
+- Cadence and the offer line use tracking 0.06em, because Azeret is wider than JetBrains Mono.
+- The phone hero stays at 48px. The cross-out and the tape hold at 22vw.
+
+**HELL YEAH is never the quiet part.** In a headline whose guest is HELL YEAH, the lines set light (wght 300) and the guest sets black (wght 900). On the hero and the closer that is the storefront flip in type: Hell Nah dead and thin, HELL YEAH lit and heavy. Every other headline keeps the Hairline Guest Rule: black lines, one hairline guest (wght 200). One accent moment per headline. Never in body, lists, or labels. The accent is weight, not a second family, and it is not red.
+
+Keep wght 200 to that one guest line. Light weights turn sporty if they spread. Everything else sits at 700–900, as in the steps above.
+
+✕ (U+2715) and ✓ (U+2713) are not in these faces. Draw them as marks, or use × (U+00D7), which every face has. The font-pass mock records which one the specimen uses.
 
 ### Logo
 
@@ -303,9 +322,9 @@ A text accent like FULL SEND is slang, not a meme still, and can appear on the s
 
 ### CTA rules
 
-- **Primary CTA:** solid Signal Red, Studio Black text, JetBrains Mono, uppercase, radius 0, min-height 48px. Class `.btn`. This is the only red UI element, for now. Hover may go to Bone fill (already in the system) — the hover fill is Bone, not a second red.
+- **Primary CTA:** solid Signal Red, Studio Black text, Azeret Mono, uppercase, radius 0, min-height 48px. Class `.btn`. Only the CTA button is solid red. Hover may go to Bone fill (already in the system). The hover fill is Bone, not a second red.
 - **Ghost:** transparent, Bone text, `inset 0 0 0 1.5px` Bone ring. Class `.btn.ghost`. Never red.
-- **One primary CTA per viewport.** A second CTA is a ghost or a text link, never red, never the same weight.
+- **One primary CTA per viewport.** A second CTA is a ghost or a text link, never a second solid red, never the same weight. Besides that button, at most one red mark on the screen (the HELL NAH strike, a dead-store callout, the closer arrow, or a ticker ×).
 - One front door. Every page's red button leads to the free store teardown (`/teardown`, or `#teardown` on Home until that URL ships). The free brand read is retired site-wide.
 - A plan CTA never reloads the page. It fills the form and scrolls in place.
 - Copy on a CTA is a verb and a payoff, no urgency theatrics, no countdown, no "Claim 50% off."
@@ -440,8 +459,8 @@ On the box: `/workspace/hys/brand/` (this guide, moodboard assets, incoming GRAV
 
 **Any visual**
 - [ ] Uses tokens from section 5. No new colors or fonts.
-- [ ] In UI, red appears only on the one primary CTA button. Logo delta and in-frame creative may stay red. No gold except where the Rarity Rule allows.
-- [ ] Archivo `wdth 62` for display. One italic phrase max. Italic is not automatically red.
+- [ ] Red is the editor's pen. Only the CTA button is solid red. Allowed marks: the strike through HELL NAH, the dead-store markup (bone or white once the store is live), the closer arrow, and optionally the ticker ×. Never red on headline words, prices, or offer cards. At most one red mark per screen besides the CTA. Logo delta and in-frame creative may stay red. No gold except where the Rarity Rule allows.
+- [ ] Display is Big Shoulders. Text is Literata. Labels are Azeret Mono. HELL YEAH is never the quiet part. One accent weight per headline, and it is not red.
 - [ ] Flat surfaces. No ambient shadows, no hover shadows. UI corners are sharp.
 - [ ] Drama level matches the surface (dial in section 5). It would earn a HELL YEAH at phone size.
 - [ ] Looks premium, not template-y or "AI-generic."
@@ -479,7 +498,7 @@ On the box: `/workspace/hys/brand/` (this guide, moodboard assets, incoming GRAV
 
 **Decided Dec 2, CST, kept here so agents don't reopen them:**
 1. **Tagline is Hell Nah.** From Hell Nah to HELL YEAH. Switch every "Hell no" on the site and in the docs.
-2. **Red in UI is the primary CTA button only, for now.** Dustin may revisit. The Heat Rule's other UI uses are to-be-removed. Decorative red in creative and the logo delta stay.
+2. **Red in UI was the primary CTA button only.** Revised the same week. See Dec 3 item 11. Do not apply the CTA-only line.
 3. **Founder lines retired.** "One director. Every frame." and "One operator. The whole store." are out. We/our team voice. Dustin remains the face, founder and lead.
 4. **Memes.** Real memes, including real-person memes, only in social posts and comments. Brand surfaces: our own characters and meme-inspired originals only.
 5. **Spec stills on the internal moodboard.** Allowed, labeled as unsolicited concept work, not clients. Public site use is a separate decision.
@@ -490,12 +509,14 @@ On the box: `/workspace/hys/brand/` (this guide, moodboard assets, incoming GRAV
 8. **Full Send hero cap is 10.** Heroes get the full hand treatment, up to 10. The rest get the optimized template, rolled out store-wide. The Overhaul stays at up to 5 hero product pages and up to 10 category pages.
 9. **No reply timeframe in public copy.** The line is "Dustin replies himself." Do not use "within 2 business days" or any other day-count.
 10. **Home hero visual is the storefront flip.** A dead, grey store becoming a lit, live one, in a phone frame, with header, search, and product page together. Search is visible in the chrome. The PDP-only frame was not chosen.
+11. **Red is the editor's pen.** Red marks what we cut or fix. Only the CTA button is solid red. Use red on the strike through HELL NAH in the cross-out, the markup callouts on the storefront-flip hero (red on the dead store, turning bone or white once the store is live), and the arrow in the closer (Hell Nah → HELL YEAH). The × marks in the ticker are optional, and the first thing to cut if the screen gets busy. Never use red on headline words, prices, or offer cards. At most one red mark per screen besides the CTA. This revises Dec 2 item 2.
+12. **Type is Direction A + A2.** Big Shoulders for display, Literata for text, Azeret Mono for mono and labels. HELL YEAH is never the quiet part. Weights and roles are in section 5. The live CSS swap is a later change.
 
 **Still open:**
-11. **Holo Gold** after the HELL YEAH plan card comes off: move it to Full Send, or retire it? The Pack Rip *film* stays as creative proof; the foil-pack *pricing UI* should be retired with the old offers.
-12. **Slang list.** Which of locked in, built different, the receipts, lowkey, W can we use?
-13. **Asset naming.** One pattern for new files (`-WxH`), and whether to normalize the odd ones (`one-scoop` is 1080x1918, Low End and Pop Off run 25fps, Hell Yeah Coffee and Last Light run 34 and 37 seconds).
-14. **Naming other products on social** (ChatGPT, Grok Bot in the Spider-Man reply) and whether to get a legal read before posting real-person or parody-brand memes.
-15. **Spec stills on the public site.** Internal moodboard use is approved, labeled as concept. May we show any of them on /creative, in decks, or in public proof? Needs Dustin's OK, one still at a time. Currently on the moodboard: queen-majesty `nbp_1`, keap `nbp_2`, raaka `nbp1_crop`, jackson-audio `nbp1_crop`, plus karma-sauce `nbp_2` and buttah-skin `nbp_2_PASSQC`.
-16. **GRAVECARD confirmation.** Hellion believes Dustin's earlier "Gravcard" stills may have been made in ChatGPT Images and may be a different piece from Chelsea's GRAVECARD files in `/workspace/hys/brand/incoming/gravcard/`. Are they the same project? Which stills and cuts are canonical? (`01_lobby_wide` and `02_keypad_v3` are already marked approved; v7 720p cuts are WIP.)
-17. **Internal, not for public copy:** the flagship price after a quarter ($3,000 to $3,500 is the current planning range) and the quit-the-job bar. Two Full Send clients are $5,000/mo recurring.
+13. **Holo Gold** after the HELL YEAH plan card comes off: move it to Full Send, or retire it? The Pack Rip *film* stays as creative proof; the foil-pack *pricing UI* should be retired with the old offers.
+14. **Slang list.** Which of locked in, built different, the receipts, lowkey, W can we use?
+15. **Asset naming.** One pattern for new files (`-WxH`), and whether to normalize the odd ones (`one-scoop` is 1080x1918, Low End and Pop Off run 25fps, Hell Yeah Coffee and Last Light run 34 and 37 seconds).
+16. **Naming other products on social** (ChatGPT, Grok Bot in the Spider-Man reply) and whether to get a legal read before posting real-person or parody-brand memes.
+17. **Spec stills on the public site.** Internal moodboard use is approved, labeled as concept. May we show any of them on /creative, in decks, or in public proof? Needs Dustin's OK, one still at a time. Currently on the moodboard: queen-majesty `nbp_1`, keap `nbp_2`, raaka `nbp1_crop`, jackson-audio `nbp1_crop`, plus karma-sauce `nbp_2` and buttah-skin `nbp_2_PASSQC`.
+18. **GRAVECARD confirmation.** Hellion believes Dustin's earlier "Gravcard" stills may have been made in ChatGPT Images and may be a different piece from Chelsea's GRAVECARD files in `/workspace/hys/brand/incoming/gravcard/`. Are they the same project? Which stills and cuts are canonical? (`01_lobby_wide` and `02_keypad_v3` are already marked approved; v7 720p cuts are WIP.)
+19. **Internal, not for public copy:** the flagship price after a quarter ($3,000 to $3,500 is the current planning range) and the quit-the-job bar. Two Full Send clients are $5,000/mo recurring.

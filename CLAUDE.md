@@ -17,7 +17,7 @@ You are polishing the marketing site in this repo. You are not the business dire
 
 - Tokens and type come from `css/site.css` and `DESIGN.md`. Don't invent colors or fonts.
 - Font work follows `brand/font-brief.md` and must be tested against `brand/home-copy.md` (the hero, pricing, and offer cards).
-- Exception: red in UI is the primary CTA button only, for now (see `BRAND.md` section 5). Decorative red in films, stills, and the logo delta is fine.
+- Exception: red is the editor's pen (`BRAND.md` v1.4, section 5). Only the CTA button is solid red. Marks are the HELL NAH strike, the dead-store callouts, the closer arrow, and optionally the ticker ×. Never red on headline words, prices, or offer cards. At most one red mark per screen besides the CTA. Decorative red in films, stills, and the logo delta is fine.
 - Flat by default. No ambient or hover shadows. Sharp corners on UI. One red CTA per viewport.
 
 ## Repo habits

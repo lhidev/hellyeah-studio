@@ -4,7 +4,7 @@ Paste this entire file into Claude Code as the brief. Work in the `lhidev/hellye
 
 **From:** Dustin Bauman, via Heather (business director), Dec 2, 2026, CST.
 **Why:** The current pairing — Archivo, JetBrains Mono, and Instrument Serif — is starting to read like a default “AI-generated studio site.” We want a second pass with your design plugins and skills, not a typographic remix of the same three faces.
-**Status of this brief:** The “starting-point directions” at the end are Heather’s suggestions only. Re-evaluate from the constraints, not from a duty to use those three. You may reject all of them.
+**Status of this brief:** The “starting-point directions” at the end are Heather’s suggestions only. Re-evaluate from the constraints, not from a duty to use those three. You may reject all of them. **Superseded on red and on the pairing:** `BRAND.md` v1.4 (Dec 3, 2026) makes red the editor's pen, and locks Direction A + A2. The CTA-only lines below were the constraint on Dec 2.
 
 ---
 
@@ -12,7 +12,7 @@ Paste this entire file into Claude Code as the brief. Work in the `lhidev/hellye
 
 1. **Branch only. Do not merge, do not open a PR unless asked, do not push to main.** Create a branch (suggested: `font-pass`) and do all type experiments there.
 2. Read `BRAND.md` (voice, offers, the red rule, the drama dial) and `DESIGN.md` / `css/site.css` (tokens and type roles). Offers and copy are in flux (see `BRAND.md` section 2). Do not invent clients, results, or prices. Do not change offer copy in this pass.
-3. Keep Studio Black (`#0B0B0B`) and Printer’s Bone (`#F2EDE4`) as the stage and the type color. Signal Red (`#FF3B1F`) is the primary CTA button only, in UI, for now. Decorative red inside films, stills, and the logo’s notched delta may stay. Do not introduce a new brand color to “help” the type.
+3. Keep Studio Black (`#0B0B0B`) and Printer’s Bone (`#F2EDE4`) as the stage and the type color. Signal Red (`#FF3B1F`) follows `BRAND.md` v1.4: red is the editor's pen, and only the CTA button is solid red. Decorative red inside films, stills, and the logo’s notched delta may stay. Do not introduce a new brand color to “help” the type.
 4. Keep the logo (HELL YE▲H, notched delta A, round 3 V2) as-is. You are replacing the *pairing*, not the mark.
 5. Self-host any font you recommend, the way we do today (`fonts/` + `@font-face`). No runtime Google Fonts CSS import on the live page.
 6. Honor `prefers-reduced-motion`, 44px touch targets, and existing layout breakpoints (900px primary). Type can reflow; don’t rebuild the site around a specimen.
@@ -54,7 +54,7 @@ Declared in `css/site.css` `@font-face` and `:root`. Design-system commentary is
 **Italic accent — Instrument Serif italic, weight 400, tracking −0.02em, `text-transform: none`** (class `.it`):
 - One guest phrase per headline, by rule (“Video first.”, “Every frame.”, “else’s.”, “questions.”)
 - Never body, never lists, never labels
-- Today some `.it` guests are also colored Signal Red (e.g. `.hero h1 .it`). That red-on-italic is **to-be-removed** under the current brand rule (red = primary CTA button only). Don’t build a new pairing that depends on a red italic to land.
+- Today some `.it` guests are also colored Signal Red (e.g. `.hero h1 .it`). That red-on-headline is **to-be-removed**. `BRAND.md` v1.4 never uses red on headline words. Don’t build a pairing that depends on a red italic to land.
 
 The logo wordmark is a drawn mark, not these fonts. Don’t try to typeset HELL YE▲H in the new display face as a logo replacement.
 
@@ -80,7 +80,7 @@ Hold these while you explore. If a direction breaks them, drop the direction.
 - **Tone:** cocky, specific, cinematic, honest. Hype in the hero and section openers; pricing, scope, and results stay clean.
 - **Visual:** overly dramatic but polished. Movie-caliber. A frame should earn a HELL YEAH. Nothing cheap, nothing template-y, nothing “AI-generic.”
 - **Stage:** Studio Black `#0B0B0B` and Printer’s Bone `#F2EDE4`. Ash Bone `#B7B1A6` for secondary text. Hairline `rgba(242, 237, 228, 0.16)`.
-- **Red:** `#FF3B1F` on the **primary CTA button only**, in UI, for now. Logo delta and in-frame creative may stay red.
+- **Red:** `#FF3B1F` is the editor's pen (`BRAND.md` v1.4). Only the CTA button is solid red. Logo delta and in-frame creative may stay red. Never use red on headline words, prices, or offer cards.
 - **Gold:** `#C8A96A` is a rarity token, not a type color, and may retire with the old plan card. Don’t lean on gold to make a heading work.
 - **Layout habits to respect, not necessarily keep verbatim:** sharp corners on UI; flat surfaces; film grain; Archivo’s *role* as a width-axis instrument may be replaced, but whatever you pick must still shout at display size and read at body size, or you split those roles cleanly across two families.
 - **Voice in type:** short, decisive, often uppercase display. The italic guest is optional in a new pairing — keep the idea of one accent moment if it helps, but don’t recreate Instrument Serif’s exact trick just to have a trick.

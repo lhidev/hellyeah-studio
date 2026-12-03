@@ -12,7 +12,7 @@ Works: two neutrals and one red give a film-title look that every product world 
 
 ![Type specimen](moodboard/type-specimen.png)
 
-Red inside a film or still, and on the logo delta, is decorative and fine. In UI chrome, red is the primary CTA button only, for now.
+Red inside a film or still, and on the logo delta, is decorative and fine. In UI, red is the editor's pen (`BRAND.md` v1.4): only the CTA button is solid red, and a screen gets at most one other red mark.
 
 ## Logos and marks
 
