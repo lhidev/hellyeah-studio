@@ -5,4 +5,31 @@
    (the dead state) and the guest at full black (the lit state). Every other
    headline keeps A's rule: black lines, hairline guest. */
 .h1, .closer h2, .hero h1 { font-weight: 300; }
-.h1 .it, .closer h2 .it, .hero h1 .it { font-weight: 900; letter-spacing: 0.005em; }
+.h1 .it, .closer h2 .it, .hero h1 .it { font-weight: 900; letter-spacing: 0.005em; color: var(--bone); }
+
+/* Red is the editor's pen (BRAND.md v1.4). Only the CTA is solid red.
+   These marks are strokes, not fills, and headline words stay bone.
+   ✕ and ✓ are inline SVG (home-v3.html): neither glyph is in Big Shoulders,
+   Literata, or Azeret, and a × character would still leave the check missing. */
+
+/* Dead-store callouts. The words stay bone. The pen mark is red.
+   Live callouts are bone, the store after the fix. */
+.call.dead .mark { color: var(--red); }
+.call.live .mark { color: var(--bone); }
+
+/* Strike through Hell Nah. The words stay the faded bone. */
+.xo.nah { opacity: 1; }
+.xo.nah span {
+  color: rgba(242, 237, 228, 0.45);
+  text-decoration-color: var(--red);
+}
+
+/* The closer arrow. Not the arrow inside the solid CTA. */
+.closer .pen { color: var(--red); }
+
+/* Ticker × stay bone. Nine red marks on one strip would break the
+   one-mark limit, and the rule says those are the first cut. */
+.ticker .mark { color: var(--bone); }
+
+/* Prices and card headlines never pick up red from the live sheet. */
+.price b, .card h3, .p-title, .h1, .closer h2 { color: var(--bone); }

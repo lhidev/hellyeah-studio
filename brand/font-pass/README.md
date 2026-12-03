@@ -10,6 +10,8 @@
 
 **Verdict: keep Direction A's faces. Change one rule, the accent (see A2 below).**
 
+**Red rule mock, Dec 3 (A2 only).** `home-v3.html?d=a2` plus `dir-a2.css`. Shots: `a2-red-v3-desk.jpg` (1440, full page) and `a2-red-v3-phone.jpg` (390, full page). The ✕ and ✓ are inline SVG strokes, not the × character: Big Shoulders, Literata, and Azeret have neither ✕ nor ✓, and × would still leave the check missing. The closer arrow stays the → glyph, which those files do include, colored red. Ticker separators are the same SVG and stay bone: nine red marks on one strip would break the one-mark limit, and the rule says those are the first cut. The mock copy already said Hell Nah. There was no "Hell no" string to change.
+
 **What the new copy changed**
 1. **The payoff is now the guest.** The hero is "Your store, / from Hell Nah / to *HELL YEAH.*" and the closer is "Hell Nah → *HELL YEAH.*" Under A's original rule (black lines, hairline guest), the payoff became the quietest words on the page (`specimens/a-v3-*`). Under C's width accent, HELL YEAH sets *narrower* than the line before it, so it undersells too. B's italic carries it.
 2. **A2 fixes it without changing faces** (`dir-a2.css`, `specimens/a2-*`). In a headline whose guest is HELL YEAH, the lines set light (wght 300) and the guest sets black (900). Every other headline keeps A's rule: black lines, hairline guest. On the hero and closer that reads as the storefront flip in type: "HELL NAH" dead and thin, "HELL YEAH." lit and heavy. Rule for `DESIGN.md`: **HELL YEAH is never the quiet part.**

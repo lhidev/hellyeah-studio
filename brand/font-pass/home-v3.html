@@ -51,12 +51,21 @@
   }
   .phone .mono { font-size: 11px; color: var(--bone); }
   .phone .note { color: var(--mute); font-size: 10px; margin-bottom: auto; }
+  .call { display: flex; align-items: center; gap: 8px; }
+  .mark { width: 0.95em; height: 0.95em; flex: none; display: inline-block; vertical-align: -0.12em; overflow: visible; }
+  .mark path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ticker .mark { width: 0.55em; height: 0.55em; margin: 0 0.35em; }
 
-  /* Cross-out (strike in Bone, per home-copy.md) */
+  /* Cross-out. A2 (dir-a2.css) paints the strike red and leaves the words bone. */
   .xo { display: flex; flex-direction: column; align-items: center; line-height: 0.78; letter-spacing: -0.04em; }
   .xo span { display: inline-block; white-space: nowrap; }
   .xo.nah { opacity: 0.45; }
   .xo.nah span { text-decoration: line-through; text-decoration-thickness: 0.08em; }
+  html[data-d="a2"] .xo.nah { opacity: 1; }
+  html[data-d="a2"] .xo.nah span {
+    color: rgba(242, 237, 228, 0.45);
+    text-decoration-color: var(--red);
+  }
 
   /* Pricing */
   .p-title { margin: 0 0 18px; }
@@ -106,22 +115,22 @@
       </div>
     </div>
     <div class="phone" aria-hidden="true">
-      <p class="note mono">The Markup (storefront flip) · not built</p>
-      <p class="mono">✕ dead storefront</p>
-      <p class="mono">✕ search that misses</p>
-      <p class="mono">✓ lit and alive</p>
-      <p class="mono">✓ search that finds it</p>
+      <p class="note mono">The Markup (storefront flip) · stand-in</p>
+      <p class="mono call dead"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> dead storefront</p>
+      <p class="mono call dead"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> search that misses</p>
+      <p class="mono call live"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4 L6.3 11.7 L13 4.2"/></svg> lit and alive</p>
+      <p class="mono call live"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4 L6.3 11.7 L13 4.2"/></svg> search that finds it</p>
     </div>
   </div>
 </section>
 
 <section aria-hidden="true">
-  <p class="tag mono">Ticker · §2</p>
-  <p class="ticker disp">Product pages ✕ Categories ✕ Search ✕ Hero films ✕ Email ✕ Every month ✕ FULL SEND ✕ Made in Tulsa ✕ Hell yeah ✕</p>
+  <p class="tag mono">Ticker · §2. Separators are drawn × marks, left bone (the optional red is cut)</p>
+  <p class="ticker disp">Product pages <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Categories <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Search <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Hero films <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Email <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Every month <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> FULL SEND <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Made in Tulsa <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg> Hell yeah <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 L12.8 12.8 M12.8 3.2 L3.2 12.8"/></svg></p>
 </section>
 
 <section aria-hidden="true">
-  <p class="tag mono">Cross-out · §4 “Hell Nah. HELL YEAH.” at up to the live 22vw (Bone strike, not red)</p>
+  <p class="tag mono">Cross-out · §4 “Hell Nah. HELL YEAH.” A2 strikes Hell Nah in red. The words stay bone.</p>
   <p class="xo nah disp" data-fit data-max-vw="22"><span>Hell Nah.</span></p>
   <p class="xo disp" data-fit data-max-vw="22"><span>HELL YEAH.</span></p>
 </section>
@@ -175,7 +184,7 @@
 
 <section class="closer">
   <p class="tag mono">Closer · §12</p>
-  <h2 class="disp" data-fit data-max="124"><span class="ln"><span>Hell Nah → <span class="it">HELL YEAH.</span></span></span></h2>
+  <h2 class="disp" data-fit data-max="124"><span class="ln"><span>Hell Nah <span class="pen">→</span> <span class="it">HELL YEAH.</span></span></span></h2>
   <p class="sub">Drop the store URL. We send back the leaks.</p>
   <div class="ctas"><a class="btn" href="#">Get a free teardown <span aria-hidden="true">→</span></a></div>
   <p class="micro mono">Dustin replies himself. No call.</p>
@@ -191,7 +200,7 @@
       const widest = Math.max(...[...lines].map((s) => s.getBoundingClientRect().width));
       const avail = el.getBoundingClientRect().width;
       const cap = el.dataset.maxVw ? (innerWidth * el.dataset.maxVw) / 100 : +el.dataset.max;
-      if (widest > 0) el.style.fontSize = Math.min(cap, (97 * avail) / widest) + "px";
+      if (widest > 0) el.style.fontSize = Math.min(cap, (93 * avail) / widest) + "px";
     });
   }
   window.fit = fit;
