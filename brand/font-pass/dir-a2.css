@@ -1,0 +1,8 @@
+/* Direction A2: A with the accent inverted where the guest is the payoff.
+   Load after dir-a.css. home-copy.md v3 marks HELL YEAH as the guest in the
+   hero and the closer. A hairline HELL YEAH would make the payoff the
+   quietest words on the page, so those two headlines set their lines light
+   (the dead state) and the guest at full black (the lit state). Every other
+   headline keeps A's rule: black lines, hairline guest. */
+.h1, .closer h2, .hero h1 { font-weight: 300; }
+.h1 .it, .closer h2 .it, .hero h1 .it { font-weight: 900; letter-spacing: 0.005em; }

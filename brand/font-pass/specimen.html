@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="roles.css" id="roles">
 <script>
   const d = new URLSearchParams(location.search).get("d");
-  if (d) document.write('<link rel="stylesheet" href="dir-' + d + '.css">');
+  if (d) (d === "a2" ? ["a", "a2"] : [d]).forEach((x) => document.write('<link rel="stylesheet" href="dir-' + x + '.css">'));
   else document.getElementById("roles").remove();
 </script>
 <style>

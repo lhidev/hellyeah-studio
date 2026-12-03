@@ -4,7 +4,7 @@
 //
 // Serves the repo root on a local port, loads the built index.html, injects
 // brand/font-pass/roles.css + dir-<x>.css after the site CSS (nothing in css/ changes),
-// shoots specimen.html (stress strip), and writes PNGs to brand/font-pass/shots/.
+// shoots specimen.html (stress strip) and home-v3.html (home-copy.md v3), and writes PNGs to brand/font-pass/specimens/.
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
 import { extname, join, resolve, dirname } from "node:path";
@@ -15,7 +15,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
-const OUT = join(HERE, "shots");
+const OUT = join(HERE, "specimens");
+// Variants that layer on another direction's sheet.
+const SHEETS = { a2: ["dir-a.css", "dir-a2.css"] };
 const VIEWS = { desk: [1440, 900], phone: [390, 844] };
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2",
   ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp", ".mp4": "video/mp4", ".json": "application/json" };
@@ -39,7 +41,8 @@ for (const name of names) {
     await page.goto(`${base}/index.html`, { waitUntil: "networkidle" });
     if (name !== "baseline") {
       await page.addStyleTag({ url: `${base}/brand/font-pass/roles.css` });
-      await page.addStyleTag({ url: `${base}/brand/font-pass/dir-${name}.css` });
+      for (const sheet of SHEETS[name] || [`dir-${name}.css`])
+        await page.addStyleTag({ url: `${base}/brand/font-pass/${sheet}` });
     }
     await page.addStyleTag({ content: ".reveal{opacity:1!important;transform:none!important}.grain{display:none}" });
     await page.evaluate(() => document.fonts.ready);
@@ -65,6 +68,18 @@ for (const name of names) {
     await strip.evaluate(() => document.fonts.ready);
     await strip.waitForTimeout(300);
     await strip.screenshot({ path: join(OUT, `${name}-stress-${view}.jpg`), type: "jpeg", quality: 88, fullPage: true });
+    // Home copy v3 (brand/home-copy.md): hero, ticker, cross-out, pricing, closer.
+    await strip.goto(`${base}/brand/font-pass/home-v3.html${name === "baseline" ? "" : "?d=" + name}`, { waitUntil: "load" });
+    await strip.evaluate(() => document.fonts.ready);
+    await strip.waitForTimeout(400);
+    // A full-page capture resizes the viewport; detach the refit so the shot
+    // keeps the fit for the real viewport width.
+    await strip.evaluate(async () => {
+      await Promise.all([...document.fonts].map((f) => f.load().catch(() => {})));
+      removeEventListener("resize", window.fit);
+      window.fit();
+    });
+    await strip.screenshot({ path: join(OUT, `${name}-v3-${view}.jpg`), type: "jpeg", quality: 88, fullPage: true });
     await ctx.close();
     console.log("shot", name, view);
   }

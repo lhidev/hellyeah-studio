@@ -2,9 +2,9 @@
    Big Shoulders (display, opsz 10-72 + wght) / Literata (body) / Azeret Mono (utility).
    No accent family: the guest line is the same display face at a hairline weight. */
 
-@font-face { font-family: "Big Shoulders"; src: url("fonts/big-shoulders-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Literata"; src: url("fonts/literata-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Azeret Mono"; src: url("fonts/azeret-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Big Shoulders"; src: url("fonts/big-shoulders-latin-arrows.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-latin-arrows.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Azeret Mono"; src: url("fonts/azeret-mono-latin-arrows.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
   --disp: "Big Shoulders", "Arial Narrow", sans-serif;

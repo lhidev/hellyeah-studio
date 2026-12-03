@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font pass: home copy v3 specimen</title>
+<!--
+  Specimen only. Typesets brand/home-copy.md (FINAL v3) word for word: the
+  hero, the cross-out, pricing with both offer cards, and the closer. The
+  layout is a plain stand-in built from site tokens, not a design proposal:
+  the Markup is an empty phone frame, and the cards are flat hairline boxes.
+  ?d=a | a2 | b | c picks the direction; no ?d shows today's fonts.
+-->
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  const d = new URLSearchParams(location.search).get("d");
+  const sheets = { a: ["dir-a.css"], a2: ["dir-a.css", "dir-a2.css"], b: ["dir-b.css"], c: ["dir-c.css"] }[d];
+  if (sheets) {
+    document.write('<link rel="stylesheet" href="roles.css">');
+    sheets.forEach((s) => document.write('<link rel="stylesheet" href="' + s + '">'));
+  }
+  document.documentElement.dataset.d = d || "baseline";
+</script>
+<style>
+  body { overflow-x: hidden; }
+  :root { --price: var(--disp); }
+  section { padding: 56px var(--pad); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .mono { color: var(--mute); }
+  .tag { margin-bottom: 22px; font-size: 10px; }
+
+  /* Hero */
+  .h-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+  .h-grid > * { min-width: 0; }
+  @media (min-width: 900px) { .h-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+  .h1 { margin: 0; }
+  .ln { display: block; }
+  .ln > span { display: inline-block; white-space: nowrap; }
+  .sub { margin-top: 22px; max-width: var(--measure); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
+  .kicker { margin-top: 8px; font-size: clamp(16px, 1.25vw, 19px); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .phone {
+    justify-self: center;
+    width: min(300px, 70vw);
+    aspect-ratio: 9 / 19.5;
+    border-radius: 34px;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    display: grid;
+    align-content: end;
+    gap: 8px;
+    padding: 22px;
+  }
+  .phone .mono { font-size: 11px; color: var(--bone); }
+  .phone .note { color: var(--mute); font-size: 10px; margin-bottom: auto; }
+
+  /* Cross-out (strike in Bone, per home-copy.md) */
+  .xo { display: flex; flex-direction: column; align-items: center; line-height: 0.78; letter-spacing: -0.04em; }
+  .xo span { display: inline-block; white-space: nowrap; }
+  .xo.nah { opacity: 0.45; }
+  .xo.nah span { text-decoration: line-through; text-decoration-thickness: 0.08em; }
+
+  /* Pricing */
+  .p-title { margin: 0 0 18px; }
+  .p-sub { max-width: var(--measure); }
+  .lead { margin: 28px 0; padding: 18px 0; border-block: 1px solid var(--line); max-width: 62rem; }
+  .lead b { font-weight: 700; }
+  .lead .btn { margin-top: 14px; }
+  .cards { display: grid; gap: 2px; background: var(--line); max-width: 62rem; }
+  @media (min-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--ink); padding: 26px 24px; display: flex; flex-direction: column; }
+  .card .name { font-size: 12px; color: var(--bone); }
+  .card h3 { margin: 10px 0 18px; font-size: clamp(28px, 2.4vw, 34px); line-height: 0.92; }
+  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .price b { font-family: var(--price); font-weight: 800; font-size: clamp(44px, 4.4vw, 60px); line-height: 0.9; font-variant-numeric: lining-nums; }
+  .price small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+  .cadence { margin: 10px 0 16px; font-size: 11px; }
+  .rows { list-style: none; margin: 0 0 22px; }
+  .rows li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+  .card .btn { margin-top: auto; justify-content: space-between; }
+  .under { margin-top: 22px; max-width: 62rem; font-size: 15px; color: var(--mute); }
+  .under + .under { margin-top: 6px; }
+  .under a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Closer */
+  .closer h2 { margin: 0; }
+  .closer .sub { margin-top: 16px; }
+  .closer .micro { margin-top: 12px; font-size: 11px; }
+  .ticker { white-space: nowrap; overflow: hidden; font-size: clamp(20px, 2.6vw, 36px); line-height: 1; padding: 10px 0; }
+</style>
+</head>
+<body>
+
+<section class="hero-v3">
+  <p class="tag mono">Hero · home-copy.md §1 (headline, subhead, kicker, CTAs; Markup frame is an empty stand-in)</p>
+  <div class="h-grid">
+    <div>
+      <h1 class="h1 disp" data-fit data-max="128">
+        <span class="ln"><span>Your store,</span></span>
+        <span class="ln"><span>from Hell Nah</span></span>
+        <span class="ln"><span>to <span class="it">HELL YEAH.</span></span></span>
+      </h1>
+      <p class="sub">Product pages, search, navigation, and the films and stills that fill them.</p>
+      <p class="kicker">Built to <b>sell the damn thing.</b></p>
+      <div class="ctas">
+        <a class="btn" href="#">Get a free teardown <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#">See the two offers</a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <p class="note mono">The Markup (storefront flip) · not built</p>
+      <p class="mono">✕ dead storefront</p>
+      <p class="mono">✕ search that misses</p>
+      <p class="mono">✓ lit and alive</p>
+      <p class="mono">✓ search that finds it</p>
+    </div>
+  </div>
+</section>
+
+<section aria-hidden="true">
+  <p class="tag mono">Ticker · §2</p>
+  <p class="ticker disp">Product pages ✕ Categories ✕ Search ✕ Hero films ✕ Email ✕ Every month ✕ FULL SEND ✕ Made in Tulsa ✕ Hell yeah ✕</p>
+</section>
+
+<section aria-hidden="true">
+  <p class="tag mono">Cross-out · §4 “Hell Nah. HELL YEAH.” at up to the live 22vw (Bone strike, not red)</p>
+  <p class="xo nah disp" data-fit data-max-vw="22"><span>Hell Nah.</span></p>
+  <p class="xo disp" data-fit data-max-vw="22"><span>HELL YEAH.</span></p>
+</section>
+
+<section>
+  <p class="tag mono">Pricing · §10 (title, subhead, lead-in, both cards, under-card lines)</p>
+  <h2 class="p-title disp" data-fit data-max="124">
+    <span class="ln"><span>The Overhaul.</span></span>
+    <span class="ln"><span>Or Full <span class="it">Send.</span></span></span>
+  </h2>
+  <p class="p-sub">The Overhaul is $4,500, one time. Full Send is that Overhaul plus $2,500 a month, with a 3-month minimum.</p>
+  <div class="lead">
+    <p><b>Free store teardown.</b> A 5 to 8 minute recorded walkthrough, 3 leaks ranked, one product page mocked up fixed, one hero still. No call.</p>
+    <a class="btn ghost" href="#">Get a free teardown <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <p class="name mono">The Overhaul</p>
+      <h3 class="disp">Your best pages, fixed.</h3>
+      <p class="price"><b>$4,500</b><small>one-time</small></p>
+      <p class="cadence mono">About 3 to 4 weeks. One revision round.</p>
+      <ul class="rows">
+        <li>Up to 5 hero product pages</li>
+        <li>Up to 10 category pages</li>
+        <li>Search and navigation</li>
+        <li>Premium stills, plus 5 to 8 second videos or animations, for those hero products and category pages</li>
+      </ul>
+      <a class="btn ghost" href="#">Start with The Overhaul <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="card">
+      <p class="name mono">Full Send</p>
+      <h3 class="disp">Every page fixed, then one leak a month, measured.</h3>
+      <p class="price"><b>$4,500</b><small>setup</small><b>+ $2,500</b><small>/mo</small></p>
+      <p class="cadence mono">Setup is The Overhaul. 3-month minimum on the monthly.</p>
+      <ul class="rows">
+        <li>Everything in The Overhaul, as the setup</li>
+        <li>Every product page (heroes get the full hand treatment, up to 10; the rest get the optimized template, rolled out store-wide)</li>
+        <li>Every category page (past 10, the same template rollout)</li>
+        <li>Meta and SEO, from Google Search Console and GA4</li>
+        <li>Cross-sells, bundles, offer placements</li>
+        <li>2 email campaigns a month</li>
+        <li>1 HELL YEAH video a month, 30 to 45 seconds, with cutdowns and hooks. We don’t run the ads. We send suggested copy and parameters.</li>
+        <li>A monthly report, and a conversion sprint on the biggest leak</li>
+      </ul>
+      <a class="btn ghost" href="#">Start with Full Send <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+  <p class="under">To start Full Send we need collaborator access, plus Google Search Console, GA4, and an email provider connected to Shopify.</p>
+  <p class="under">Not sure? <a href="#">Start with a free teardown.</a></p>
+</section>
+
+<section class="closer">
+  <p class="tag mono">Closer · §12</p>
+  <h2 class="disp" data-fit data-max="124"><span class="ln"><span>Hell Nah → <span class="it">HELL YEAH.</span></span></span></h2>
+  <p class="sub">Drop the store URL. We send back the leaks.</p>
+  <div class="ctas"><a class="btn" href="#">Get a free teardown <span aria-hidden="true">→</span></a></div>
+  <p class="micro mono">Dustin replies himself. No call.</p>
+</section>
+
+<script>
+  // Fit each [data-fit] block so its widest line fills the column, capped at
+  // data-max. Every face gets the biggest size the same column allows.
+  function fit() {
+    document.querySelectorAll("[data-fit]").forEach((el) => {
+      el.style.fontSize = "100px";
+      const lines = el.querySelector(".ln") ? el.querySelectorAll(".ln > span") : el.querySelectorAll(":scope > span");
+      const widest = Math.max(...[...lines].map((s) => s.getBoundingClientRect().width));
+      const avail = el.getBoundingClientRect().width;
+      const cap = el.dataset.maxVw ? (innerWidth * el.dataset.maxVw) / 100 : +el.dataset.max;
+      if (widest > 0) el.style.fontSize = Math.min(cap, (97 * avail) / widest) + "px";
+    });
+  }
+  window.fit = fit;
+  document.fonts.ready.then(fit);
+  addEventListener("resize", fit);
+</script>
+</body>
+</html>
