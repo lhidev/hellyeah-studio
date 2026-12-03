@@ -1,9 +1,9 @@
 # Hell Yeah Studio: Brand Guide
 
-**Version:** v1.2 draft (Dec 2, 2026, CST). Written by Heather. v1.2 folds in Dustin's decision to show labeled spec stills on the internal moodboard, and commissions a font re-evaluation brief.
-**Status:** Draft until Dustin says lock, including a pick from the five founder headings in section 3. Do not copy into the repo until he does. Written to drop in as `BRAND.md` at the repo root, with a `CLAUDE.md` pointer (drafted in `/workspace/hys/brand/offer-swap-proposal.md`).
+**Version:** v1.3 draft (Dec 3, 2026, CST). Written by Heather. v1.3 folds in Dustin's five locks from the home copy review: the free teardown is the site-wide front door; the founder heading is "Led by Dustin. Built by the studio."; Full Send hand-treated heroes are up to 10; public copy says "Dustin replies himself," with no timeframe; the Home hero is the storefront flip.
+**Status:** Draft for agents. Do not copy into the repo until Dustin says it can go in. Written to drop in as `BRAND.md` at the repo root, with a `CLAUDE.md` pointer (drafted in `/workspace/hys/brand/offer-swap-proposal.md`). Home page copy to typeset lives in `/workspace/hys/copy/home-copy-proposal.md` (FINAL v3).
 **Read by:** Hellion (creative director), Chelsea (producer), Cody (site), Claude Code (site polish in the repo), Heather (business). Also readable by any new agent.
-**Sources:** v2 positioning plan Page (Dec 2); repo `lhidev/hellyeah-studio` at `d8baaab`; Dustin's decisions in chat; Hellion's moodboard notes; Chelsea's GRAVECARD delivery in `/workspace/hys/brand/incoming/gravcard/`.
+**Sources:** v2 positioning plan Page (Dec 2); repo `lhidev/hellyeah-studio` at `d8baaab`; Dustin's decisions in chat, including the Dec 3 locks; Hellion's moodboard notes; Chelsea's GRAVECARD delivery in `/workspace/hys/brand/incoming/gravcard/`.
 
 Anything marked **[OPEN]** or **[PENDING PICK]** is a question for Dustin. Don't guess at it; ask or leave it as it is.
 
@@ -43,7 +43,7 @@ Write **Hell Nah**, not "Hell no" or "hell no," on every new line: headlines, co
 
 **The founder.** Dustin Bauman is the face of the business, and the founder and lead. Florida-born, Tulsa-made since 2026. "Little bit redneck, little bit high tech." 15 years in ecommerce, 6 in brand and web design, 3 wiring AI into how small teams work. Plays guitar and sings proudly out of key. Founder facts stay exact.
 
-**Voice is we / our team, never a one-man show.** Dustin can appear in the founder portrait, on a name plate ("Founder · Tulsa, OK"), and as the person who replies to a teardown. We do not say or imply that HYS is a solo operation. Retired, do not reuse: **"One director. Every frame."** and **"One operator. The whole store."** Also avoid "one-man," "one man show," "solo operator," "just Dustin," and "One Shopify operator." Replacement heading options are in section 3, pending Dustin's pick.
+**Voice is we / our team, never a one-man show.** Dustin can appear in the founder portrait, on a name plate ("Founder · Tulsa, OK"), and as the person who replies to a teardown. We do not say or imply that HYS is a solo operation. Retired, do not reuse: **"One director. Every frame."** and **"One operator. The whole store."** Also avoid "one-man," "one man show," "solo operator," "just Dustin," and "One Shopify operator." Locked founder heading is in section 3: "Led by Dustin. Built by the studio."
 
 **North Star (design): "The Director's Cut / Hell Yeah or Hell Nah."** Every surface is composed like a film frame: intentional, pre-planned, nothing wasted. Every choice is a hell yeah or it's cut. Restraint in the layout, attitude in the words.
 
@@ -61,12 +61,12 @@ Write **Hell Nah**, not "Hell no" or "hell no," on every new line: headlines, co
 
 ## 2. Offers summary
 
-> **Target offers (v2 plan, approved by Dustin as direction).** Some scope numbers and the front door are still open, marked below.
+> **Target offers (v2 plan, with Dustin's Dec 3 locks).** The front door, founder heading, Full Send hero cap, reply line, and Home hero visual are locked. Other open items are in section 10.
 > **Live site today** still shows the old creative-only plans (Heck Yeah $1,500/mo and HELL YEAH $3,500/mo, with 50% off when 3 months are paid upfront through Jan 1, 2027). Those come off the live pricing when site v3 ships. Draft replacement copy is in the swap proposal. Don't build new work around the old plans.
 
 | Offer | Price | Terms | Job |
 | --- | --- | --- | --- |
-| **Free store teardown** | Free | A 5 to 8 minute recorded walkthrough, 3 leaks ranked, 1 product page mocked up fixed, 1 hero still. Dustin sends it himself. | Front door and the outreach payload. **[OPEN: replaces the free brand read site-wide?]** |
+| **Free store teardown** | Free | A 5 to 8 minute recorded walkthrough, 3 leaks ranked, 1 product page mocked up fixed, 1 hero still. Dustin sends it himself. Public copy: "Dustin replies himself." No reply timeframe. | Front door and the outreach payload. Replaces the free brand read site-wide. |
 | **The Overhaul** | $4,500 one-time | About 3 to 4 weeks, one revision round. Sold on its own and is the first step of every Full Send. | A visible win. The entry sale. |
 | **Full Send** (flagship) | $4,500 setup + $2,500/mo | The setup is the Overhaul. 3-month minimum on the monthly. | The recurring client. |
 
@@ -78,7 +78,7 @@ Write **Hell Nah**, not "Hell no" or "hell no," on every new line: headlines, co
 
 **Full Send includes:**
 - Everything in the Overhaul, as the setup
-- Every product page optimized. Heroes get the full hand treatment up to a set cap (suggested 5 **[OPEN]**). Everything else gets an optimized template rolled out store-wide.
+- Every product page optimized. Heroes get the full hand treatment, up to 10. The rest get the optimized template, rolled out store-wide.
 - Every category page optimized. Past 10, handled the same way.
 - Meta and SEO optimization based on Google Search Console and GA4
 - Advanced conversion tactics: cross-sells, bundles, offer placements
@@ -160,19 +160,16 @@ Every line reads like a director's call: short, decisive, concrete, with shot-li
 
 **Casing:** the mark is **HELL YE▲H** (the A is the notched delta). Write HELL YEAH in caps when you mean the offer, mark or payoff. Write **Hell Nah** with both words capitalized, as the locked tagline, including in compare headings and the 404. In a long mid-sentence use, Hell Nah still takes the capitals. Never rewrite the founder facts.
 
-### Founder heading — 5 options, pending a pick
+### Founder heading — locked
 
-Both previous lines are retired. Dustin stays the face. The heading must not imply a one-man shop.
+**Led by Dustin. Built by the studio.**
 
-| # | Option | Note |
-| --- | --- | --- |
-| 1 | **The founder up front. A studio behind every frame.** | **Recommended.** Keeps "every frame," puts the studio in the second beat, leaves Dustin as the face. |
-| 2 | Led by Dustin. Built by the studio. | Direct and clear. Names him. A little flatter. |
-| 3 | Dustin Bauman. Founder and lead. | Cleanest. Lets the photo and the bio do the work. Least "hell yeah." |
-| 4 | Meet the founder. Meet the studio. | Friendly, balanced. Slightly soft for a display heading. |
-| 5 | Founded in Tulsa. Led from the front. | Place-proud, no "one." Doesn't name him in the heading (the plate still does). |
+Dustin stays the face. The heading must not imply a one-man shop. On the Home page, set it as two display lines, with the italic guest on *studio* (not red):
 
-**[PENDING PICK]** Dustin chooses one, or asks for another pass. Until then, don't put a founder heading into a PR.
+Led by Dustin.
+Built by the *studio.*
+
+Considered and not chosen: "The founder up front. A studio behind every frame." / "Dustin Bauman. Founder and lead." / "Meet the founder. Meet the studio." / "Founded in Tulsa. Led from the front." Do not put those back. The earlier retired lines still stay retired: "One director. Every frame." and "One operator. The whole store."
 
 **Guidance for founder copy:** name plate can read "Dustin Bauman / Founder · Tulsa, OK." Bio stays first-person or close, but "I" shouldn't become "I do all of this alone." Body copy around the section is we / our team. The footer should not say the studio *is* Dustin's personal department in a way that reads as solo; prefer "led by Dustin Bauman" or "Dustin Bauman, founder and lead."
 
@@ -181,12 +178,14 @@ Both previous lines are retired. Dustin stays the face. The heading must not imp
 | Where | Line |
 | --- | --- |
 | Hero | Your store, from Hell Nah to HELL YEAH. |
-| Hero sub | Product pages, search, navigation, and the films and stills that fill them. Fifteen years behind the counter. |
+| Hero sub | Product pages, search, navigation, and the films and stills that fill them. |
 | Section opener | Your product page is cooked. Here's the fix. |
 | Problem opener | Your store is bleeding money. |
 | Social caption | Same candle. Different planet. FULL SEND. |
 | Locked line | Built to sell the damn thing. |
-| Founder heading | *[pending pick from the five above]* |
+| Hero kicker | Built to sell the damn thing. (On Home, this sits under the sub, not in the title or meta.) |
+| Founder heading | Led by Dustin. Built by the studio. |
+| Form / closer note | Dustin replies himself. No call. No timeframe. |
 | Reply to "AI slop" (social only) | Will Smith eating spaghetti was 2023. This is the 2026 version, and it sells candles. |
 | Reply to "AI slop" (social only, meme) | The pointing Spider-Man trio, captioned "everyone pointing, one store converting." |
 | Pricing (clean) | The Overhaul: $4,500 one-time. About 3 to 4 weeks. Up to 5 hero product pages and up to 10 category pages. |
@@ -307,7 +306,7 @@ A text accent like FULL SEND is slang, not a meme still, and can appear on the s
 - **Primary CTA:** solid Signal Red, Studio Black text, JetBrains Mono, uppercase, radius 0, min-height 48px. Class `.btn`. This is the only red UI element, for now. Hover may go to Bone fill (already in the system) — the hover fill is Bone, not a second red.
 - **Ghost:** transparent, Bone text, `inset 0 0 0 1.5px` Bone ring. Class `.btn.ghost`. Never red.
 - **One primary CTA per viewport.** A second CTA is a ghost or a text link, never red, never the same weight.
-- One front door. Every page's red button leads to the same place (today `#test`, the free brand read; target: the free store teardown **[OPEN]**).
+- One front door. Every page's red button leads to the free store teardown (`/teardown`, or `#teardown` on Home until that URL ships). The free brand read is retired site-wide.
 - A plan CTA never reloads the page. It fills the form and scrolls in place.
 - Copy on a CTA is a verb and a payoff, no urgency theatrics, no countdown, no "Claim 50% off."
 
@@ -347,7 +346,7 @@ Never go over 3 on a price card. Never go under 3 on the hero. If it looks cheap
 | --- | --- | --- | --- |
 | **Bleeding money** | A cart or product page leaking dollar bills like a wound | Home problem section, teardown DMs, report header | Hot Sauce red splash and ribbon; Pack Rip red energy |
 | **The reveal explosion** | An epic slow-motion explosion clears to reveal the fixed page | Overhaul reveal, demo walkthrough opener, launch post | Lunar Burn eclipse ignite; Pack Rip lightning flash; Lunar Burn before/after |
-| **Hell Nah → HELL YEAH store** | The same storefront flips from dead and grey to lit and alive | Home hero (The Markup), OG image, /demo | Lunar Burn before/after pair; the compare block; slider component |
+| **Hell Nah → HELL YEAH store** | The same storefront flips from dead and grey to lit and alive. Locked Home hero: a phone frame with header, search, and product page together; Hell Nah is dead and grey, HELL YEAH is lit and alive; search is visible in the chrome. Wipe-then-drag slider. The PDP-only frame was not chosen. | Home hero (The Markup), OG image, /demo | Lunar Burn before/after pair; the compare block; slider component |
 | **The red stamp** | The HELL YEAH stamp slams onto a page the moment it's fixed | Monthly report, sprint-done posts, /teardown | `brand/stamp-i4a`; wordmark |
 | **The search bar that gets it** | A user types "spicy" and the hot sauce bursts out | /store search section, social clip | Hot Sauce ribbon burst, Last Light bottle |
 | **Tumbleweed category page** | An empty collection page with a tumbleweed rolling through | Category pillar, meme reply | Coffee film's empty road and house; empty vending slots stills |
@@ -382,7 +381,7 @@ Never go over 3 on a price card. Never go under 3 on the hero. If it looks cheap
 | Stills | 4:5 or 1:1 for social, 9:16 for story | Keep the real label pixel-true. |
 | Open Graph | 1200x630 | Current file is a stand-in. |
 | Posters | JPG + WebP + AVIF, same name | `-poster.jpg|webp|avif`. Small AVIF/WebP is the LCP image. |
-| Outreach brand read | 9:16 still + 5s 9:16 video + before/after pair | Dustin sends. |
+| Outreach teardown | Recorded walkthrough (5 to 8 min), 3 leaks ranked, 1 product page mock, 1 hero still | Dustin sends. The free brand read is retired. |
 
 ### Where files live (repo, as of `d8baaab`)
 
@@ -471,27 +470,32 @@ On the box: `/workspace/hys/brand/` (this guide, moodboard assets, incoming GRAV
 ## 9. What's missing (for Dustin)
 
 - A finished OG image on the new positioning (the current one is a stand-in that still says "AI product video that gets a hell yeah").
-- Real demo-store screens for the hero and /demo.
+- Real demo-store screens for the hero and /demo (the locked storefront-flip Markup can launch on a Lunar Burn studio-spec stand-in until those screens exist).
 - A clear-space and minimum-size rule for the logo.
 - A meme log (what we posted, how it did).
-- A picked founder heading (section 3).
 - GRAVECARD in the repo, once Dustin confirms the files and the approved cuts.
 
 ## 10. Open questions
 
-**Decided this round (Dec 2, CST), kept here so agents don't reopen them:**
+**Decided Dec 2, CST, kept here so agents don't reopen them:**
 1. **Tagline is Hell Nah.** From Hell Nah to HELL YEAH. Switch every "Hell no" on the site and in the docs.
 2. **Red in UI is the primary CTA button only, for now.** Dustin may revisit. The Heat Rule's other UI uses are to-be-removed. Decorative red in creative and the logo delta stay.
-3. **Founder lines retired.** "One director. Every frame." and "One operator. The whole store." are out. We/our team voice. Dustin remains the face, founder and lead. Heading still **[PENDING PICK]** from the five options in section 3.
+3. **Founder lines retired.** "One director. Every frame." and "One operator. The whole store." are out. We/our team voice. Dustin remains the face, founder and lead.
 4. **Memes.** Real memes, including real-person memes, only in social posts and comments. Brand surfaces: our own characters and meme-inspired originals only.
 5. **Spec stills on the internal moodboard.** Allowed, labeled as unsolicited concept work, not clients. Public site use is a separate decision.
 
+**Decided Dec 3, CST:**
+6. **Free store teardown is the site-wide front door.** The free brand read is retired everywhere: nav, CTAs, meta, forms, and outreach.
+7. **Founder heading is locked:** "Led by Dustin. Built by the studio."
+8. **Full Send hero cap is 10.** Heroes get the full hand treatment, up to 10. The rest get the optimized template, rolled out store-wide. The Overhaul stays at up to 5 hero product pages and up to 10 category pages.
+9. **No reply timeframe in public copy.** The line is "Dustin replies himself." Do not use "within 2 business days" or any other day-count.
+10. **Home hero visual is the storefront flip.** A dead, grey store becoming a lit, live one, in a phone frame, with header, search, and product page together. Search is visible in the chrome. The PDP-only frame was not chosen.
+
 **Still open:**
-6. **Free store teardown** replaces the free brand read site-wide?
-7. **Full Send hero cap** (5 suggested), the flagship price after a quarter, and the quit-the-job bar. Not copy, but they decide what we promise.
-8. **Holo Gold** after the HELL YEAH plan card comes off: move it to Full Send, or retire it? The Pack Rip *film* stays as creative proof; the foil-pack *pricing UI* should be retired with the old offers.
-9. **Slang list.** Which of locked in, built different, the receipts, lowkey, W can we use?
-10. **Asset naming.** One pattern for new files (`-WxH`), and whether to normalize the odd ones (`one-scoop` is 1080x1918, Low End and Pop Off run 25fps, Hell Yeah Coffee and Last Light run 34 and 37 seconds).
-11. **Naming other products on social** (ChatGPT, Grok Bot in the Spider-Man reply) and whether to get a legal read before posting real-person or parody-brand memes.
-12. **Spec stills on the public site.** Internal moodboard use is approved, labeled as concept. May we show any of them on /creative, in decks, or in public proof? Needs Dustin's OK, one still at a time. Currently on the moodboard: queen-majesty `nbp_1`, keap `nbp_2`, raaka `nbp1_crop`, jackson-audio `nbp1_crop`, plus karma-sauce `nbp_2` and buttah-skin `nbp_2_PASSQC`.
-13. **GRAVECARD confirmation.** Hellion believes Dustin's earlier "Gravcard" stills may have been made in ChatGPT Images and may be a different piece from Chelsea's GRAVECARD files in `/workspace/hys/brand/incoming/gravcard/`. Are they the same project? Which stills and cuts are canonical? (`01_lobby_wide` and `02_keypad_v3` are already marked approved; v7 720p cuts are WIP.)
+11. **Holo Gold** after the HELL YEAH plan card comes off: move it to Full Send, or retire it? The Pack Rip *film* stays as creative proof; the foil-pack *pricing UI* should be retired with the old offers.
+12. **Slang list.** Which of locked in, built different, the receipts, lowkey, W can we use?
+13. **Asset naming.** One pattern for new files (`-WxH`), and whether to normalize the odd ones (`one-scoop` is 1080x1918, Low End and Pop Off run 25fps, Hell Yeah Coffee and Last Light run 34 and 37 seconds).
+14. **Naming other products on social** (ChatGPT, Grok Bot in the Spider-Man reply) and whether to get a legal read before posting real-person or parody-brand memes.
+15. **Spec stills on the public site.** Internal moodboard use is approved, labeled as concept. May we show any of them on /creative, in decks, or in public proof? Needs Dustin's OK, one still at a time. Currently on the moodboard: queen-majesty `nbp_1`, keap `nbp_2`, raaka `nbp1_crop`, jackson-audio `nbp1_crop`, plus karma-sauce `nbp_2` and buttah-skin `nbp_2_PASSQC`.
+16. **GRAVECARD confirmation.** Hellion believes Dustin's earlier "Gravcard" stills may have been made in ChatGPT Images and may be a different piece from Chelsea's GRAVECARD files in `/workspace/hys/brand/incoming/gravcard/`. Are they the same project? Which stills and cuts are canonical? (`01_lobby_wide` and `02_keypad_v3` are already marked approved; v7 720p cuts are WIP.)
+17. **Internal, not for public copy:** the flagship price after a quarter ($3,000 to $3,500 is the current planning range) and the quit-the-job bar. Two Full Send clients are $5,000/mo recurring.
