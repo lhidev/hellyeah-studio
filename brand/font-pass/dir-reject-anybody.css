@@ -1,0 +1,5 @@
+/* Rejected probe: Anybody (wdth 50-150, wght 100-900) at wdth 60, weight 900.
+   Hero only; body/mono left as live. */
+@font-face { font-family: "Anybody"; src: url("fonts/anybody-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+:root { --disp: "Anybody", "Arial Narrow", sans-serif; --body: "Archivo", sans-serif; --price: var(--disp); }
+.disp { font-stretch: 60%; font-weight: 900; }

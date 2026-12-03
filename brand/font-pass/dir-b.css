@@ -1,0 +1,73 @@
+/* Direction B: Prestige Poster.
+   Bodoni Moda (display + its own italic, opsz 6-96) / Schibsted Grotesk (body, prices) / Fragment Mono (utility).
+   Free stand-in for Melodrama (Fontshare), which could not be fetched or license-checked from this session. */
+
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-opsz-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Fragment Mono"; src: url("fonts/fragment-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --disp: "Bodoni Moda", "Didot", Georgia, serif;
+  --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Fragment Mono", ui-monospace, Menlo, monospace;
+  --serif: var(--disp);
+  --price: var(--body);
+}
+
+/* Display: optical sizing does the work. At 120px the hairlines go thin and
+   fashion; at 28px on a plan card opsz thickens them so caps still hold. */
+.disp,
+.menu a, .tape span, .founder-name, .tile .cap b, .ghostcat, .step h3,
+.pull .face h3, .outcome {
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.disp { line-height: 0.9; }
+/* A Didone is about 1.5x wider than Archivo 62 at the same size, so the
+   big ones step down. Phone: "YOUR CREATIVE" must clear the motion toggle
+   (measured: 8.13em wide, 265px free), which caps the hero at 32px. */
+@media (min-width: 900px) {
+  .hero h1 { font-size: min(84px, 9.6cqi); }
+  .deal-title { font-size: clamp(40px, 6vw, 92px); }
+}
+@media (max-width: 899px) {
+  .hero h1 { font-size: 32px; }
+  .deal-title { font-size: clamp(40px, 11vw, 60px); }
+}
+/* Plan-card lines: mid-size Didone caps are the weak spot. Pin a low optical
+   size so the hairlines thicken, and drop a size so lines stop wrapping 4x. */
+.pull .face h3, .outcome {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 11;
+}
+@media (min-width: 900px) { #cards .face h3.outcome { font-size: clamp(20px, 2vw, 26px); line-height: 0.98; } }
+
+/* Accent: Bodoni's own italic, sentence case. Same family, not a guest
+   face, so it reads as emphasis rather than a trick. */
+.it {
+  font-family: var(--disp);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+.hero h1 .it { font-size: 1.04em; line-height: 0.86; }
+
+/* Step numbers and FAQ: the outline numerals stay in Bodoni; FAQ questions
+   move to the body grotesk (Didone caps at 20px in a long list read fussy). */
+.step .n { font-weight: 800; }
+summary { font-family: var(--body); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: clamp(18px, 1.6vw, 24px); }
+
+/* Pricing at drama 0-1: Schibsted, tabular figures off the big price. No Didone on a dollar amount. */
+#cards .price b { font-weight: 800; letter-spacing: -0.035em; }
+#cards .rows b { font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+
+/* Utility: Fragment Mono ships one weight (400). Buttons lose the 700. */
+.mono { font-weight: 400; letter-spacing: 0.12em; }
+.btn { font-weight: 400; letter-spacing: 0.1em; }
+/* Phone: the premium card's outcome runs to the card edge at the pack's
+   42-56px; a Didone needs about 30% less. */
+@media (max-width: 899px) { #cards .c-prem .face h3.outcome { font-size: clamp(30px, 8.6vw, 40px); } }

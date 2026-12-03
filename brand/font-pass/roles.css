@@ -1,0 +1,34 @@
+/* Font pass: shared role split. Specimen-only, injected by shoot.mjs.
+   The live site sets body copy in --disp (Archivo at 100%) and lets several
+   display pieces inherit it. A two-family pairing needs those pieces to name
+   the display face on purpose, and body copy to name its own face. */
+
+body,
+.field select { font-family: var(--body); font-stretch: var(--body-stretch, normal); }
+
+/* Display pieces that inherited Archivo from body. */
+.disp,
+.menu a,
+.tape span,
+.founder-name,
+.tile .cap b,
+.ghostcat,
+.step .n,
+.step h3,
+summary,
+.pull .face h3,
+.outcome { font-family: var(--disp); }
+
+/* Prices and row counts: the drama dial says 0-1 here. Each direction
+   points --price at a calm face. */
+#cards .price b,
+#cards .rows b { font-family: var(--price); font-variant-numeric: lining-nums; }
+/* Tabular only where digits stack in a column. Some faces give the comma a
+   figure width under tnum, which gaps "$2 , 250" on the big price. */
+#cards .rows b { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Brand rule (BRAND.md s5): red in UI is the primary CTA only. The
+   specimens take the red off the italic guest so no pairing leans on it. */
+.hero h1 .it,
+.pull .face h3 .it,
+.it.red { color: inherit; }

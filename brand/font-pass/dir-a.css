@@ -1,0 +1,55 @@
+/* Direction A: Title Card.
+   Big Shoulders (display, opsz 10-72 + wght) / Literata (body) / Azeret Mono (utility).
+   No accent family: the guest line is the same display face at a hairline weight. */
+
+@font-face { font-family: "Big Shoulders"; src: url("fonts/big-shoulders-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Azeret Mono"; src: url("fonts/azeret-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --disp: "Big Shoulders", "Arial Narrow", sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "Azeret Mono", ui-monospace, Menlo, monospace;
+  --serif: var(--disp);
+  --price: var(--disp);
+}
+
+body { font-size: 16.5px; line-height: 1.55; }
+.lede, .lede b { font-weight: 400; }
+.lede b { font-weight: 650; }
+
+/* Display: Big Shoulders is already narrow at wght 900, so there is no width
+   axis to set. It sits taller than Archivo 62, so leading opens a hair. */
+.disp,
+.menu a, .tape span, .founder-name, .tile .cap b, .ghostcat, .step .n, .step h3,
+.pull .face h3, .outcome {
+  font-weight: 900;
+  letter-spacing: 0.005em;
+}
+.disp { line-height: 0.86; }
+
+/* Accent: same family, weight 200, still uppercase. Heavy line / hairline
+   line is the title-card credit move. No serif guest. */
+.it {
+  font-family: var(--disp);
+  font-style: normal;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.hero h1 .it { font-size: 1em; line-height: 0.86; }
+
+/* FAQ (was the 78% opening): lighter weight in the same face instead of a
+   wider width. */
+summary { font-weight: 700; letter-spacing: 0.01em; font-size: clamp(20px, 1.9vw, 28px); }
+
+/* Pricing at drama 1: same face, one step lighter, tabular. */
+#cards .price b { font-weight: 800; letter-spacing: 0; }
+#cards .rows b { font-weight: 800; letter-spacing: 0; }
+
+/* Utility: Azeret is wider than JetBrains Mono; tighten tracking to keep
+   button labels on one line. */
+.mono { font-weight: 500; letter-spacing: 0.1em; }
+.btn { font-weight: 700; letter-spacing: 0.08em; }
+/* Azeret runs wide: the cadence line under the price wrapped at 0.14em. */
+.cadence, .offer-deal { letter-spacing: 0.06em; }

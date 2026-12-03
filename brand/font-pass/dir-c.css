@@ -1,0 +1,63 @@
+/* Direction C: Wide Angle.
+   Mona Sans (one family: display at wdth 125, body at 100, wdth 75-125 + wght 200-900) / Spline Sans Mono (utility).
+   Keeps "one family, two voices" but turns the instrument the other way:
+   wide and heavy, where Archivo was narrow and heavy. */
+
+@font-face { font-family: "Mona Sans"; src: url("fonts/mona-sans-latin-standard-normal.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url("fonts/spline-sans-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --disp: "Mona Sans", "Arial Black", sans-serif;
+  --body: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --body-stretch: 100%;
+  --mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+  --serif: var(--disp);
+  --price: var(--disp);
+}
+
+/* Display: the single-stretch rule, inverted. 125% is the voice. */
+.disp,
+.menu a, .tape span, .founder-name, .tile .cap b, .ghostcat, .step .n, .step h3,
+.pull .face h3, .outcome {
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.disp { line-height: 0.9; }
+/* Wide caps take about 1.6x the line of Archivo 62, so sizes step down.
+   Phone: "YOUR CREATIVE" is 8.83em wide and has 265px beside the motion
+   toggle, which caps the hero at 30px (Archivo gets 48px there). */
+@media (min-width: 900px) {
+  .hero h1 { font-size: min(64px, 7.4cqi); }
+  h2.big { font-size: min(104px, 6.6vw); }
+  .deal-title { font-size: clamp(34px, 4.6vw, 72px); }
+}
+@media (max-width: 899px) {
+  .hero h1 { font-size: 30px; }
+  h2.big { font-size: 8.4vw; }
+  .deal-title { font-size: clamp(32px, 9vw, 44px); }
+}
+
+/* Accent: width, not a guest face. The guest line drops to 75% wide at the
+   same weight: a lens change inside one family. */
+.it {
+  font-family: var(--disp);
+  font-style: normal;
+  font-stretch: 75%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.hero h1 .it { font-size: 1.32em; line-height: 0.84; }
+
+/* Sanctioned openings, inverted: plan-card lines and FAQ narrow to 100%
+   (was opening 62 -> 68 / 78). */
+.pull .face h3, .outcome { font-stretch: 100%; letter-spacing: -0.025em; }
+summary { font-stretch: 100%; font-weight: 750; letter-spacing: -0.01em; }
+
+/* Pricing at drama 1: 100% width, tabular, no wide shout on dollars. */
+#cards .price b { font-stretch: 100%; font-weight: 800; letter-spacing: -0.03em; }
+#cards .rows b { font-stretch: 100%; font-weight: 800; font-size: 24px; }
+
+.mono { font-weight: 500; letter-spacing: 0.12em; }
+.btn { font-weight: 700; }

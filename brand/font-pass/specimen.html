@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font pass stress strip</title>
+<!-- Specimen only. Loads the live site tokens, then the direction from ?d=a|b|c. -->
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="roles.css" id="roles">
+<script>
+  const d = new URLSearchParams(location.search).get("d");
+  if (d) document.write('<link rel="stylesheet" href="dir-' + d + '.css">');
+  else document.getElementById("roles").remove();
+</script>
+<style>
+  body { padding: 28px var(--pad) 40px; }
+  .strip { border-top: 1px solid var(--line); padding: 20px 0 28px; }
+  .tag { color: var(--mute); margin-bottom: 14px; }
+  /* Same settings as .cross-no / .cross-yes in css/site.css. */
+  .xo { display: flex; flex-direction: column; align-items: center; line-height: 0.78; letter-spacing: -0.04em; }
+  .xo span { display: block; white-space: nowrap; font-size: 22vw; }
+  .xo.no { opacity: 0.45; }
+  .xo.no span:first-child { text-decoration: line-through; text-decoration-thickness: 0.09em; }
+  .copy { max-width: var(--measure); font-size: 16px; line-height: 1.55; }
+  .copy p + p { margin-top: 0.9em; }
+  .small { font-size: 14px; color: var(--mute); }
+  .labels { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .labels .mono.s10 { font-size: 10px; }
+  .figs { font-family: var(--price); font-variant-numeric: tabular-nums lining-nums; font-weight: 800; font-size: 28px; }
+</style>
+</head>
+<body>
+  <section class="strip">
+    <p class="tag mono">Cross-out punchline · 22vw, −0.04em, leading 0.78 (live settings, outside the scroll rig)</p>
+    <p class="xo no disp" aria-hidden="true"><span>Hell</span><span>nah</span></p>
+    <p class="xo disp" aria-hidden="true"><span>Hell</span><span>yeah.</span></p>
+  </section>
+  <section class="strip">
+    <p class="tag mono">Body · 16px / 1.55 on Studio Black (live founder bio + an FAQ answer)</p>
+    <div class="copy">
+      <p>Florida-born founder of Hell Yeah Studio, Tulsa-made since 2026. Fifteen years in ecommerce, six in brand and web design, three wiring AI into how small teams work.</p>
+      <p class="small">14px: “It’s the store’s real product, every time.” Apostrophes, quotes — dashes, and figures 0123456789.</p>
+    </div>
+  </section>
+  <section class="strip">
+    <p class="tag mono">Utility · 12px and 10px uppercase, CTA, tabular figures</p>
+    <div class="labels">
+      <span class="mono">Rec 001 · Hell Yeah Coffee</span>
+      <span class="mono s10">3 months upfront · standard $1,500/mo</span>
+      <a class="btn" href="#">Start with a free brand read <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#">See the two plans</a>
+    </div>
+    <p class="figs" style="margin-top:16px">$1,500 · $3,500 · 1 4 6 · 2 3 8 12</p>
+  </section>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Rejected probe: Heather's direction C display, Pathway Extreme at its
+   narrowest (wdth 75), weight 900. Hero only; body/mono left as live. */
+@font-face { font-family: "Pathway Extreme"; src: url("fonts/pathway-extreme-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 75% 100%; font-display: swap; }
+:root { --disp: "Pathway Extreme", "Arial Narrow", sans-serif; --body: "Archivo", sans-serif; --price: var(--disp); }
+.disp { font-stretch: 75%; font-weight: 900; }
+@media (min-width: 900px) { .hero h1 { font-size: min(92px, 10.4cqi); } }
