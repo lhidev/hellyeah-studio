@@ -1,32 +1,21 @@
 {
-  "_comment": "Single source for the two monthly plans and the upfront offer. Change offerEnds (YYYY-MM-DD) and run python3 src/build.py. Every on-page mention of the end date is filled from that one value. Heck Yeah is $1,500/mo. Hell Yeah is $3,500/mo. Both are a 3-month minimum. Paying 3 months upfront is 50% off: $2,250 was $4,500, and $5,250 was $10,500.",
-  "offerEnds": "2027-01-01",
-  "heck": {
-    "name": "Heck Yeah",
-    "monthly": 1500,
-    "monthlyDisplay": "$1,500",
-    "upfront": 2250,
-    "display": "$2,250",
-    "was": 4500,
-    "fullDisplay": "$4,500",
-    "cadence": "3 months upfront",
-    "spoken": "two thousand two hundred fifty dollars for three months, was four thousand five hundred, standard fifteen hundred a month",
-    "buy": "Heck Yeah · $2,250 for 3 months",
-    "cta": "Claim 50% off",
-    "plan": "heck-yeah"
+  "_comment": "Single source for The Overhaul and Full Send. No offer clock. Rebuild with python3 src/build.py after a change.",
+  "overhaul": {
+    "name": "The Overhaul",
+    "price": 4500,
+    "display": "$4,500",
+    "cadence": "one-time",
+    "cta": "Start with The Overhaul",
+    "plan": "overhaul"
   },
-  "hell": {
-    "name": "Hell Yeah",
-    "monthly": 3500,
-    "monthlyDisplay": "$3,500",
-    "upfront": 5250,
-    "display": "$5,250",
-    "was": 10500,
-    "fullDisplay": "$10,500",
-    "cadence": "3 months upfront",
-    "spoken": "five thousand two hundred fifty dollars for three months, was ten thousand five hundred, standard thirty-five hundred a month",
-    "buy": "Hell Yeah · $5,250 for 3 months",
-    "cta": "Claim 50% off",
-    "plan": "hell-yeah"
+  "fullSend": {
+    "name": "Full Send",
+    "setup": 4500,
+    "setupDisplay": "$4,500",
+    "monthly": 2500,
+    "monthlyDisplay": "$2,500",
+    "cadence": "3-month minimum",
+    "cta": "Start with Full Send",
+    "plan": "full-send"
   }
 }

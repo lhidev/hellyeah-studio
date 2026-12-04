@@ -28,15 +28,8 @@ def main() -> None:
     page = (SRC / "page.html").read_text()
     faq = json.loads((SRC / "faq.json").read_text())
     prices = json.loads((SRC / "prices.json").read_text())
-    heck_price = prices["heck"]
-    hell_price = prices["hell"]
-    # offerEnds is the only date. Change it in src/prices.json, then rebuild.
-    offer_ends_iso = prices["offerEnds"]
-    offer_year, offer_month, offer_day = (int(part) for part in offer_ends_iso.split("-"))
-    offer_ends_display = (
-        "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[offer_month - 1]
-        + f" {offer_day}, {offer_year}"
-    )
+    overhaul = prices["overhaul"]
+    full_send = prices["fullSend"]
     def _faq_item(q, a):
         return (
             "<details>"
@@ -44,10 +37,7 @@ def main() -> None:
             '<span class="pm" aria-hidden="true">+</span></summary>'
             f'<div class="ans"><p>{html.escape(a)}</p></div></details>'
         )
-    faq = [
-        [q, a.replace("{{OFFER_ENDS}}", offer_ends_display)]
-        for q, a in faq
-    ]
+    faq = [[q, a] for q, a in faq]
     _half = (len(faq) + 1) // 2
     _col1 = "\n".join(_faq_item(q, a) for q, a in faq[:_half])
     _col2 = "\n".join(_faq_item(q, a) for q, a in faq[_half:])
@@ -91,7 +81,7 @@ def main() -> None:
                 "@id": website_id,
                 "url": "https://hellyeah.studio/",
                 "name": "Hell Yeah Studio",
-                "description": "Creative department for product brands, video first. Hero videos, cutdowns and stills every month, from $1,500/mo. Free brand read. No call.",
+                "description": "We take a founder-led Shopify store from Hell Nah to HELL YEAH. Product pages, search, navigation, and the films and stills that fill them. Free store teardown.",
                 "inLanguage": "en",
                 "publisher": {"@id": studio_id},
             },
@@ -99,8 +89,8 @@ def main() -> None:
                 "@type": "WebPage",
                 "@id": page_id,
                 "url": "https://hellyeah.studio/",
-                "name": "Creative department for product brands | Hell Yeah Studio",
-                "description": "Creative department for product brands, video first. Hero videos, cutdowns and stills every month, from $1,500/mo. Free brand read. No call.",
+                "name": "Your store, from Hell Nah to HELL YEAH | Hell Yeah Studio",
+                "description": "We take a founder-led Shopify store from Hell Nah to HELL YEAH. Product pages, search, navigation, and the films and stills that fill them. Free store teardown.",
                 "isPartOf": {"@id": website_id},
                 "about": {"@id": studio_id},
                 "primaryImageOfPage": {
@@ -120,10 +110,10 @@ def main() -> None:
                 "logo": "https://hellyeah.studio/apple-touch-icon.png",
                 "image": "https://hellyeah.studio/og-image.png",
                 "email": "hello@hellyeah.studio",
-                "slogan": "Your creative department. Video first.",
+                "slogan": "From Hell Nah to HELL YEAH.",
                 "foundingDate": "2026",
                 "founder": {"@id": person_id},
-                "description": "Hell Yeah Studio is Dustin Bauman’s creative department for product brands, in Tulsa. Video first: hero videos, cutdowns and stills every month. Social posts and email on HELL YEAH. No crew. No shoot.",
+                "description": "Hell Yeah Studio is the store and creative department for founder-led Shopify brands, in Tulsa, led by Dustin Bauman. Product pages, search, navigation, and the films and stills that fill them.",
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Tulsa",
@@ -132,34 +122,29 @@ def main() -> None:
                 },
                 "areaServed": "Worldwide",
                 "knowsAbout": [
-                    "Product hero videos",
-                    "Video ad cutdowns",
+                    "Shopify product pages",
+                    "Shopify category pages",
+                    "Store search and navigation",
                     "Ecommerce product stills",
-                    "Shopify product page creative",
-                    "Social content for product brands",
+                    "Product hero videos",
                     "Email campaign creative",
-                    "DTC and ecommerce product commercials",
-                    "No-shoot product film",
+                    "Conversion sprints",
                 ],
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
-                    "name": "Monthly creative plans for product brands",
+                    "name": "The Overhaul and Full Send",
                     "itemListElement": [
                         money_offer(
-                            "Heck Yeah",
-                            "Standard $1,500 a month, 3-month minimum. Through "
-                            + offer_ends_display
-                            + ", $2,250 for 3 months paid upfront (was $4,500). 1 hero video up to 30 seconds, 4 cutdowns (9:16, 1:1, 16:9, 6-second bumper), and 6 ecommerce stills.",
-                            "https://hellyeah.studio/#offer-heck",
-                            {"amount": heck_price["upfront"]},
+                            "The Overhaul",
+                            "One-time. About 3 to 4 weeks, one revision round. Up to 5 hero product pages, up to 10 category pages, search and navigation, plus stills and 5 to 8 second videos for those pages.",
+                            "https://hellyeah.studio/#offer-overhaul",
+                            {"amount": overhaul["price"]},
                         ),
                         money_offer(
-                            "Hell Yeah",
-                            "Standard $3,500 a month, 3-month minimum. Through "
-                            + offer_ends_display
-                            + ", $5,250 for 3 months paid upfront (was $10,500). 2 hero videos up to 60 seconds each with 3 opening hooks per video, 8 cutdowns including a 6-second bumper, 12 premium stills, 8 premium social posts, and 2 email campaigns.",
-                            "https://hellyeah.studio/#offer-hell",
-                            {"amount": hell_price["upfront"]},
+                            "Full Send",
+                            "$4,500 setup, which is The Overhaul, plus $2,500 a month with a 3-month minimum. Heroes get the full hand treatment, up to 10. The rest get the optimized template.",
+                            "https://hellyeah.studio/#offer-full-send",
+                            {"amount": full_send["monthly"]},
                         ),
                     ],
                 },
@@ -285,25 +270,17 @@ def main() -> None:
         .replace("{{CRITICAL}}", critical_css)
     )
     offer_tokens = {
-        "OFFER_ENDS": offer_ends_display,
-        "HECK_UPFRONT": heck_price["display"],
-        "HECK_WAS": heck_price["fullDisplay"],
-        "HECK_MONTHLY": heck_price["monthlyDisplay"],
-        "HECK_CADENCE": heck_price["cadence"],
-        "HECK_CTA": heck_price["cta"],
-        "HELL_UPFRONT": hell_price["display"],
-        "HELL_WAS": hell_price["fullDisplay"],
-        "HELL_MONTHLY": hell_price["monthlyDisplay"],
-        "HELL_CADENCE": hell_price["cadence"],
-        "HELL_CTA": hell_price["cta"],
+        "OVERHAUL_PRICE": overhaul["display"],
+        "OVERHAUL_CTA": overhaul["cta"],
+        "FULL_SETUP": full_send["setupDisplay"],
+        "FULL_MONTHLY": full_send["monthlyDisplay"],
+        "FULL_CTA": full_send["cta"],
     }
     for key, value in offer_tokens.items():
         page = page.replace("{{" + key + "}}", html.escape(value, quote=True))
     public_prices = {
-        "offerEnds": offer_ends_iso,
-        "offerEndsDisplay": offer_ends_display,
-        "heck": heck_price,
-        "hell": hell_price,
+        "overhaul": overhaul,
+        "fullSend": full_send,
     }
     page = page.replace("{{PRICES}}", json.dumps(public_prices, ensure_ascii=False).replace("<", "\\u003c"))
     digest = hashlib.sha256()
