@@ -37,7 +37,7 @@ python3 src/build.py
 | `js/main.js` | Interaction |
 | `js/config.js` | Form endpoint and Stripe Payment Links |
 | `index.html` | Generated. Don’t edit by hand |
-| `fonts/` | Self-hosted OFL fonts. Big Shoulders (display), Literata (text), Azeret Mono (labels) |
+| `fonts/` | Self-hosted OFL fonts. Archivo (condensed black display), Instrument Serif italic, JetBrains Mono |
 | `media/` | Hero, portfolio, before/after. All of it is temporary |
 | `brand/` | Marks inlined into the page |
 | `logo/round3/` | Final logo system, for reference |
@@ -71,7 +71,7 @@ The home hero is a storefront flip in a phone frame, not a film deck. The creati
 
 ## Brand
 
-- Ink `#0B0B0B`, bone `#F2EDE4`, red `#FF3B1F` on the primary CTA button only. The editor's pen also marks the Hell Nah strike, the dead-store callouts, and the closer arrow. Logo delta and in-frame creative may stay red.
+- Ink `#0B0B0B`, bone `#F2EDE4`, red `#FF3B1F` on the CTA, the tilted tape, the HELL YEAH panel, and the teardown block. Red never goes on a price. Logo delta and in-frame creative may stay red.
 - Tagline: From Hell Nah to HELL YEAH.
 - Gold `#C8A96A` is not a system accent. Where it lives after the old plan card is still open.
 - Wordmark: **HELL YE▲H**. The A is the notched delta from round 3, V2.

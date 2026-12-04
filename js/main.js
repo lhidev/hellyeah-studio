@@ -458,6 +458,17 @@
       });
     }, { threshold: 0.14, rootMargin: "0px 0px -4% 0px" });
     $$(".reveal").forEach(function (el) { io.observe(el); });
+    function showSeen() {
+      $$(".reveal").forEach(function (el) {
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight * 1.2 && box.bottom > -80) el.classList.add("on");
+      });
+    }
+    showSeen();
+    window.addEventListener("scroll", showSeen, { passive: true });
+    window.setTimeout(function () {
+      $$(".reveal").forEach(function (el) { el.classList.add("on"); });
+    }, 1800);
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("on"); });
   }
@@ -812,7 +823,7 @@
     let ok = true;
     let first = null;
     $$("input", formEl).forEach(function (input) {
-      if (input.name === "company") return;
+      if (input.name === "company" || input.type === "hidden") return;
       const value = input.value.trim();
       let message = "";
       if (!value) message = "Fill this in.";
@@ -835,6 +846,9 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      const store = $("#f-store");
+      const url = $("#f-url");
+      if (store && url) store.value = url.value.trim();
       const alert = $(".form-alert", form);
       if (alert) alert.textContent = "";
       if (!validate(form)) return;
