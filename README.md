@@ -4,7 +4,9 @@ Marketing site for [hellyeah.studio](https://hellyeah.studio). One static page, 
 
 Do not attach a domain, an analytics tag, or a payment account from this repo. Those get connected later, on purpose.
 
-Hell Yeah Studio makes done-for-you AI campaigns for DTC product brands. Free brand read. The Campaign is $500 founding / $1,000. Always On is $1,000/mo founding / $2,000, 3-month minimum. The Takeover is $3,500, ask for it. The first five brands lock the founding price for three months.
+Hell Yeah Studio takes a founder-led Shopify store from Hell Nah to HELL YEAH: product pages, category pages, search, navigation, conversion, email, and the films and stills that fill them. Free store teardown. The Overhaul is $4,500 one-time. Full Send is that Overhaul plus $2,500/mo, 3-month minimum. We don't run paid ads.
+
+Brand, voice, offers and the pre-ship checklist live in `BRAND.md` when that file is on the branch. Page copy comes from `brand/home-copy.md`. This branch typesets that copy. It does not add the brand docs.
 
 ## Preview
 
@@ -58,32 +60,30 @@ Each of these is one place. Leave it alone until the real file or URL exists.
 | Portfolio tile | that tile’s `<video>` or `<img>` | the temp file on that line |
 | Before / after | `#ba` in `src/page.html` | the flat still and `media/after-temp.jpg` |
 | OG image | replace the file `og-image.png` | 1200×630 |
-| Brand-read form | `js/config.js` → `formEndpoint` | a POST URL. Fields: `name`, `email`, `brand`, `product_url` |
-| The Campaign, $500 founding / $1,000 | `src/prices.json` → `campaign` | Checkout stays unwired. `stripe.drop` is the unused key name |
-| Always On, $1,000/mo founding / $2,000, 3-mo min | `src/prices.json` → `always` | Checkout stays unwired. `stripe.pack` is the unused key name |
-| The Takeover, $3,500, ask for it | `src/prices.json` → `takeover` | Checkout stays unwired. `stripe.takeover` is the unused key name |
-| Founding five | first five brands | 3-month lock, for a case study, a testimonial, and read access |
+| Free store teardown form | `js/config.js` → `formEndpoint` | Already a POST URL. Fields: `name`, `email`, `brand`, `store_url`, `plan` |
+| The Overhaul, $4,500 one-time | `src/prices.json` → `overhaul` | Checkout stays unwired. |
+| Full Send, $4,500 setup + $2,500/mo, 3-mo min | `src/prices.json` → `fullSend` | Checkout stays unwired. |
+| Gold | foil pack art, and maybe the Full Send card later | Not a system accent. Still open in the brand guide. |
 
 Empty strings are the preview. The form then confirms on the page and sends nothing. A card button explains that checkout isn’t connected and charges nothing. The form endpoint is any POST url. It is not a MailerLite form.
 
-Hero films are vertical only (no 16:9 master). The deck is Hell Yeah Coffee, then One Scoop, then Last Light. Coffee is face-up and is the only hero video requested on load: a small AVIF/WebP poster is the LCP image, and the video starts after load, on idle, inside the 9:16 gate. Under 900px the 720 file plays. Do not stretch it. One Scoop and Last Light start face-down. Their posters and videos are fetched only when that card is dealt, then paused offscreen. Coffee and Last Light stay muted until the sound control on that card is used. Reduced motion swaps with no flip and loads no video. The Coffee cut is the v14.7 final, with the final voiceover. Keep the filenames. The tiny blurred desktop fill is `media/hell-yeah-coffee-ambient.jpg`; regenerate it with the ffmpeg lines in the hero comment if the poster changes.
+The home hero is a storefront flip in a phone frame, not a film deck. The creative teaser keeps three studio films: Pack Rip, Devil Horns, and Hell Yeah Hot Sauce. They stay vertical. Reduced motion swaps the phone with a Hell Nah / HELL YEAH toggle and loads no video.
 
 ## Brand
 
-- Ink `#0B0B0B`, bone `#F2EDE4`, red `#FF3B1F`.
-- Gold `#C8A96A` is only on the holo card (The Takeover).
+- Ink `#0B0B0B`, bone `#F2EDE4`, red `#FF3B1F` on the CTA, the tilted tape, the HELL YEAH panel, and the teardown block. Red never goes on a price. Logo delta and in-frame creative may stay red.
+- Tagline: From Hell Nah to HELL YEAH.
+- Gold `#C8A96A` is not a system accent. Where it lives after the old plan card is still open.
 - Wordmark: **HELL YE▲H**. The A is the notched delta from round 3, V2.
-- Favicon is the I2 solid mark. Card backs use the I2b outline. The brand-read seal is the I4a stamp. Tiny corners use I4 small.
-- Voice: film-studio restraint, rock-band attitude. Meta-ad-safe. No f-bombs in the title, description, or headline.
+- Voice: we / our team, Dustin as founder and lead. No one-man language. Meta-ad-safe. No profanity in the title, description, or headline.
 
 ## Still placeholder
 
 Do not invent client names, quotes, or results.
 
-- The hero lead is the One Scoop film (Hell Yeah Protein), vertical 9:16 only, face-up in a playing card. Last Light is the face-down card, a Hell Yeah Hot Sauce studio spec: `media/last-light-1080x1920.mp4`, `media/last-light-720x1280.mp4`, and `media/last-light-poster.jpg` (plus WebP and AVIF). Tile 01 is Hell Yeah Hot Sauce, reel 002, also a studio spec (not a client job): `media/hot-sauce-1080x1920.mp4`, `media/hot-sauce-720x1280.mp4`, and `media/hot-sauce-poster.jpg` (plus WebP and AVIF). Tile 02 is still the FT pack-drop still. Tiles 03–05 are empty category slots.
+- The storefront phone uses the Lunar Burn poster as the live product. It is a studio spec, not a client job, and it is not badged Spec.
 - The founder portrait is Dustin Bauman (`media/founder.jpg`). City is Tulsa, OK.
-- The before side of the slider is an illustration. The after side is the same temp vending still.
-- `og-image.png` is a stand-in until a frame from the flagship reel exists.
+- `og-image.png` is still a stand-in and still carries the old line until it is replaced with the storefront-flip story.
 - Terms and Privacy are labeled placeholders, not legal documents.
 - No domain, analytics, or payments are connected.
 

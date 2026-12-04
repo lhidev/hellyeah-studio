@@ -8,38 +8,29 @@ web
 
 ## Users
 
-**Primary:** DTC brand owners (solo founders) and small marketing teams — sometimes the owner making every call alone, sometimes a marketing manager or CMO at a brand doing $1M–$10M in revenue. Both read the site, both book. Shopify is the cleanest fit; physical product sold online is the minimum requirement.
+**Primary:** founder-led Shopify brands selling a physical product. Full Send fits about $1M–$5M a year. Smaller brands are an Overhaul-only sale. Marketing managers at those brands also read and book.
 
-**What they're doing when they arrive:** Looking for a way to make product videos that don't cost a crew day, don't require a shoot, and don't look like AI UGC. They've seen ring-light content and don't want it. They want the film that stops the thumb.
+**What they're doing when they arrive:** Looking at a store that doesn't sell as hard as the product. They want the pages, the routing, and the films and stills handled by one department, without a crew day and without AI UGC.
 
 ## Product Purpose
 
-Hell Yeah Studio makes done-for-you AI campaigns for DTC product brands. Dustin reads the brand's site, pitches the campaign, makes the films, and on Always On, runs the posting calendar — all without a shoot.
+Hell Yeah Studio is the store and creative department in one. A free store teardown is the first conversion, site-wide: submit the form → Dustin replies himself with a short recorded walkthrough, 3 leaks ranked, one product page mocked up fixed, and one hero still. No call needed unless the client wants to talk after. Public copy says "Dustin replies himself." No reply timeframe. The free brand read is retired.
 
-**The free brand read is the first conversion:** submit the form → Dustin personally reviews each submission and emails back within 2 business days with a 5-second shot and one campaign idea built from their real products. No call needed unless the client wants to talk after.
-
-**Three offers:**
-- **The Campaign** — $500 founding / $1,000 full. Brand read, three campaign ideas, the client picks one. Delivers 1 hero spot, 3 hook cutdowns, stills. Credits toward first month of Always On if they upgrade within 30 days.
-- **Always On** — $1,000/mo founding / $2,000/mo full, 3-month minimum. Each month: 1 hero, 4–6 cutdowns, 8 stills, 12–16 posts scheduled on 2 organic channels. Optional weekly email, monthly performance report. No paid ad management.
-- **The Takeover** — $3,500, ask for it. A 2–3 week launch sprint: 15–30 second flagship, 2–3 cutdowns, 5–8 stills.
-
-**Founding five:** First five brands lock the founding price for three months in exchange for a case study, a testimonial, and read access to Shopify and ad results.
+**Two offers:**
+- **The Overhaul** — $4,500 one-time. About 3–4 weeks, one revision round. Up to 5 hero product pages, up to 10 category pages, search and navigation, plus premium stills and 5–8s videos or animations for those pages. Sold on its own, and the setup step of every Full Send.
+- **Full Send** — $4,500 setup + $2,500/mo, 3-month minimum. The setup is The Overhaul. Then: every product page (heroes get the full hand treatment, up to 10; the rest get the optimized template, rolled out store-wide), every category page (past 10, the same template rollout), meta and SEO from GSC and GA4, cross-sells / bundles / offer placements, 2 email campaigns a month, one 30–45s HELL YEAH video a month with cutdowns and hooks (we suggest copy and parameters; we do not run ads), a monthly report, and a conversion sprint on the biggest leak.
 
 ## Positioning
 
-AI product video built from the brand's real product photos, planned shot by shot before a frame moves — the campaign a crew and $40k used to deliver, without the shoot. Not AI UGC (people talking at a camera). Not a pile of generic clips. Bigger shots, fewer but better: the commercial moment that makes the product look like a brand.
-
-The differentiator is Dustin's specific combination: 15 years in ecommerce, 6 in brand and web design, 3 wiring AI into how small teams actually work. He understands the brand brief and the ad outcome, not just the generative tools.
+For founder-led Shopify brands whose product is better than their store, Hell Yeah Studio is the store and creative department in one. One studio, led by Dustin Bauman, with fifteen years behind the counter, fixes the pages that sell, the search and menus that route, and the films and stills that fill them. Then every month we find the biggest leak, fix it, and show what it made. Unlike a CRO agency that hands you a test plan, or a content shop that hands you a folder, we ship the fixed page with the creative already on it.
 
 ## Operating Context
 
-- Dustin works from the brand's product page and photos only. Nothing has to ship to Tulsa.
+- We work from the brand's Shopify store, product pages, and photos. Collaborator access. We work on a duplicate theme and publish only what the client approved.
 - Key frames are locked as stills the client approves before anything moves. Wrong label, wrong color, wrong cap: it doesn't ship.
-- One revision round per asset. 48-hour approval window. Notes in writing.
-- Primary cut is 9:16 (Reels, TikTok, Meta). Site hero can be 16:9. Ratio locked at key-frame approval.
-- Clients (or their media buyer) launch paid ads. Dustin never touches the ad account or the spend.
-- Always On posts and schedules on two organic channels only — that is not paid ad management.
-- Finished assets transfer to the client on payment. Dustin shows work only with permission.
+- One revision round per Overhaul, and one revision round per monthly asset. 48-hour approval window. Notes in writing.
+- Clients or their media buyer launch paid ads. We never touch the ad account or the spend.
+- Finished assets transfer on payment. We show work only with permission.
 
 ## Capabilities and Constraints
 
@@ -47,7 +38,7 @@ The differentiator is Dustin's specific combination: 15 years in ecommerce, 6 in
 - If a platform requires an AI label, Dustin flags it before the client posts.
 - Shopify is the cleanest brief source; if the product isn't visible on a page, the film can't be cut.
 - The monthly performance report is not a sales guarantee.
-- Form endpoint not yet wired; email config pending. Payments not yet connected.
+- The form endpoint is already set in `js/config.js`. Payments are not connected from this repo.
 - Domain, analytics, and payment accounts are not attached from the repo — connected separately on purpose.
 - Terms and Privacy pages are labeled placeholders, not legal documents.
 
@@ -56,7 +47,7 @@ The differentiator is Dustin's specific combination: 15 years in ecommerce, 6 in
 - **Wordmark:** HELL YE▲H — the A is the notched delta from round 3, V2. Final logo system in `logo/round3/`.
 - **Voice:** Film-studio restraint, rock-band attitude. Meta-ad-safe. No profanity in titles, descriptions, or headlines.
 - **Founder:** Dustin Bauman, Florida-born, Tulsa-made since 2026. "Little bit redneck, little bit high tech." Plays guitar and sings proudly out of key.
-- **Brand line:** "AI product video that gets a hell yeah."
+- **Brand line:** From Hell Nah to HELL YEAH. Voice is we / our team. Dustin is the founder and lead. No one-man language.
 
 ## Evidence on Hand
 
@@ -78,11 +69,11 @@ Founder portrait: `media/founder.jpg` — Dustin Bauman, Tulsa, OK.
 
 ## Product Principles
 
-1. **The pitch does the selling.** One real campaign idea built from the brand's actual products earns the booking. The brand read is the offer, not a gate.
-2. **The shoot is the competitor.** Every product and pricing decision positions against the $40k crew day, not against other agencies.
-3. **Film-grade or nothing.** Studio specs hold the same planning and production standard as client work. The reel is the proof of the process.
-4. **Small teams win big moves.** The whole product exists because a solo operator should be able to ship a campaign that looks like a funded brand.
-5. **Trust through restraint.** Voice stays meta-ad-safe. Copy never fabricates clients, quotes, or results. What's real ships; what isn't doesn't.
+1. **The teardown does the selling.**
+2. **A weak store is the competitor.** The shoot is still a competitor for the film. A stock theme is the competitor for the page.
+3. **Film-grade or nothing.** Studio specs hold the same bar as client work.
+4. **Small teams win big moves.** Not a solo operator.
+5. **Trust through restraint.** Copy never fabricates clients, quotes, or results.
 
 ## Accessibility & Inclusion
 

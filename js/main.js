@@ -458,6 +458,17 @@
       });
     }, { threshold: 0.14, rootMargin: "0px 0px -4% 0px" });
     $$(".reveal").forEach(function (el) { io.observe(el); });
+    function showSeen() {
+      $$(".reveal").forEach(function (el) {
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight * 1.2 && box.bottom > -80) el.classList.add("on");
+      });
+    }
+    showSeen();
+    window.addEventListener("scroll", showSeen, { passive: true });
+    window.setTimeout(function () {
+      $$(".reveal").forEach(function (el) { el.classList.add("on"); });
+    }, 1800);
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("on"); });
   }
@@ -769,11 +780,11 @@
       if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       const url = new URL(link.href, location.href);
       const plan = url.searchParams.get("plan");
-      const target = $("#test");
+      const target = $("#teardown");
       if (!target || !plan || !planPick.querySelector('option[value="' + plan + '"]')) return;
       e.preventDefault();
       planPick.value = plan;
-      try { history.replaceState(null, "", "?plan=" + encodeURIComponent(plan) + "#test"); } catch (err) {}
+      try { history.replaceState(null, "", "?plan=" + encodeURIComponent(plan) + "#teardown"); } catch (err) {}
       target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       const field = planPick.closest(".field");
       if (field) {
@@ -812,7 +823,7 @@
     let ok = true;
     let first = null;
     $$("input", formEl).forEach(function (input) {
-      if (input.name === "company") return;
+      if (input.name === "company" || input.type === "hidden") return;
       const value = input.value.trim();
       let message = "";
       if (!value) message = "Fill this in.";
@@ -835,6 +846,9 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      const store = $("#f-store");
+      const url = $("#f-url");
+      if (store && url) store.value = url.value.trim();
       const alert = $(".form-alert", form);
       if (alert) alert.textContent = "";
       if (!validate(form)) return;
@@ -864,15 +878,65 @@
       }).then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
         form.classList.add("is-sent");
-        if (ok) ok.textContent = "Hell yeah. Dustin replies within 2 business days with a 5-second shot and an idea. Watch that inbox.";
+        if (ok) ok.textContent = "Hell yeah. Dustin replies himself. Watch that inbox.";
       }).catch(function () {
         if (button) {
           button.disabled = false;
           const label = button.querySelector(".label");
-          if (label) label.textContent = "Read my brand";
+          if (label) label.textContent = "Get a free teardown";
         }
-        if (alert) alert.textContent = "Didn’t send. Email hello@hellyeah.studio and we’ll read the brand anyway.";
+        if (alert) alert.textContent = "Didn’t send. Email hello@hellyeah.studio and we’ll read the store anyway.";
       });
     });
+  }
+
+  const markup = $("#markup");
+  if (markup) {
+    const screen = $("#phoneScreen");
+    const wipe = $("#wipe");
+    const toggles = $$("[data-flip]");
+    function setX(n) {
+      const x = Math.max(0, Math.min(100, n));
+      markup.style.setProperty("--x", String(x));
+      markup.dataset.live = x > 55 ? "1" : "0";
+      if (wipe) {
+        wipe.setAttribute("aria-valuenow", String(Math.round(x)));
+        wipe.setAttribute("aria-valuetext", Math.round(x) + " percent toward the live store");
+      }
+      toggles.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-flip")) === (x > 55 ? 100 : 0)));
+      });
+    }
+    if (!reduce) {
+      const start = performance.now();
+      function wipeIn(now) {
+        const t = Math.min(1, (now - start) / 1600);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setX(8 + eased * 62);
+        if (t < 1) requestAnimationFrame(wipeIn);
+      }
+      requestAnimationFrame(wipeIn);
+    } else {
+      setX(0);
+    }
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function () { setX(Number(btn.getAttribute("data-flip"))); });
+    });
+    if (screen) {
+      let drag = false;
+      function at(e) {
+        const box = screen.getBoundingClientRect();
+        if (!box.width) return;
+        setX(((e.clientX - box.left) / box.width) * 100);
+      }
+      screen.addEventListener("pointerdown", function (e) {
+        drag = true;
+        if (screen.setPointerCapture) screen.setPointerCapture(e.pointerId);
+        at(e);
+      });
+      screen.addEventListener("pointermove", function (e) { if (drag) at(e); });
+      screen.addEventListener("pointerup", function () { drag = false; });
+      screen.addEventListener("pointercancel", function () { drag = false; });
+    }
   }
 })();
